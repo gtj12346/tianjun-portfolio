@@ -1,8 +1,66 @@
 [
   {
+    "id": "design-at-ease",
+    "title": "所谓高级感，大概是它让我不着急",
+    "body": "最近看了一段讲“高级感”的设计笔记，里面两个词我记住了：从容感、秩序感。听起来有点像人在三十岁以后才会慢慢拥有的东西，结果人家在讲界面。行吧，人还没从容，页面可以先从容一点。\n\n说一个东西高级，好像很容易先想到配色、字体、留白，或者那种“看起来应该不便宜”的感觉。但想了想，让我愿意多看两眼的，往往是它没有一下子把所有东西都塞过来。我能先看见重点，再有空看细节，眼睛不用一进门就开始加班。\n\n秩序感也挺有意思。该大的大，该轻的轻，重要的东西站到前面，其他的稍微等一等。如果每个按钮、每行字都觉得自己是主角，我作为观众也会有点累：你们先商量好谁先说，好吗？\n\n当然，把东西删得只剩一个标题，也未必就舒服了。找个功能还得猜半天，再干净的页面也救不了我的耐心。\n\n现在我更愿意问的是：打开它的时候，我知不知道该看哪里，下一步能做什么？如果这些都很自然，我才有心情欣赏那一点颜色、一点间距。高级感这三个字先放一边，让人待着舒服，我觉得已经很了不起了。",
+    "published_at": "2026-11-26T12:00:00+08:00",
+    "translations": {
+      "en": {
+        "title": "Maybe “premium” just means I don’t feel rushed",
+        "body": "I was reading some design notes about what makes something feel “premium”, and two ideas stuck with me: a sense of calm and a sense of order. They sound like things you only start to get a handle on in your thirties. Turns out, we were talking about interfaces. Fair enough. I may not have found my calm yet, but the page can get a head start.\n\nWhen we call something premium, it’s easy to think first of colours, typefaces, white space, or that “this probably wasn’t cheap” look. But the things I want to spend a little longer with usually have something else in common: they don’t throw everything at me at once. I can spot what matters first, then take in the details. My eyes don’t have to clock in for overtime the second they walk through the door.\n\nOrder is interesting, too. Some things need to be big; others can be quieter. The important things get to go first, and the rest can wait a moment. If every button and every line of text thinks it’s the star, I get a little tired watching. Could you all agree on who’s speaking first?\n\nOf course, stripping a page down to a single heading doesn’t automatically make it feel good. If I have to guess where a feature is, no amount of minimalism is going to save my patience.\n\nThese days, I’d rather ask: when I open it, do I know where to look and what I can do next? If that comes naturally, then I have the headspace to appreciate a touch of colour or a bit of spacing. Forget “premium” for a moment. Making something people feel comfortable spending time with is already quite an achievement."
+      },
+      "zh": {
+        "title": "所謂高級感，大概是它讓我不著急",
+        "body": "最近看了一段講「高級感」的設計筆記，裡面兩個詞我記住了：從容感、秩序感。聽起來有點像人在三十歲以後才會慢慢擁有的東西，結果人家在講介面。行吧，人還沒從容，頁面可以先從容一點。\n\n說一個東西高級，好像很容易先想到配色、字體、留白，或者那種「看起來應該不便宜」的感覺。但想了想，讓我願意多看兩眼的，往往是它沒有一下子把所有東西都塞過來。我能先看見重點，再有空看細節，眼睛不用一進門就開始加班。\n\n秩序感也挺有意思。該大的大，該輕的輕，重要的東西站到前面，其他的稍微等一等。如果每個按鈕、每行字都覺得自己是主角，我作為觀眾也會有點累：你們先商量好誰先說，好嗎？\n\n當然，把東西刪得只剩一個標題，也未必就舒服了。找個功能還得猜半天，再乾淨的頁面也救不了我的耐心。\n\n現在我更願意問的是：打開它的時候，我知不知道該看哪裡，下一步能做什麼？如果這些都很自然，我才有心情欣賞那一點顏色、一點間距。高級感這三個字先放一邊，讓人待著舒服，我覺得已經很了不起了。"
+      }
+    }
+  },
+  {
+    "id": "brain-failure-era",
+    "title": "我没赶上的脑浊乐队和那个时代",
+    "body": "最近又在翻脑浊以前的不插电演出。保利剧院那场，我隔三岔五就要看一遍，还用 AI 存到了手机里，出门戴上耳机，算是给自己请了支随身乐队。前两天又惦记起 2010 年优伦斯那场，让 AI 帮我到处找，优酷、土豆，能想到的老地方都想翻一遍。\n\n有时候会觉得自己来晚了。那些演出发生时，我还在上小学，根本想不到十几年以后，会对一场没去过的现场这么上心。别人留的是现场记忆，我这边只能使劲刷视频，多少有点互联网考古的意思。\n\n但我喜欢的也不光是那个年代。脑浊的歌里有一种幽默，事情挺复杂，日子也不总顺，人却还能带点诙谐地跟这个世界聊两句。我这个北京郊区人听着，莫名就觉得熟悉。最近总在想工作、AI、以后往哪儿走，脑子里挺热闹，听这些歌的时候反倒能停下来一会儿。\n\n想想也挺神奇，十几年前的一段声音，现在还在我耳机里陪着我。演出确实没赶上，喜欢倒也不算迟到。希望以后能真去一次现场，唱跑调也得让他们现场听见吧。",
+    "published_at": "2026-11-12T12:00:00+08:00",
+    "translations": {
+      "en": {
+        "title": "Brain Failure and the Era I Missed",
+        "body": "I’ve been revisiting Brain Failure’s old unplugged shows lately. I come back to the Poly Theatre set every few days. I even got AI to help me save it to my phone, so now I can head out with my headphones on and a band of my own. A couple of days ago, I started thinking about their 2010 show at UCCA again and sent AI digging for it: Youku, Tudou, every old video site I could think of.\n\nSometimes I feel like I showed up too late. I was still in primary school when those shows happened. It never would have occurred to me that, more than a decade later, I’d care so much about a gig I never went to. Some people have memories of being there. All I can do is keep replaying the videos. It’s a bit like internet archaeology.\n\nBut it’s not just the era I’m drawn to. There’s a humour in Brain Failure’s songs: things are complicated, life doesn’t always go your way, and yet you can still have a laugh with the world. Maybe it’s the Beijing suburbs in me, but something about it feels familiar. Lately my head’s been full of work, AI, and where I’m going next. These songs let all that noise settle down for a while.\n\nIt’s funny to think that a recording from more than a decade ago is still keeping me company through my headphones. I missed the shows, but I don’t think I’m too late to love the music. Hopefully I’ll make it to a show one day. If I’m going to sing off-key, I might as well make sure they hear it in person."
+      },
+      "zh": {
+        "title": "我沒趕上的腦濁樂隊和那個時代",
+        "body": "最近又在翻腦濁以前的不插電演出。保利劇院那場，我隔三岔五就要看一遍，還用 AI 存到了手機裡，出門戴上耳機，算是給自己請了支隨身樂隊。前兩天又惦記起 2010 年優倫斯那場，讓 AI 幫我到處找，優酷、土豆，能想到的老地方都想翻一遍。\n\n有時候會覺得自己來晚了。那些演出發生時，我還在上小學，根本想不到十幾年以後，會對一場沒去過的現場這麼上心。別人留的是現場記憶，我這邊只能使勁刷影片，多少有點網路考古的意思。\n\n但我喜歡的也不光是那個年代。腦濁的歌裡有一種幽默，事情挺複雜，日子也不總順，人卻還能帶點詼諧地跟這個世界聊兩句。我這個北京郊區人聽著，莫名就覺得熟悉。最近總在想工作、AI、以後往哪兒走，腦子裡挺熱鬧，聽這些歌的時候反倒能停下來一會兒。\n\n想想也挺神奇，十幾年前的一段聲音，現在還在我耳機裡陪著我。演出確實沒趕上，喜歡倒也不算遲到。希望以後能真去一次現場，唱跑調也得讓他們現場聽見吧。"
+      }
+    }
+  },
+  {
+    "id": "yours-bill",
+    "title": "Yours Bill：我做了一个记账 App",
+    "body": "给自己添个新东西：一个记账 App，叫 Yours Bill。\n\n名字还挺老实，你的账单。能把钱花在哪儿说清楚，就已经帮了不少忙。毕竟有些钱花的时候没觉得怎么样，凑到月底，突然就很有集体荣誉感了。\n\n现在这版，前面放了月度结余、收入和支出，往下是最近交易、支出分类，还有每天花了多少的图。咖啡、地铁、电影票，这些普通的小项目放在一起，倒也有点生活切片的意思。光看一个总数，知道钱少了；再往下看看，才知道日子大概是怎么过的。\n\n做这个 App，也给自己出了道题：一个页面究竟该说多少话？我希望打开它的时候，能很快找到想看的东西，也愿意再多看两眼。数字和图表当然重要，但也不想让记一笔账变成又做了一份报表，生活已经挺会布置作业了。\n\n之前还和 AI 琢磨了一句英文：Let Yours Bill tell your money story. 写完觉得挺会包装的哈哈，不过我确实喜欢这个意思。一杯咖啡、一张车票，有时候留下来的也不只是金额。\n\n先把它放在这里，给这个念头留个档。天马行空归天马行空，偶尔也得有个东西落地。",
+    "published_at": "2026-10-27T12:00:00+08:00",
+    "translations": {
+      "en": {
+        "title": "Yours Bill: I Made an Expense-Tracking App",
+        "body": "Made myself something new: an expense-tracking app called Yours Bill.\n\nYour bills. A pretty straightforward name. Just knowing where the money went is already a big help. Some purchases barely register at the time. Then the end of the month rolls around, and suddenly they’re showing a remarkable sense of teamwork.\n\nIn this version, the monthly balance, income, and spending come first. Below that are recent transactions, spending categories, and a chart of how much I spend each day. Coffee, train fares, cinema tickets: put all those ordinary little purchases together and you get a small slice of life. One total tells you the money’s gone. Look a little closer and you start to see how you’ve been living.\n\nBuilding the app also gave me a question to work through: how much should one screen have to say? I want to open it, quickly find what I’m looking for, and still feel like sticking around for another look. The numbers and charts matter, of course. But logging an expense shouldn’t feel like putting together yet another report. Life hands out enough homework as it is.\n\nI’d also been tossing around a line in English with AI: Let Yours Bill tell your money story. A bit of slick marketing, I thought when we finished, haha. But I do like the idea. A cup of coffee or a train ticket can leave you with more than just an amount on a bill.\n\nI’m leaving it here for now, as a record of this little idea. My mind can wander all it likes, but every so often, it’s good to actually make something."
+      },
+      "zh": {
+        "title": "Yours Bill：我做了一個記帳 App",
+        "body": "給自己添個新東西：一個記帳 App，叫 Yours Bill。\n\n名字還挺老實，你的帳單。能把錢花在哪兒說清楚，就已經幫了不少忙。畢竟有些錢花的時候沒覺得怎麼樣，湊到月底，突然就很有集體榮譽感了。\n\n現在這版，前面放了月度結餘、收入和支出，往下是最近交易、支出分類，還有每天花了多少的圖。咖啡、地鐵、電影票，這些普通的小項目放在一起，倒也有點生活切片的意思。光看一個總數，知道錢少了；再往下看看，才知道日子大概是怎麼過的。\n\n做這個 App，也給自己出了道題：一個頁面究竟該說多少話？我希望打開它的時候，能很快找到想看的東西，也願意再多看兩眼。數字和圖表當然重要，但也不想讓記一筆帳變成又做了一份報表，生活已經挺會布置作業了。\n\n之前還和 AI 琢磨了一句英文：Let Yours Bill tell your money story. 寫完覺得挺會包裝的哈哈，不過我確實喜歡這個意思。一杯咖啡、一張車票，有時候留下來的也不只是金額。\n\n先把它放在這裡，給這個念頭留個檔。天馬行空歸天馬行空，偶爾也得有個東西落地。"
+      }
+    }
+  },
+  {
     "id": "97a03abe-df05-42b4-82ed-1926e8081c21",
     "title": "Hello, Galaxy.",
     "body": "我叫高天骏，名字里一边是天，一边是马，我想我爸妈当年起名时，就是想把天马行空这四个字写进户口本吧。于是轮到我起名了，我就叫这个站名‘Galaxy’吧，算是顺着这个思路继续往上跑了哈哈。\n\n毕竟名字都跑到天上了，总得给那些项目、念头和临时起意的计划，找个大点的地方安放。这里算是我的个人星图，记下走过的路，也收留还没想清楚的方向。\n\n科技、AI、生活、音乐、艺术、爱，或者任何让我停下来多想一会儿的东西，我都想在这里写下自己的看法和理解。主题不设限，反正 Galaxy 听起来就挺能装。\n\nOK，欢迎你来到我的梦里。",
-    "published_at": "2026-10-01T07:25:37.381661+00:00"
+    "published_at": "2026-10-01T07:25:37.381661+00:00",
+    "translations": {
+      "en": {
+        "title": "Hello, Galaxy.",
+        "body": "I’m Tianjun Gao. My name brings together “sky” and “horse”—which makes me think my parents were trying to put “let your imagination run wild” down as my official name. So when it was my turn to name something, I went with Galaxy. Just following their lead and heading a little further up, haha.\n\nIf my name is already up in the sky, I might as well give my projects, ideas and spur-of-the-moment plans a little more room. Think of this as my own star map: a record of where I’ve been, with space for the directions I haven’t figured out yet.\n\nTechnology, AI, everyday life, music, art, love—or anything that makes me pause and think a little longer. I want to put my thoughts on all of it here. No limits on the subject matter. Galaxy sounds like it can hold quite a bit, after all.\n\nOK. Welcome to my dream."
+      },
+      "zh": {
+        "title": "Hello, Galaxy.",
+        "body": "我叫高天駿，名字裡一邊是天，一邊是馬，我想我爸媽當年起名時，就是想把天馬行空這四個字寫進戶口本吧。於是輪到我起名了，我就叫這個站名「Galaxy」吧，算是順著這個思路繼續往上跑了哈哈。\n\n畢竟名字都跑到天上了，總得給那些專案、念頭和臨時起意的計畫，找個大點的地方安放。這裡算是我的個人星圖，記下走過的路，也收留還沒想清楚的方向。\n\n科技、AI、生活、音樂、藝術、愛，或者任何讓我停下來多想一會兒的東西，我都想在這裡寫下自己的看法和理解。主題不設限，反正 Galaxy 聽起來就挺能裝。\n\nOK，歡迎你來到我的夢裡。"
+      }
+    }
   }
 ]
