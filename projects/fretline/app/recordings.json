@@ -1,0 +1,163 @@
+{
+  "version": 1,
+  "recordings": [
+    {
+      "appleIds": [
+        "1887664811"
+      ],
+      "isrc": "USUAN1100626",
+      "title": "Clear Air",
+      "album": "Somewhere Sunny – EP",
+      "artist": "Kevin MacLeod",
+      "durationMs": 183856,
+      "action": "demo",
+      "chordUrl": null,
+      "sourceName": "弦录"
+    },
+    {
+      "appleIds": [
+        "535824738",
+        "1721464906"
+      ],
+      "isrc": "TWK970300503",
+      "title": "晴天",
+      "album": "叶惠美",
+      "artist": "周杰伦",
+      "durationMs": 269747,
+      "chordUrl": "https://chordu.com/chords-tabs-%E6%99%B4%E5%A4%A9-id_SJKoWAd5ySo",
+      "sourceName": "ChordU"
+    },
+    {
+      "appleIds": [
+        "536115195"
+      ],
+      "isrc": "TWK970400702",
+      "title": "七里香",
+      "album": "七里香",
+      "artist": "周杰伦",
+      "durationMs": 297200,
+      "chordUrl": "https://chordu.com/chords-tabs-%E4%B8%83%E9%87%8C%E9%A6%99-id_U8E3j6y__BA",
+      "sourceName": "ChordU"
+    },
+    {
+      "appleIds": [
+        "1624001324"
+      ],
+      "isrc": "TWK970801511",
+      "title": "稻香",
+      "album": "魔杰座",
+      "artist": "周杰伦",
+      "durationMs": 223453,
+      "chordUrl": "https://chordu.com/chords-tabs-%E7%A8%BB%E9%A6%99-id_l6a5D6yxqEU",
+      "sourceName": "ChordU"
+    },
+    {
+      "appleIds": [
+        "536009642"
+      ],
+      "isrc": "TWK970500903",
+      "title": "夜曲",
+      "album": "11月的萧邦",
+      "artist": "周杰伦",
+      "durationMs": 228773,
+      "chordUrl": "https://chordu.com/chords-tabs-%E5%A4%9C%E6%9B%B2-id_Ii46Q7i4uuk",
+      "sourceName": "ChordU"
+    },
+    {
+      "appleIds": [
+        "1081381266"
+      ],
+      "isrc": "TWK230801601",
+      "title": "突然好想你",
+      "album": "后青春期的诗",
+      "artist": "五月天",
+      "durationMs": 265867,
+      "chordUrl": "https://chordu.com/chords-tabs-%E7%AA%81%E7%84%B6%E5%A5%BD%E6%83%B3%E4%BD%A0-id_EopCPbEj1FA",
+      "sourceName": "ChordU"
+    },
+    {
+      "appleIds": [
+        "1525936202"
+      ],
+      "isrc": "GBQCP1400014",
+      "title": "Supersonic (Remastered)",
+      "album": "Definitely Maybe (Deluxe Edition Remastered)",
+      "artist": "Oasis",
+      "durationMs": 283787,
+      "chordUrl": "https://chordu.com/chords-tabs-supersonic-id_AjLkppV51C4",
+      "sourceName": "ChordU",
+      "alternatives": [
+        {
+          "sourceName": "Chordify",
+          "chordUrl": "https://chordify.net/chords/oasis-songs/supersonic-3-chords"
+        }
+      ],
+      "practiceParts": [
+        {
+          "section": "主歌",
+          "chords": "F♯m → A → B7"
+        },
+        {
+          "section": "进副歌前",
+          "chords": "E → F♯m → E → C♯7"
+        },
+        {
+          "section": "副歌",
+          "chords": "D → A → E → F♯m"
+        }
+      ]
+    },
+    {
+      "appleIds": [
+        "1441164738",
+        "6818175782"
+      ],
+      "isrc": "GBAYE0601713",
+      "title": "Let It Be",
+      "album": "Let It Be · 2009 重制版",
+      "artist": "The Beatles",
+      "durationMs": 243027,
+      "chordUrl": "https://chordu.com/chords-tabs-let-it-be-remastered-2009--id_QDYfEBY9NM4",
+      "sourceName": "ChordU"
+    },
+    {
+      "appleIds": [
+        "1441164589",
+        "6818128871"
+      ],
+      "isrc": "GBAYE0601696",
+      "title": "Here Comes the Sun",
+      "album": "Abbey Road · 2009 重制版",
+      "artist": "The Beatles",
+      "durationMs": 185733,
+      "chordUrl": "https://chordu.com/chords-tabs-here-comes-the-sun-remastered-2009--id_xUNqsfFUwhY",
+      "sourceName": "ChordU"
+    },
+    {
+      "appleIds": [
+        "1441164805",
+        "6818180923"
+      ],
+      "isrc": "GBAYE0601477",
+      "title": "Yesterday",
+      "album": "Help! · 2009 重制版",
+      "artist": "The Beatles",
+      "durationMs": 125667,
+      "chordUrl": "https://chordu.com/chords-tabs-yesterday-remastered-2009--id_NrgmdOz227I",
+      "sourceName": "ChordU"
+    },
+    {
+      "appleIds": [
+        "1441133834",
+        "6818179453"
+      ],
+      "isrc": "GBAYE0601654",
+      "title": "Blackbird",
+      "album": "The Beatles（白色专辑）· 2009 重制版",
+      "artist": "The Beatles",
+      "durationMs": 138387,
+      "chordUrl": "https://chordu.com/chords-tabs-blackbird-remastered-2009--id_Man4Xw8Xypo",
+      "sourceName": "ChordU"
+    }
+  ]
+}

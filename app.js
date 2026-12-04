@@ -14,10 +14,24 @@ const projects=[
  {tab:'Research platform',short:'Research,\nwith attention.',title:'A clearer view of human attention.',category:'PRODUCT OWNER · FEB—JUN 2026',description:'A client-commissioned survey platform connecting experiment setup, A/B testing, and webcam-calibrated attention tracking in one researcher workflow.',stat:'6 languages',statLabel:'One experiment. A wider range of participants.',color:'var(--red)',ink:'var(--ink)',steps:['Design','Calibrate','Understand'],footer:'EXPERIMENTS / ATTENTION / PRIVACY',meta:'Sydney · Product Owner · Client-commissioned, live product',challenge:'Researchers needed a coherent journey from creating an experiment to collecting usable behavioural and attention data.',contribution:['Owned experiment setup, content configuration, A/B assignment, publication, participation, analysis, and export.','Designed random assignment and six-language delivery, with separate preview and live data and clear participation states.','Translated webcam calibration, click, and gaze data into attention-confidence and calibration-quality metrics. Set a no-video-storage privacy boundary.','Coordinated a team of eight across front-end, back-end, and tracking modules, and contributed to the Next.js/React calibration experience.'],outcome:'Defined completion, required-response, and low-quality-session rules so exported data could be used directly in research analysis.',result:'Research-ready data'},
  {tab:'Flash Man',short:'Real tasks.\nIntelligent agents.',title:'From a simple request to a real delivery.',category:'PRODUCT LEAD · MAR—SEP 2025',description:'A Sydney errand product, built from zero. An AI agent translated natural-language orders into coordinated tasks, with clear boundaries for exceptions and human decisions.',stat:'88–92%',statLabel:'On-time rate across approximately 60–100 trial orders.',color:'var(--yellow)',ink:'var(--ink)',steps:['Intent','Tools','Fulfilment'],footer:'AGENTS / ORCHESTRATION / OPERATIONS',meta:'Sydney · Product Lead · Local errand app',challenge:'Everyday errands contain messy details: substitutions, changed addresses, delays, and incomplete instructions. An agent needed to work within real fulfilment rules.',contribution:['Designed an intent parsing, task decomposition, tool calling, and state update workflow for natural-language ordering and dispatch.','Used the order state machine to define context, task boundaries, and execution rules.','Designed exception detection, failure recovery, and duplicate-execution safeguards.','Required manual confirmation for low-confidence, high-risk, and irreversible actions, and iterated using real orders and exception cases.'],outcome:'Approximately 60–100 trial orders achieved an 88–92% on-time rate, 5–8% cancellation rate, and a complaint rate below 4%. These are pilot results.',result:'60–100 trial orders'},
  {tab:'AI + GIS',short:'Less friction.\nBetter journeys.',title:'Making complex maps easier to navigate.',category:'PRODUCT INTERN · JUN—AUG 2025',description:'Product discovery, conversion improvements, and AI use-case research for a GIS platform—connecting user behaviour with decisions the team could act on.',stat:'+15% CTR',statLabel:'CTR +15%, CVR +12% relative to the pre-release period.',color:'var(--blue)',ink:'#fff',steps:['Discover','Prioritize','Validate'],footer:'GIS / PRODUCT DISCOVERY / MEASUREMENT',meta:"Beijing · Product Intern, AI / GIS · Beijing De’an IoT Technology",challenge:'The journey from advertising to a GIS landing page had friction in interaction feedback, performance, information density, and conversion guidance.',contribution:['Benchmarked five competing products, including Google Maps and Amap Open Platform, and created a prioritized product improvement backlog.','Designed improvements to interaction feedback, information architecture, and conversion guidance.','Worked with product, engineering, and business stakeholders through requirements review, implementation, testing, and launch.','Built a KPI framework for CTR, CVR, and bounce rate, and explored GeoAI, spatial analytics, visualization, and decision-support use cases.'],outcome:'After release, CTR rose 15% and CVR 12% relative to the pre-release period; this was a before-and-after comparison, not an A/B test.',result:'+12% conversion rate'},
- {tab:'raizz growth',short:'Create. Publish.\nLearn. Repeat.',title:'Closing the loop between content and growth.',category:'PRODUCT GROWTH INTERN · JUL 2026—PRESENT',description:'AI-assisted content and search-growth work for raizz, a sleep-tech product by axi, from search intent and human review to publishing and diagnosis.',stat:'50 articles',statLabel:'Supported launches or updates, plus 12 website pages.',color:'var(--green)',ink:'var(--ink)',steps:['Create','Review','Publish'],footer:'AI WORKFLOWS / SEARCH / GROWTH',meta:'Shenzhen · Product Growth Intern · axi · Product: raizz',challenge:'Scaling useful content required a dependable workflow connecting research, multi-model generation, human quality review, publishing, and search monitoring.',contribution:['Produced 25 new articles and optimized 16 existing pieces using ChatGPT, Claude, and Gemini alongside human review.','Owned HTML checks, image and alt-text configuration, sitemap updates, and GitHub submissions.','Monitored Google Search Console and helped resolve 12 indexing or web-page issues through diagnosis and iteration.','Evaluated 85+ creators and 34+ websites or media outlets, shortlisting 13 high-fit opportunities for further outreach.'],outcome:'Supported the launch or update of 50 articles and 12 website pages, with a closed-loop process from production to monitoring and improvement.',result:'12 issues resolved'}
+ {tab:'raizz growth',short:'Create. Publish.\nLearn. Repeat.',title:'Closing the loop between content and growth.',category:'PRODUCT GROWTH INTERN · JUL 2026—PRESENT',description:'AI-assisted content and search-growth work for raizz, a sleep-tech product by axi, from search intent and human review to publishing and diagnosis.',stat:'50 articles',statLabel:'Supported launches or updates, plus 12 website pages.',color:'var(--green)',ink:'var(--ink)',steps:['Create','Review','Publish'],footer:'AI WORKFLOWS / SEARCH / GROWTH',meta:'Shenzhen · Product Growth Intern · axi · Product: raizz',challenge:'Scaling useful content required a dependable workflow connecting research, multi-model generation, human quality review, publishing, and search monitoring.',contribution:['Produced 25 new articles and optimized 16 existing pieces using ChatGPT, Claude, and Gemini alongside human review.','Owned HTML checks, image and alt-text configuration, sitemap updates, and GitHub submissions.','Monitored Google Search Console and helped resolve 12 indexing or web-page issues through diagnosis and iteration.','Evaluated 85+ creators and 34+ websites or media outlets, shortlisting 13 high-fit opportunities for further outreach.'],outcome:'Supported the launch or update of 50 articles and 12 website pages, with a closed-loop process from production to monitoring and improvement.',result:'12 issues resolved'},
+ {
+   tab: 'Fretline',
+   appPath: '/tianjun-portfolio/projects/fretline/app/',
+   short: 'One more\nlisten.',
+   title: 'Fretline',
+   category: 'PERSONAL PROJECT · DEC 2026',
+   description: 'A guitar practice app that pairs recordings with tablature. Tap a bar to hear it again and work out the parts that still need a closer listen.',
+   stat: '4:44',
+   statLabel: 'One Oasis track. A whole evening with the guitar.',
+   color: '#f18936',
+   ink: 'var(--ink)',
+   steps: ['Listen', 'Play', 'Repeat'],
+   footer: 'GUITAR / TABLATURE / PLAY ALONG'
+ }
 ];
 
-// Chinese copy is edited from the supplied Chinese résumé, not translated from English.
+// The Chinese case summaries follow the original project materials.
 const projectsZh = [
   {
     "tab": "實驗與注意力",
@@ -121,14 +135,54 @@ const projectsZh = [
     ],
     "outcome": "支持 50 篇文章及 12 個站點頁面上線或更新，形成內容生產—頁面發佈—搜索監控—問題定位—迭代優化的完整閉環。",
     "result": "12 個索引 / Web 頁面異常"
+  },
+  {
+    tab: '弦錄 Fretline',
+    short: '剛才那裡\n再放一次',
+    title: '弦錄 Fretline',
+    category: '個人項目 · 2026.12',
+    description: '把錄音和六線譜放在一起的吉他練習 App。點一小節就能回到那裡，聽清楚了，再拿起琴試一遍。',
+    statLabel: '一首 Oasis，夠彈一個晚上。',
+    steps: ['聽一遍', '彈一遍', '再來一次'],
+    footer: '吉他 / 六線譜 / 跟彈'
   }
 ];
-function localizedProject(i) { return language !== 'en' ? {...projects[i], ...projectsZh[i]} : projects[i]; }
-document.querySelector('#project-content').innerHTML=`<div class="project-tabs" role="tablist" aria-label="Selected projects">${projects.map((p,i)=>`<button type="button" role="tab" id="tab-${i}" aria-controls="project-panel" aria-selected="${i===0}" tabindex="${i===0?0:-1}" data-project="${i}"><span>0${i+1}</span>${p.tab}</button>`).join('')}</div><div id="project-panel" class="project-panel" role="tabpanel" aria-labelledby="tab-0" tabindex="0"></div><p class="project-footnote">FOUR PROJECTS. DIFFERENT PROBLEMS. THE SAME CURIOSITY.</p>`;
+const fretlineSimplified = {
+  tab: '弦录 Fretline',
+  short: '刚才那里\n再放一次',
+  title: '弦录 Fretline',
+  category: '个人项目 · 2026.12',
+  description: '把录音和六线谱放在一起的吉他练习 App。点一小节就能回到那里，听清楚了，再拿起琴试一遍。',
+  statLabel: '一首 Oasis，够弹一个晚上。',
+  steps: ['听一遍', '弹一遍', '再来一次'],
+  footer: '吉他 / 六线谱 / 跟弹'
+};
+function localizedProject(index) {
+  const project = projects[index];
+  if (language === 'en') return project;
+  const copy = language === 'zh-CN' && project.appPath ? fretlineSimplified : projectsZh[index];
+  return {...project, ...copy};
+}
+const projectNumber = index => String(index + 1).padStart(2, '0');
+document.querySelector('#project-content').innerHTML=`<div class="project-tabs" role="tablist" aria-label="Selected projects">${projects.map((p,i)=>`<button type="button" role="tab" id="tab-${i}" aria-controls="project-panel" aria-selected="${i===0}" tabindex="${i===0?0:-1}" data-project="${i}"><span>${projectNumber(i)}</span>${p.tab}</button>`).join('')}</div><div id="project-panel" class="project-panel" role="tabpanel" aria-labelledby="tab-0" tabindex="0"></div><p class="project-footnote">DIFFERENT PROBLEMS. THE SAME CURIOSITY.</p>`;
 let activeProject=0;
-const projectRoutes={0:"/tianjun-portfolio/projects/cs14-attention-platform/",1:"/tianjun-portfolio/projects/flash-man/",2:"/tianjun-portfolio/projects/deyan-gis-internship/",3:"/tianjun-portfolio/projects/raizz-growth/"};
-function renderProject(i,focus=false){activeProject=i;const p=localizedProject(i);document.querySelectorAll('[data-project]').forEach((b,n)=>{b.innerHTML=`<span>0${n+1}</span>${ui(localizedProject(n).tab)}`;b.setAttribute('aria-selected',n===i);b.tabIndex=n===i?0:-1;if(n===i&&focus)b.focus();});const panel=document.querySelector('#project-panel');panel.setAttribute('aria-labelledby',`tab-${i}`);panel.innerHTML=ui(`<div class="project-visual" style="background:${p.color};color:${p.ink}"><div class="visual-top"><span>${language !== 'en' ? '項目手記' : 'FIELD NOTES'} — 0${i+1}</span><span>Galaxy</span></div><div class="visual-title">${p.short.replace('\n','<br>')}</div><div class="mini-flow" aria-label="${p.steps.join(language !== 'en' ? '，然後' : ', then ')}">${p.steps.map((s,n)=>(n?'<b aria-hidden="true"></b>':'')+`<span>${s}</span>`).join('')}</div><div class="visual-bottom"><span>${p.footer}</span><span>0${i+1}/04</span></div></div><div class="project-info"><p class="eyebrow">${p.category}</p><h3>${p.title}</h3><p class="project-description">${p.description}</p><div class="project-stat">${p.stat}${p.statUnit ? `<span class="stat-unit">${p.statUnit}</span>` : ''}</div><p class="stat-label">${p.statLabel}</p>${projectRoutes[i]?'<a class="text-button" id="read-case" href="'+projectRoutes[i]+'">':'<button class="text-button" id="read-case" type="button">'}${language !== 'en' ? '探索項目' : 'Explore the project'}<span aria-hidden="true" class="action-arrow">↗</span>${projectRoutes[i]?'</a>':'</button>'}</div>`);if(!projectRoutes[i])document.querySelector('#read-case').addEventListener('click',openCase);}
-document.querySelectorAll('[data-project]').forEach((b,i)=>{b.addEventListener('click',()=>renderProject(i));b.addEventListener('keydown',e=>{let next;if(e.key==='ArrowRight')next=(i+1)%4;if(e.key==='ArrowLeft')next=(i+3)%4;if(e.key==='Home')next=0;if(e.key==='End')next=3;if(next!==undefined){e.preventDefault();renderProject(next,true);}});});
+const projectRoutes={0:"/tianjun-portfolio/projects/cs14-attention-platform/",1:"/tianjun-portfolio/projects/flash-man/",2:"/tianjun-portfolio/projects/deyan-gis-internship/",3:"/tianjun-portfolio/projects/raizz-growth/",4:"/tianjun-portfolio/projects/fretline/"};
+function renderProject(i,focus=false){activeProject=i;const p=localizedProject(i);document.querySelectorAll('[data-project]').forEach((b,n)=>{b.innerHTML=`<span>${projectNumber(n)}</span>${ui(localizedProject(n).tab)}`;b.setAttribute('aria-selected',n===i);b.tabIndex=n===i?0:-1;if(n===i&&focus)b.focus();});const panel=document.querySelector('#project-panel');panel.setAttribute('aria-labelledby',`tab-${i}`);panel.innerHTML=ui(`<div class="project-visual" style="background:${p.color};color:${p.ink}"><div class="visual-top"><span>${language !== 'en' ? '項目手記' : 'FIELD NOTES'} — ${projectNumber(i)}</span><span>Galaxy</span></div><div class="visual-title">${p.short.replace('\n','<br>')}</div><div class="mini-flow" aria-label="${p.steps.join(language !== 'en' ? '，然後' : ', then ')}">${p.steps.map((s,n)=>(n?'<b aria-hidden="true"></b>':'')+`<span>${s}</span>`).join('')}</div><div class="visual-bottom"><span>${p.footer}</span><span>${projectNumber(i)}/${projectNumber(projects.length - 1)}</span></div></div><div class="project-info"><p class="eyebrow">${p.category}</p><h3>${p.title}</h3><p class="project-description">${p.description}</p><div class="project-stat">${p.stat}${p.statUnit ? `<span class="stat-unit">${p.statUnit}</span>` : ''}</div><p class="stat-label">${p.statLabel}</p>${projectRoutes[i]?'<a class="text-button" id="read-case" href="'+projectRoutes[i]+'">':'<button class="text-button" id="read-case" type="button">'}${language !== 'en' ? '探索項目' : 'Explore the project'}<span aria-hidden="true" class="action-arrow">↗</span>${projectRoutes[i]?'</a>':'</button>'}${p.appPath ? `<a class="text-button fretline-launch" href="${p.appPath}">${language === 'en' ? 'Open Fretline' : language === 'zh-CN' ? '打开弦录' : '打開弦錄'}<span aria-hidden="true" class="action-arrow">↗</span></a>` : ''}</div>`);if(!projectRoutes[i])document.querySelector('#read-case').addEventListener('click',openCase);}
+document.querySelectorAll('[data-project]').forEach((button, index) => {
+  button.addEventListener('click', () => renderProject(index));
+  button.addEventListener('keydown', event => {
+    const last = projects.length - 1;
+    const targets = {
+      ArrowRight: (index + 1) % projects.length,
+      ArrowLeft: (index + last) % projects.length,
+      Home: 0,
+      End: last
+    };
+    if (!Object.hasOwn(targets, event.key)) return;
+    event.preventDefault();
+    renderProject(targets[event.key], true);
+  });
+});
 document.querySelector('#about-content').innerHTML=`<div class="about-grid"><div><p class="small-title">MY TOOLKIT</p><div class="toolkit-groups"><div class="skill-list"><span>Agent workflows</span><span>Tool calling &amp; context</span><span>Human-in-the-loop</span><span>Failure recovery</span><span>ChatGPT / Claude / Gemini</span><span>Cursor</span><span>User &amp; competitor research</span><span>PRDs</span><span>Figma / Axure</span><span>A/B testing</span><span>SQL / Python / R</span><span>Excel / Tableau</span><span>Funnels &amp; KPIs</span><span>SEO / GEO</span><span>Search Console</span><span>React / Next.js</span><span>GitHub</span><span>SuperMap</span></div></div><div class="about-recognition"><p class="small-title">RECOGNITION <span>2023</span></p><div class="award-line"><div aria-hidden="true" class="award-mark"><i></i><b></b></div><div><h3>Provincial first prize</h3><p>National College Student<br/>Advertising Art Competition</p></div></div><ul class="award-list"><li><span>2022–23</span><p>University Third-Class Scholarship<br>Outstanding Class Leader</p></li><li><span>2021–22</span><p>University Second-Class Scholarship</p></li></ul></div></div><div class="about-education"><p class="small-title">EDUCATION</p><div class="education"><p><strong>The University of Sydney</strong>Master of Data Science<br/><span>NOV 2024 — DEC 2026<br/>TOP 15% · AVERAGE 72/100</span></p><p><strong>Hebei University of Science and Technology</strong>B.Eng. in Communication Engineering<br/><span>2020 — 2024 · TOP 5% · GPA 3.58/4.00</span></p></div><div class="about-languages"><p class="small-title">LANGUAGES</p><p><strong>Mandarin</strong> Native · Putonghua Level 2-A</p><p><strong>English</strong> Working proficiency<br/><span>IELTS 6.5 · Reading 7.5</span></p><ul class="language-practice"><li><strong>Research</strong><p>Independent research into English-language sources and competing products.</p></li><li><strong>Teamwork</strong><p>Cross-cultural communication, requirements discussions and product delivery with international teams.</p></li></ul></div></div></div>`;
 const dialog=document.createElement('dialog');dialog.setAttribute('aria-labelledby','case-title');dialog.innerHTML='<div class="modal-header"><span>SELECTED WORK / CASE NOTES</span><button type="button" id="close-case">Close ✕</button></div><div class="modal-body" id="case-body"></div>';document.body.append(dialog);
 function openCase(){const p=localizedProject(activeProject);document.querySelector('#case-body').innerHTML=ui(`<p class="eyebrow">0${activeProject+1} — ${p.tab.toUpperCase()}</p><h2 id="case-title">${p.title}</h2><p class="modal-meta">${p.meta}</p><h3>${language !== 'en' ? '項目背景' : 'The challenge'}</h3><p>${p.challenge}</p><h3>${language !== 'en' ? '工作內容' : 'What I did'}</h3><ul>${p.contribution.map(x=>`<li>${x}</li>`).join('')}</ul><div class="modal-result"><strong>${p.result}</strong><p>${p.outcome}</p></div>`);if(!dialog.open) dialog.showModal();dialog.scrollTop=0;document.body.style.overflow='hidden';}
@@ -176,7 +230,7 @@ const translatedSections = [
  ],
  [
   ".hero-bottom",
-  "<span>產品思考 · 動手實踐</span><span>悉尼 / 深圳</span><span class=\"index-mark\">01 / 04</span>"
+  "<span>產品思考 · 動手實踐</span><span>悉尼 / 深圳</span><span class=\"index-mark\">01 / 05</span>"
  ],
  [
   "#work .eyebrow",

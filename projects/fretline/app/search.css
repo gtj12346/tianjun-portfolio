@@ -1,0 +1,108 @@
+#songSearch {
+  position: relative;
+  margin: 0 0 18px;
+}
+.find-bar { display: flex; align-items: stretch; gap: 10px; }
+.find-query {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  padding: 0 14px;
+  border: 1px solid #cbd5c8;
+  border-radius: 9px;
+  background: var(--paper);
+  color: #69806b;
+}
+.find-query:focus-within { border-color: #608267; box-shadow: 0 0 0 2px #65826724; }
+#songQuery {
+  width: 100%;
+  height: 45px;
+  appearance: none;
+  min-width: 0;
+  padding: 0;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  outline: 0;
+  font: 16px var(--sans);
+}
+#songQuery::placeholder { color:#69776c; }
+.find-manage { padding-left: 16px; padding-right: 16px; }
+.find-suggestions { display:flex; gap:8px; align-items:center; margin:7px 1px 0; color:var(--muted); font-size:12px; }
+.find-suggestions button { padding:2px 8px; border:0; border-radius:4px; background:#e9eee3; color:#39523e; font:inherit; }
+.find-suggestions button:hover { background:#e0e9d8; }
+.find-results {
+  z-index: 4;
+  position: absolute;
+  top: 49px;
+  left: 0;
+  right: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  max-height: min(480px,60vh);
+  border: 1px solid #ced8ca;
+  border-radius: 10px;
+  background: var(--paper);
+  box-shadow: 0 12px 32px #24463226;
+  padding: 5px 13px;
+}
+.find-heading,.lib-heading { display:flex; justify-content:space-between; color:var(--muted); font-size:13px; padding:7px 3px 6px; }
+.find-result,.lib-row { display:flex; gap:11px; align-items:center; padding:9px 3px; }
+.find-result + .find-result,.lib-row + .lib-row { border-top: 1px solid #e7eadf; }
+.find-mark {
+  width:34px; height:34px; flex-shrink:0;
+  background:#f5edda; color:#846634; border-radius:7px;
+  display:grid; place-items:center;
+}
+.find-mark.local { background:#e9f0e4; color:#4b7056; }
+.find-mark .ic { width:16px; height:16px; }
+.find-song { flex:1; min-width:0; }
+.find-song strong,.find-song small { display:block; overflow-wrap:anywhere; }
+.find-song strong { font-size:15px; font-weight:620; line-height:1.4; }
+.find-song small { font-size:12px; color:#657263; line-height:1.4; margin-top:3px; }
+.find-action,.find-site,.find-more,.lib-remove {
+  display:inline-flex; gap:5px; align-items:center; justify-content:center;
+  font-size:13px; font-family:inherit; white-space:nowrap;
+  min-height:32px; cursor:pointer; text-decoration:none;
+}
+.find-action { border:1px solid #ced7c8; color:#3c5743; background:#fffef9; border-radius:6px; padding:4px 10px; }
+.find-action.local { background:#eaf0e2; border-color:#d2dec9; color:#2e5438; }
+.find-action:hover:not(:disabled) { background:#e4ecd9; }
+.find-action .ic,.find-site .ic { width:13px; height:13px; }
+.find-empty,.lib-empty { padding:12px 3px; margin:0; font-size:14px; color:var(--muted); }
+.find-bottom { display:flex; justify-content:space-between; gap:6px; align-items:center; flex-wrap:wrap; border-top:1px solid var(--line); padding:7px 3px; }
+.find-bottom small { font-size:12px; color:var(--muted); }
+.find-site,.find-more { color:#315840; border:0; padding:3px 0; background:transparent; }
+.find-more:hover,.find-site:hover,.lib-remove:hover { text-decoration:underline; }
+.find-notice { color:#79502e; font-size:13px; }
+.find-notice:not(:empty) { display:block; margin-top:6px; }
+.apple-track { padding:4px 3px 10px; }
+.recording-status { color:#365a40; font-size:14px; }
+.recording-actions { display:flex; flex-wrap:wrap; gap:6px; }
+.recording-parts { display:grid; grid-template-columns:auto 1fr; gap:4px 14px; margin:0 3px 12px; font-size:14px; }
+.recording-parts dt { color:var(--muted); }
+.recording-parts dd { margin:0; font-weight:600; }
+.find-results > .find-more { margin:0 3px 7px; }
+#musicLibraryDialog { max-width:min(540px,calc(100vw - 32px)); max-height:min(80vh,720px); }
+.lib-import { display:flex; gap:8px; flex-wrap:wrap; }
+.lib-import .primary,.lib-import .secondary { padding:8px 13px; font-size:14px; }
+.lib-format,.lib-status { margin:8px 0 0; font-size:12px; color:#61705e; }
+.lib-status { font-size:13px; overflow-wrap:anywhere; }
+.lib-status:empty { display:none; }
+.lib-heading { margin-top:18px; border-top:1px solid var(--line); padding-top:13px; }
+.lib-heading strong { font-size:14px; color:var(--ink); }
+.lib-remove { color:#805b4c; padding:3px 1px; border:0; background:transparent; }
+@media(max-width:600px){
+  #songSearch{margin-bottom:13px;}
+  .find-bar{gap:7px;}
+  .find-query{padding:0 9px;gap:5px;}
+  .find-manage{padding:6px 9px;gap:5px;}
+  #songQuery{height:42px;}
+  .find-results{top:46px;padding:4px 9px;}
+  .find-mark{display:none;}
+  .find-song strong{font-size:14px;}
+  .find-result,.lib-row{gap:8px;}
+  .find-action{padding:4px 7px;min-height:36px;}
+}

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><base href="../">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#103e36">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="弦录">
+<meta name="description" content="弦录将 MP3、WAV 原曲转换为按小节对齐的伴奏和弦与吉他六线谱，支持离线使用。">
+<title>弦录 Fretline · 扒谱工作台</title>
+<link rel="manifest" href="./manifest.webmanifest" crossorigin="use-credentials">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./search.css">
+<script type="module" src="./workbench-1.3.3.js"></script>
+</head>
+<body>
+<header class="top"><div class="topin">
+  <a href="./" class="brand" aria-label="弦录工作台"><img src="./icon.svg" alt=""><b>弦录</b><span>Fretline</span></a>
+  <div class="topright"><span id="device"><i class="dot"></i><span>本地工作台</span></span><span class="rule"></span><button type="button" class="install plain" id="updateWorkbench" hidden>更新工作台</button><button class="install plain" id="install"><i data-icon="install"></i><span>安装应用</span></button></div>
+</div></header>
+<main>
+  <section class="intro"><div><h1>扒谱工作台</h1><p>粘贴 Apple Music 歌曲链接找同步和弦，也可以上传原曲扒谱。</p></div><button id="upload" class="primary"><i data-icon="upload"></i>上传音频</button></section>
+  <section id="songSearch" aria-label="搜索吉他谱"></section>
+  <section id="deck" aria-label="原曲播放器">
+    <div class="trackrow"><div class="art"><img src="./cover.jpg" alt="原声吉他琴身与琴弦特写"></div><div class="trackinfo"><span class="source" id="source"><i class="dot"></i>示例音频</span><h2 id="trackTitle">Clear Air</h2><p id="artist">Kevin MacLeod<span>·</span>原声吉他</p></div><div class="audio-tag"><i data-icon="signal"></i><span>原曲音轨</span></div></div>
+    <div class="wave-outer"><div id="wave" class="wave" role="slider" aria-label="原曲播放进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><canvas id="waveCanvas"></canvas><span id="needle"></span></div><div id="ruler" class="ruler"></div></div>
+    <div class="transport"><div class="transleft"><button id="play" class="play" aria-label="播放原曲"><i data-icon="play"></i></button><button id="back" class="transicon" aria-label="上一小节" title="上一小节"><i data-icon="prev"></i></button><button id="next" class="transicon" aria-label="下一小节" title="下一小节"><i data-icon="next"></i></button><span class="time"><b id="clock">00:00</b><span>/</span><span id="total">03:03</span></span></div><div class="transright"><button id="speed" title="切换播放速度" aria-label="播放速度">1.0×</button><span class="deckrule"></span><button id="mute" class="transicon" aria-label="静音"><i data-icon="volume"></i></button><input id="volume" type="range" min="0" max="1" step=".01" value=".8" aria-label="音量"></div></div>
+  </section>
+  <section class="score" id="score"><div class="scorehead"><div class="scoretitle"><div class="notation"><i data-icon="score"></i></div><h2>吉他谱</h2><span id="barcount"></span></div><div class="scoreactions"><label class="follow"><input id="follow" type="checkbox" checked><span class="switch"></span>跟随播放</label><button class="secondary" id="selectRange"><i data-icon="region"></i>选段重扒</button></div></div>
+    <div id="selection" hidden></div>
+    <div class="paper"><div class="paperhead"><div class="views" role="group" aria-label="谱面视图"><button id="allView" class="view active" aria-pressed="true">完整谱</button><button id="chordView" class="view" aria-pressed="false">仅和弦</button></div><div class="props"><span id="tempo"><i data-icon="tempo"></i><b>—</b></span><span id="meter">—</span><span class="tuning">标准调弦</span></div></div>
+    <div id="sheet"><div class="loading">正在载入示例谱…</div></div></div>
+  </section>
+  <footer><span><i data-icon="lock"></i>音频仅在此设备处理</span><button id="about" class="plain">关于谱面与录音</button></footer>
+</main>
+<div id="miniPlayer" hidden aria-label="跟弹播放控制"><button type="button" class="play" id="miniPlay" aria-label="播放原曲"><i data-icon="play"></i></button><div class="mini-track"><strong id="miniTitle"></strong><span id="miniBar"></span></div><span id="miniTime"></span><button id="miniPrev" class="transicon" aria-label="上一小节"><i data-icon="prev"></i></button><button id="miniNext" class="transicon" aria-label="下一小节"><i data-icon="next"></i></button></div>
+<audio id="audio" preload="metadata"></audio>
+<dialog id="uploadDialog"><form method="dialog" class="modal-head"><h2 id="importTitle">上传音频</h2><button class="close" aria-label="关闭"><i data-icon="close"></i></button></form><p class="modal-desc" id="importDescription">选择完整的 MP3、WAV 或无保护的 M4A，生成跟原曲对齐的吉他谱。</p>
+<label class="drop" id="drop"><input type="file" id="file" accept=".mp3,.wav,.m4a,audio/mpeg,audio/wav,audio/x-wav,audio/mp4"><span class="dropicon"><i data-icon="upload"></i></span><strong id="filename">选择或拖入音频文件</strong><span id="filemeta">MP3、WAV 或 M4A</span></label>
+<div id="workStatus" aria-live="polite"></div><progress id="progress" hidden max="1" value="0"></progress><div class="modalfoot"><button id="cancelUpload" class="secondary">取消</button><button id="start" class="primary" disabled><i data-icon="signal"></i>开始扒谱</button></div>
+</dialog>
+<dialog id="infoDialog"><form method="dialog" class="modal-head"><h2 id="infoTitle"></h2><button class="close" aria-label="关闭"><i data-icon="close"></i></button></form><div id="infoBody"></div></dialog>
+<div id="toast" role="status"></div>
+</body></html>

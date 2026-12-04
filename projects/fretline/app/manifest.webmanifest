@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "弦录 · 吉他扒谱",
+  "short_name": "弦录",
+  "description": "导入原曲，识别和弦与吉他指法，跟随原曲练习。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#103e36",
+  "background_color": "#103e36",
+  "categories": ["music", "education"],
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
