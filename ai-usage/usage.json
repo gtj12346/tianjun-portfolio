@@ -1,132 +1,136 @@
 {
   "schemaVersion": 2,
   "source": "TokenTracker + Magpie",
-  "updatedAt": "2026-10-15T12:19:56.615425+08:00",
-  "timezone": "Asia/Singapore",
-  "totalTokens": 4913193518,
+  "updatedAt": "2026-12-04T17:14:34.396920+08:00",
+  "timezone": "Asia/Shanghai",
+  "totalTokens": 7782199679,
   "daily": [
     {
-      "date": "2026-09-16",
-      "tokens": 39882825
+      "date": "2026-11-05",
+      "tokens": 9845239
     },
     {
-      "date": "2026-09-17",
-      "tokens": 87537954
+      "date": "2026-11-06",
+      "tokens": 23573993
     },
     {
-      "date": "2026-09-18",
-      "tokens": 118348144
-    },
-    {
-      "date": "2026-09-19",
-      "tokens": 11895515
-    },
-    {
-      "date": "2026-09-20",
-      "tokens": 465492541
-    },
-    {
-      "date": "2026-09-21",
-      "tokens": 97319835
-    },
-    {
-      "date": "2026-09-22",
-      "tokens": 430278469
-    },
-    {
-      "date": "2026-09-23",
-      "tokens": 209263403
-    },
-    {
-      "date": "2026-09-24",
-      "tokens": 15211914
-    },
-    {
-      "date": "2026-09-25",
-      "tokens": 647023728
-    },
-    {
-      "date": "2026-09-26",
-      "tokens": 99612221
-    },
-    {
-      "date": "2026-09-27",
+      "date": "2026-11-07",
       "tokens": 0
     },
     {
-      "date": "2026-09-28",
-      "tokens": 6056370
+      "date": "2026-11-08",
+      "tokens": 24161750
     },
     {
-      "date": "2026-09-29",
-      "tokens": 21296501
+      "date": "2026-11-09",
+      "tokens": 339455602
     },
     {
-      "date": "2026-09-30",
-      "tokens": 28320074
+      "date": "2026-11-10",
+      "tokens": 206787203
     },
     {
-      "date": "2026-10-01",
-      "tokens": 34094864
+      "date": "2026-11-11",
+      "tokens": 216140027
     },
     {
-      "date": "2026-10-02",
+      "date": "2026-11-12",
+      "tokens": 190817471
+    },
+    {
+      "date": "2026-11-13",
+      "tokens": 183554390
+    },
+    {
+      "date": "2026-11-14",
+      "tokens": 605094
+    },
+    {
+      "date": "2026-11-15",
       "tokens": 0
     },
     {
-      "date": "2026-10-03",
-      "tokens": 47847576
+      "date": "2026-11-16",
+      "tokens": 36730855
     },
     {
-      "date": "2026-10-04",
-      "tokens": 11505392
+      "date": "2026-11-17",
+      "tokens": 9223524
     },
     {
-      "date": "2026-10-05",
-      "tokens": 70377028
+      "date": "2026-11-18",
+      "tokens": 29304747
     },
     {
-      "date": "2026-10-06",
-      "tokens": 20194733
+      "date": "2026-11-19",
+      "tokens": 16386180
     },
     {
-      "date": "2026-10-07",
-      "tokens": 587737
+      "date": "2026-11-20",
+      "tokens": 0
     },
     {
-      "date": "2026-10-08",
-      "tokens": 81970622
+      "date": "2026-11-21",
+      "tokens": 4572707
     },
     {
-      "date": "2026-10-09",
-      "tokens": 208525871
+      "date": "2026-11-22",
+      "tokens": 0
     },
     {
-      "date": "2026-10-10",
-      "tokens": 43281165
+      "date": "2026-11-23",
+      "tokens": 194107959
     },
     {
-      "date": "2026-10-11",
-      "tokens": 143632
+      "date": "2026-11-24",
+      "tokens": 197283764
     },
     {
-      "date": "2026-10-12",
-      "tokens": 276233468
+      "date": "2026-11-25",
+      "tokens": 31595073
     },
     {
-      "date": "2026-10-13",
-      "tokens": 245169367
+      "date": "2026-11-26",
+      "tokens": 112395712
     },
     {
-      "date": "2026-10-14",
-      "tokens": 294184276
+      "date": "2026-11-27",
+      "tokens": 176829525
     },
     {
-      "date": "2026-10-15",
-      "tokens": 194097001
+      "date": "2026-11-28",
+      "tokens": 83012506
+    },
+    {
+      "date": "2026-11-29",
+      "tokens": 200544
+    },
+    {
+      "date": "2026-11-30",
+      "tokens": 2454782
+    },
+    {
+      "date": "2026-12-01",
+      "tokens": 3844370
+    },
+    {
+      "date": "2026-12-02",
+      "tokens": 15106894
+    },
+    {
+      "date": "2026-12-03",
+      "tokens": 3445833
+    },
+    {
+      "date": "2026-12-04",
+      "tokens": 143568857
     }
   ],
   "models": [
+    {
+      "name": "gpt-6-astra",
+      "tokens": 2540949777
+    },
     {
       "name": "swe-2-max",
       "tokens": 1386146627
@@ -136,72 +140,80 @@
       "tokens": 916565862
     },
     {
-      "name": "gpt-6-astra",
-      "tokens": 688389781
-    },
-    {
       "name": "gpt-5.5",
-      "tokens": 641653650
+      "tokens": 641747078
     },
     {
       "name": "gpt-5.6-sol",
       "tokens": 576523248
     },
     {
+      "name": "gpt-6.2-astra",
+      "tokens": 432114910
+    },
+    {
+      "name": "grok-bot-cua",
+      "tokens": 382561088
+    },
+    {
+      "name": "grok-bot-default",
+      "tokens": 223727640
+    },
+    {
       "name": "gpt-6-luna",
       "tokens": 142549418
     },
     {
-      "name": "grok-bot-cua",
-      "tokens": 139724208
+      "name": "codex-auto-review",
+      "tokens": 132670046
     },
     {
       "name": "gpt-6-sol",
       "tokens": 67564257
     },
     {
-      "name": "grok-bot-default",
-      "tokens": 62820388
+      "name": "gpt-6.1-sol",
+      "tokens": 64264026
     },
     {
-      "name": "gpt-6.1-sol",
-      "tokens": 62105023
+      "name": "claude-opus-5-5-medium",
+      "tokens": 56750179
     },
     {
       "name": "claude-sonnet-5-5",
-      "tokens": 52635162
+      "tokens": 52640758
     },
     {
       "name": "gpt-5.4",
       "tokens": 43802649
     },
     {
-      "name": "codex-auto-review",
-      "tokens": 27732609
+      "name": "claude-opus-5-5-high",
+      "tokens": 24005500
     },
     {
       "name": "claude-opus-5-low",
       "tokens": 20108507
     },
     {
-      "name": "claude-opus-5-5-high",
-      "tokens": 18980791
-    },
-    {
       "name": "cursor-grok-4.6-high-fast",
       "tokens": 17615125
+    },
+    {
+      "name": "claude-sonnet-5-5-medium",
+      "tokens": 14470058
     },
     {
       "name": "gpt-5.6-luna",
       "tokens": 12319707
     },
     {
-      "name": "claude-opus-5-5-medium",
-      "tokens": 11962899
-    },
-    {
       "name": "unknown",
       "tokens": 11272763
+    },
+    {
+      "name": "claude-sonnet-5-5-high",
+      "tokens": 7780288
     },
     {
       "name": "claude-4.5-sonnet",
@@ -216,12 +228,12 @@
       "tokens": 3327471
     },
     {
-      "name": "gemini-2.5-flash",
-      "tokens": 639614
+      "name": "grok-bot-automation",
+      "tokens": 1094765
     },
     {
-      "name": "claude-sonnet-5-5-high",
-      "tokens": 261889
+      "name": "gemini-2.5-flash",
+      "tokens": 838374
     },
     {
       "name": "composer-2-fast",
@@ -232,16 +244,32 @@
       "tokens": 199654
     },
     {
+      "name": "claude-haiku-5-5-thinking-high",
+      "tokens": 170892
+    },
+    {
       "name": "gpt-5.3-codex",
       "tokens": 127297
     },
     {
+      "name": "claude-opus-5-5",
+      "tokens": 73142
+    },
+    {
+      "name": "cursor-grok-4.5-high",
+      "tokens": 46345
+    },
+    {
       "name": "auto",
-      "tokens": 33392
+      "tokens": 33416
     },
     {
       "name": "claude-haiku-5-5",
       "tokens": 16546
+    },
+    {
+      "name": "claude-opus-5-5-low",
+      "tokens": 7285
     },
     {
       "name": "gemini-3.1-pro",
