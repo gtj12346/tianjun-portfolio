@@ -37,8 +37,8 @@
 .pet-singing{position:absolute;inset:0;visibility:hidden;background-size:200% 200%;background-repeat:no-repeat;pointer-events:none}
 .galaxy-pet.is-performing{--pet-size:150px}
 .is-performing .pet-body{padding-bottom:38px}
-.galaxy-pet.is-performing .pet-idle,.galaxy-pet.is-performing .pet-rest,.galaxy-pet.is-performing .pet-sprite,.galaxy-pet.is-performing .pet-coding{visibility:hidden}
-.is-performing .pet-singing{visibility:visible}
+.galaxy-pet.is-performing.has-singing :is(.pet-idle,.pet-rest,.pet-sprite,.pet-coding){visibility:hidden}
+.is-performing.has-singing .pet-singing{visibility:visible}
 .pet-song-controls{position:absolute;bottom:0;left:50%;transform:translateX(-50%);display:flex;gap:5px;align-items:center;white-space:nowrap}
 .pet-song-toggle{min-width:68px;min-height:32px;padding:7px 12px}
 .pet-song-stop{width:32px;height:32px;font-size:18px;padding:0}

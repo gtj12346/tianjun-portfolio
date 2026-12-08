@@ -15,7 +15,14 @@
 
   function start() {
     if (reduce.matches || connection?.saveData || !inView || document.hidden || failed) return;
-    if (!video.getAttribute('src')) video.src = video.dataset.src;
+    if (!video.getAttribute('src')) {
+      const smallScreen = matchMedia('(max-width: 760px), (pointer: coarse) and (max-width: 1024px)').matches;
+      const downlink = connection?.downlink;
+      // The desktop loop averages about 6 Mbps. Pick the source once per visit.
+      const slowLink = downlink > 0 && downlink < 6;
+      const useSmallFilm = video.dataset.mobileSrc && (smallScreen || slowLink);
+      video.src = useSmallFilm ? video.dataset.mobileSrc : video.dataset.src;
+    }
     video.muted = true;
     video.play().catch(() => {});
   }

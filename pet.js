@@ -4,7 +4,7 @@
   const portrait = asset('companion.webp'), actions = asset('actions.webp'), coding = asset('coding.webp'), resting = asset('idle.webp'), peeking = asset('peek-frame.webp'), singing = asset('singing.webp');
   const root = document.createElement('aside');
   root.className = 'galaxy-pet';
-  root.innerHTML = `<div class="pet-bubble" role="status" aria-live="polite"></div><div class="pet-invite" hidden><p class="pet-invite-text" id="pet-song-question" role="status"></p><div class="pet-song-choices" role="group" aria-labelledby="pet-song-question"><button class="pet-song-yes" type="button"></button><button class="pet-song-no" type="button"></button></div></div><div class="pet-body"><button class="pet-greet" type="button" aria-describedby="pet-help"><span class="pet-actor"><img class="pet-idle" src="${portrait}" alt="" width="100" height="150" draggable="false"><span class="pet-sprite" aria-hidden="true"></span><span class="pet-rest" aria-hidden="true"></span><span class="pet-coding" aria-hidden="true"></span><span class="pet-singing" aria-hidden="true"></span></span></button><button class="pet-hide" type="button"><span aria-hidden="true">×</span></button><div class="pet-song-controls" hidden><button class="pet-song-toggle" type="button"></button><button class="pet-song-stop" type="button"><span aria-hidden="true">×</span></button><span class="pet-song-status" role="status" hidden></span></div></div><button class="pet-peek" type="button" hidden><img src="${peeking}" alt="" width="86" height="129" draggable="false"></button><button class="pet-return" type="button" hidden><img src="${portrait}" alt="" draggable="false"></button><span id="pet-help" class="sr-only"></span>`;
+  root.innerHTML = `<div class="pet-bubble" role="status" aria-live="polite"></div><div class="pet-invite" hidden><p class="pet-invite-text" id="pet-song-question" role="status"></p><div class="pet-song-choices" role="group" aria-labelledby="pet-song-question"><button class="pet-song-yes" type="button"></button><button class="pet-song-no" type="button"></button></div></div><div class="pet-body"><button class="pet-greet" type="button" aria-describedby="pet-help"><span class="pet-actor"><img class="pet-idle" src="${portrait}" alt="" width="100" height="150" draggable="false"><span class="pet-sprite" aria-hidden="true"></span><span class="pet-rest" aria-hidden="true"></span><span class="pet-coding" aria-hidden="true"></span><span class="pet-singing" aria-hidden="true"></span></span></button><button class="pet-hide" type="button"><span aria-hidden="true">×</span></button><div class="pet-song-controls" hidden><button class="pet-song-toggle" type="button"></button><button class="pet-song-stop" type="button"><span aria-hidden="true">×</span></button><span class="pet-song-status" role="status" hidden></span></div></div><button class="pet-peek" type="button" hidden><img src="${portrait}" alt="" width="86" height="129" draggable="false"></button><button class="pet-return" type="button" hidden><img src="${portrait}" alt="" draggable="false"></button><span id="pet-help" class="sr-only"></span>`;
   // Clip only the companion layer, so dragging off-screen never widens the page.
   const stage=document.createElement('div');stage.className='pet-stage';stage.append(root);document.body.append(stage);
   const greet = root.querySelector('.pet-greet'), body = root.querySelector('.pet-body');
@@ -20,24 +20,55 @@
   const songControls = root.querySelector('.pet-song-controls'), songToggle = root.querySelector('.pet-song-toggle');
   const songStop = root.querySelector('.pet-song-stop'), songStatus = root.querySelector('.pet-song-status');
   const song = document.createElement('audio');song.preload='none';song.src=asset('song.mp3');song.hidden=true;root.append(song);
-  singingSprite.style.backgroundImage = `url("${singing}")`;
-  sprite.style.backgroundImage = `url("${actions}")`;
-  codingSprite.style.backgroundImage = `url("${coding}")`;
-  restSprite.style.backgroundImage = `url("${resting}")`;
-  const atlas = new Image(); atlas.src = actions;
-  let atlasReady = false;
-  atlas.onload = () => { atlasReady = true; };
-  if (atlas.complete && atlas.naturalWidth) atlasReady = true;
-  const codingAtlas = new Image(); codingAtlas.src = coding;
-  let codingReady = false;
-  codingAtlas.onload = () => { codingReady = true; };
-  if (codingAtlas.complete && codingAtlas.naturalWidth) codingReady = true;
-  const restAtlas = new Image(); restAtlas.src = resting;
-  let restReady = false;
-  restAtlas.onload = () => { restReady = true; root.classList.add('has-rest'); if(state==='idle')scheduleIdle(); };
-  if(restAtlas.complete && restAtlas.naturalWidth) { restReady=true;root.classList.add('has-rest'); }
+  // Keep the portrait visible until the current activity's artwork is available.
+  function artwork(url, show) {
+    let pending, retryAfter = 0;
+    return {
+      ready: false,
+      load(priority = 'auto') {
+        if (priority === 'low' && performance.now() < retryAfter) return;
+        if (!pending) pending = new Promise(resolve => {
+          const image = new Image();
+          image.fetchPriority = priority;
+          image.onload = () => { show(url); this.ready = true; resolve(true); };
+          image.onerror = () => {
+            pending = null;
+            retryAfter = performance.now() + 30000;
+            resolve(false);
+          };
+          image.src = url;
+        });
+        return pending;
+      }
+    };
+  }
+  const background = (element, url) => { element.style.backgroundImage = `url("${url}")`; };
+  const actionArt = artwork(actions, url => background(sprite, url));
+  const codingArt = artwork(coding, url => background(codingSprite, url));
+  const idleArt = artwork(resting, url => { background(restSprite, url); root.classList.add('has-rest'); });
+  const singingArt = artwork(singing, url => { background(singingSprite, url); root.classList.add('has-singing'); });
+  const peekArt = artwork(peeking, url => { peek.querySelector('img').src = url; });
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const now = () => performance.now();
+  const petStarted = now();
+  const heroFilm = document.querySelector('#hero-film-video');
+
+  function ambientArtCanLoad() {
+    const elapsed = now() - petStarted;
+    if (document.readyState !== 'complete' || elapsed < 2000) return false;
+    if (!heroFilm || reducedMotion.matches || navigator.connection?.saveData || heroFilm.error) return true;
+    const bounds = heroFilm.getBoundingClientRect();
+    if (bounds.bottom <= 0 || bounds.top >= window.innerHeight) return true;
+    // A browser that blocks autoplay should still get the companion after settling.
+    if (heroFilm.paused) return elapsed >= 10000;
+    if (heroFilm.readyState < 3 || heroFilm.currentTime <= 0) return false;
+    const {buffered, currentTime, duration} = heroFilm;
+    for (let i = 0; i < buffered.length; i++) {
+      const start = buffered.start(i), end = buffered.end(i);
+      if (start <= currentTime && (end - currentTime >= 2.5 || (start <= .05 && end >= duration - .05))) return true;
+    }
+    return false;
+  }
   const between = (a,b) => a + Math.random() * (b-a);
   const clamp = (n,a,b) => Math.min(Math.max(n,a),Math.max(a,b));
   const size = () => { const w=parseFloat(getComputedStyle(root).getPropertyValue('--pet-size'));return {w,h:w*1.5+(performing?38:0)}; };
@@ -80,7 +111,7 @@
   };
   const copy = () => texts[document.documentElement.lang] || texts.en;
   function pose(index = -1) {
-    root.classList.toggle('has-pose', index >= 0 && atlasReady);
+    root.classList.toggle('has-pose', index >= 0 && actionArt.ready);
     if (index >= 0) sprite.style.backgroundPosition = `${(index%4)*100/3}% ${index>=4?100:0}%`;
   }
   function restPose(index=0) {
@@ -97,7 +128,7 @@
   }
   function scheduleIdle(delay=between(1600,2800)) {
     clearTimeout(idleTimer);idleTimer=0;
-    if(state!=='idle' || blocked() || reducedMotion.matches || !restReady)return;
+    if(state!=='idle' || blocked() || reducedMotion.matches || !idleArt.ready)return;
     idleTimer=setTimeout(()=>{
       idleTimer=0;
       if(state!=='idle' || blocked() || drag || reducedMotion.matches)return;
@@ -147,9 +178,10 @@
     if(state==='coding' || state==='walk')idle();
     nextWalk=now()+6000;
   }
+  let reactionNumber = 0;
   function react(kind) {
     dismissInvitation();
-    if(kind==='drink' && restReady) { sip(true);return; }
+    if(kind==='drink' && idleArt.ready) { sip(true);return; }
     idle(); setState(kind); nextWalk=now()+between(8000,13000);
     const sequence = kind==='wave' ? [[4,400],[-1,180],[4,500],[-1,200]] : kind==='drink' ? [[6,1500],[-1,250]] : [[5,1300],[-1,150]];
     let i=0;
@@ -157,7 +189,13 @@
       if (i>=sequence.length) { idle(); return; }
       const [index,duration]=sequence[i++]; pose(index); actionTimer=setTimeout(step,duration);
     };
-    step();if(kind==='drink')say('drink');
+    const number = ++reactionNumber;
+    if (actionArt.ready) step();
+    else actionArt.load().then(loaded => {
+      if (number !== reactionNumber || state !== kind || tucked || document.hidden) return;
+      if (loaded) step(); else idle();
+    });
+    if(kind==='drink')say('drink');
   }
   function sip(manual=false) {
     idle();setState('sip');if(manual)say('drink');
@@ -172,7 +210,10 @@
     step();
   }
   function startCoding() {
-    if(!codingReady) return false;
+    if (!codingArt.ready) {
+      if (ambientArtCanLoad()) codingArt.load('low');
+      return false;
+    }
     idle(); setState('coding');
     nextWalk=now()+10000;
     const sequence=[0,1,0,3,1,0,2,1];
@@ -187,7 +228,11 @@
     type(); return true;
   }
   function walk() {
-    if (blocked() || hovered || focused || !onFloor || reducedMotion.matches || !atlasReady) return;
+    if (blocked() || hovered || focused || !onFloor || reducedMotion.matches) return;
+    if (!actionArt.ready) {
+      if (ambientArtCanLoad()) actionArt.load('low');
+      return;
+    }
     const max=viewport().w-size().w-10;
     let target=clamp(x+(Math.random()<.5?-1:1)*between(90,Math.min(300,Math.max(100,max*.55))),10,max);
     if(quietMode==='walking')target=clamp(x<max/2?max-20:20,10,max);
@@ -272,7 +317,7 @@
   }
   function startSong() {
     invitationShown=true;dismissInvitation();silence();
-    if(!performing){changePerformance(true);singingPose(0);}
+    if(!performing){singingArt.load();changePerformance(true);singingPose(0);}
     songToggle.focus({preventScroll:true});playSong();
   }
   function toggleSong() {
@@ -298,11 +343,12 @@
         root.dataset.activity=quietMode;idle();nextWalk=t;
       }
       if(state==='idle' && !invited && !performing) {
+        if (!quietMode && !idleArt.ready && !reducedMotion.matches && ambientArtCanLoad()) idleArt.load('low');
         if(!idleTimer)scheduleIdle();
         if(contextPending && t>=contextAt && !visibleMessage) { say(contextPending); contextPending=''; nextWalk=t+5500; }
         else if(quietMode==='coding')startCoding();
         else if(quietMode==='walking' && t>=nextWalk){nextWalk=t+1000;walk();}
-        else if(!quietMode && t>=nextSip && t-lastPetInteraction<quietDelay-2500 && !visibleMessage && restReady && !reducedMotion.matches) sip();
+        else if(!quietMode && t>=nextSip && t-lastPetInteraction<quietDelay-2500 && !visibleMessage && idleArt.ready && !reducedMotion.matches) sip();
       }
     }
     brainTimer=setTimeout(brain,1000);
@@ -324,6 +370,7 @@
     setState('peek');body.hidden=true;peek.hidden=false;placePeek();
   }
   function dock() {
+    peekArt.load();
     dismissInvitation();clearTimeout(singingTimer);singingTimer=0;idle();silence();setState('docking');onFloor=false;peek.hidden=true;
     root.classList.add('is-settling');
     x=viewport().w+12;root.style.transform=`translate3d(${x}px,${y}px,0)`;
