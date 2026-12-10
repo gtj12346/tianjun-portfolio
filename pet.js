@@ -785,20 +785,24 @@
     const dim = size();
     return { x, y, w: dim.w, h: dim.h, tucked: tucked || inButton };
   };
+  window.addEventListener('galaxy:hero-song-start', () => {
+    if (performing) endSong();
+  });
   window.addEventListener('galaxy:intro-start', () => {
-    setInButton(true);
-    window.GalaxyCallButton?.setOut(true);
+    silence();
   });
   window.addEventListener('galaxy:intro-complete', event => {
-    if (event.detail?.dockedInButton && window.GalaxyCallButton) {
-      setInButton(true);
-      return;
-    }
     if (tucked || inButton) return;
     onFloor = true;
     x = viewport().w - size().w - 18;
     y = floor();
     draw();
+    if (!event.detail?.immediate) {
+      stage.classList.remove('is-just-landed');
+      void stage.offsetWidth;
+      stage.classList.add('is-just-landed');
+      setTimeout(() => stage.classList.remove('is-just-landed'), 480);
+    }
   });
 
   // =========================================================================

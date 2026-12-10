@@ -108,7 +108,7 @@
     if (!header || header.classList.contains('mm-split-header')) return;
     header.classList.add('mm-split-header');
 
-    // Wrap existing brand + nav + language switch inside the left crisp white floating card
+    // Wrap existing brand + nav + language switch inside one clean crisp white floating card
     const pill = document.createElement('div');
     pill.className = 'header-pill';
     while (header.firstChild) {
@@ -116,80 +116,240 @@
     }
     header.append(pill);
 
-    // Detached right white CTA card: "呼叫小高 [Mini-Tianjun Avatar]" (MindMarket Screenshot 1 & 4!)
-    const callBtn = document.createElement('button');
-    callBtn.type = 'button';
-    callBtn.className = 'call-tianjun-btn';
-    callBtn.id = 'call-tianjun';
-    callBtn.setAttribute('aria-pressed', 'false');
-    const avatarSrc = motionAssetUrl('assets/pet/companion.webp');
-    callBtn.innerHTML = `
-      <span class="call-tianjun-label">Call Tianjun</span>
-      <span class="call-tianjun-avatar" aria-hidden="true">
-        <img src="${avatarSrc}" alt="" width="40" height="40" draggable="false">
-        <span class="call-avatar-empty">↩</span>
-      </span>
-    `;
-    header.append(callBtn);
-
-    const labelEl = callBtn.querySelector('.call-tianjun-label');
-    const avatarEl = callBtn.querySelector('.call-tianjun-avatar');
-    let isOut = false;
-
-    function updateCallLabel() {
-      const lang = document.documentElement.lang || 'en';
-      if (lang.startsWith('en')) {
-        labelEl.textContent = isOut ? 'Tuck Tianjun' : 'Call Tianjun';
-      } else if (lang === 'zh-Hans') {
-        labelEl.textContent = isOut ? '收起小高' : '呼叫小高';
-      } else {
-        labelEl.textContent = isOut ? '收起小高' : '呼叫小高';
-      }
-      callBtn.setAttribute('aria-pressed', String(isOut));
-      callBtn.classList.toggle('is-pet-out', isOut);
-    }
-
-    updateCallLabel();
-    new MutationObserver(updateCallLabel).observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['lang']
-    });
-
-    callBtn.addEventListener('click', event => {
-      if (event.detail > 0) callBtn.blur();
-      if (typeof window.GalaxyPetToggle === 'function') {
-        window.GalaxyPetToggle();
-      } else {
-        location.href = `${CONFIG.basePath}#contact`;
-      }
-    });
-
-    let catchTimer = 0;
-    window.GalaxyCallButton = {
-      el: callBtn,
-      avatarEl,
-      setOut(out) {
-        isOut = Boolean(out);
-        updateCallLabel();
-      },
-      catchBounce() {
-        clearTimeout(catchTimer);
-        callBtn.classList.remove('is-catching');
-        void callBtn.offsetWidth;
-        callBtn.classList.add('is-catching');
-        catchTimer = setTimeout(() => callBtn.classList.remove('is-catching'), 520);
-      },
-      getAvatarRect() {
-        return avatarEl.getBoundingClientRect();
-      }
-    };
-
     if (!isHome) {
       document.body.classList.add('has-floating-nav-offset');
     }
   }
 
   initSplitHeader();
+
+  /* ========================================================================
+     2B. INTERACTIVE HERO CHARACTERS (Guitar Singing + Normal Tianjun Quips + Coder)
+     ======================================================================== */
+  function initHeroCharacters() {
+    if (!isHome) return;
+
+    const getLangKey = () => {
+      const l = document.documentElement.lang || 'en';
+      if (l === 'zh-Hans') return 'zh-Hans';
+      if (l.startsWith('zh')) return 'zh-Hant';
+      return 'en';
+    };
+
+    const COPY = {
+      en: {
+        askSing: 'Wanna hear me sing a song?',
+        yes: 'Sure ♪',
+        no: 'No thanks',
+        pause: 'Pause',
+        resume: 'Play',
+        stop: 'Stop',
+        coding: 'Shipping ideas with AI… 💻',
+        normal: [
+          'Good day, mate!\nCome grab a drink 🍺',
+          'Hey, the guy on my left\nis literally me!',
+          'Scroll down — lots of\nfun builds ahead ↓',
+          'Click guitar-me on the right\nif you want a song 🎸'
+        ]
+      },
+      'zh-Hans': {
+        askSing: '想不想听我唱首歌？',
+        yes: '想听 ♪',
+        no: '下次吧',
+        pause: '暂停',
+        resume: '继续',
+        stop: '结束',
+        coding: '正在用 AI 搓新点子… 💻',
+        normal: [
+          '吃了吗您内？\n来一杯聊聊！🍺',
+          '哎，左边拍立得那位\n就是真人版我！',
+          '别拘着了，往下滑\n看看我做的几个作品 ↓',
+          '点右边弹吉他的我，\n还能给你唱首歌 🎸'
+        ]
+      },
+      'zh-Hant': {
+        askSing: '想不想聽我唱首歌？',
+        yes: '想聽 ♪',
+        no: '下次吧',
+        pause: '暫停',
+        resume: '繼續',
+        stop: '結束',
+        coding: '正在用 AI 打造新點子… 💻',
+        normal: [
+          '食咗飯未呀？\n一齊飲一杯！🍺',
+          '欸，左邊拍立得嗰位\n就係真人版我！',
+          '別拘著了，往下滑\n看看我做的幾個作品 ↓',
+          '點右邊彈結他的我，\n仲可以唱首歌比你聽 🎸'
+        ]
+      }
+    };
+
+    const t = () => COPY[getLangKey()] || COPY.en;
+
+    // 1. Normal Mini-Tianjun in Hero center: click to pop witty lines + bounce!
+    const miniTwin = document.querySelector('.scene-mini-twin');
+    if (miniTwin) {
+      const bubble = document.createElement('div');
+      bubble.className = 'scene-bubble scene-bubble-normal';
+      bubble.setAttribute('role', 'status');
+      bubble.setAttribute('aria-live', 'polite');
+      miniTwin.append(bubble);
+
+      let lineIdx = 0;
+      let hideTimer = 0;
+      miniTwin.addEventListener('click', event => {
+        event.stopPropagation();
+        const lines = t().normal;
+        bubble.textContent = lines[lineIdx % lines.length];
+        lineIdx += 1;
+        bubble.classList.add('is-open');
+        miniTwin.classList.remove('is-popping');
+        void miniTwin.offsetWidth;
+        miniTwin.classList.add('is-popping');
+        setTimeout(() => miniTwin.classList.remove('is-popping'), 480);
+
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(() => bubble.classList.remove('is-open'), 4200);
+      });
+    }
+
+    // 2. Coding Tianjun on Hero left: click for rapid typing + quip
+    const codingItem = document.querySelector('.scene-coding');
+    if (codingItem) {
+      const bubble = document.createElement('div');
+      bubble.className = 'scene-bubble';
+      bubble.setAttribute('role', 'status');
+      codingItem.prepend(bubble);
+
+      let timer = 0;
+      codingItem.style.cursor = 'pointer';
+      codingItem.addEventListener('click', () => {
+        bubble.textContent = t().coding;
+        bubble.classList.add('is-open');
+        codingItem.classList.add('is-typing-fast');
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          bubble.classList.remove('is-open');
+          codingItem.classList.remove('is-typing-fast');
+        }, 3200);
+      });
+    }
+
+    // 3. Guitar Tianjun on Hero right: click -> ask "想不想听我唱首歌？" -> sing with song.mp3!
+    const singingItem = document.querySelector('.scene-singing');
+    if (singingItem) {
+      const spriteEl = singingItem.querySelector('.sprite-singing');
+      singingItem.style.cursor = 'pointer';
+
+      const askBubble = document.createElement('div');
+      askBubble.className = 'scene-bubble scene-bubble-sing';
+      askBubble.innerHTML = `<p class="scene-ask-text"></p><div class="scene-song-choices"><button type="button" class="scene-btn-yes"></button><button type="button" class="scene-btn-no"></button></div>`;
+      singingItem.prepend(askBubble);
+
+      const controls = document.createElement('div');
+      controls.className = 'scene-song-controls';
+      controls.hidden = true;
+      controls.innerHTML = `<button type="button" class="scene-ctl-toggle"></button><button type="button" class="scene-ctl-stop" aria-label="Stop">×</button>`;
+      singingItem.append(controls);
+
+      const askText = askBubble.querySelector('.scene-ask-text');
+      const btnYes = askBubble.querySelector('.scene-btn-yes');
+      const btnNo = askBubble.querySelector('.scene-btn-no');
+      const btnToggle = controls.querySelector('.scene-ctl-toggle');
+      const btnStop = controls.querySelector('.scene-ctl-stop');
+
+      const audio = document.createElement('audio');
+      audio.preload = 'none';
+      audio.src = motionAssetUrl('assets/pet/song.mp3');
+
+      let playing = false;
+      let animTimer = 0;
+      const frames = ['0% 0%', '100% 0%', '0% 100%', '100% 100%'];
+      const seq = [0, 1, 0, 3, 2, 1, 0, 3];
+
+      function syncLabels() {
+        const c = t();
+        askText.textContent = c.askSing;
+        btnYes.textContent = c.yes;
+        btnNo.textContent = c.no;
+        btnToggle.textContent = playing ? c.pause : c.resume;
+        btnStop.title = c.stop;
+      }
+      syncLabels();
+      new MutationObserver(syncLabels).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['lang']
+      });
+
+      function tickSing() {
+        clearTimeout(animTimer);
+        if (!playing || !spriteEl) return;
+        const idx = seq[Math.floor(audio.currentTime / 0.22) % seq.length];
+        spriteEl.style.backgroundPosition = frames[idx];
+        animTimer = setTimeout(tickSing, 110);
+      }
+
+      function stopSing() {
+        playing = false;
+        clearTimeout(animTimer);
+        audio.pause();
+        audio.currentTime = 0;
+        singingItem.classList.remove('is-playing');
+        controls.hidden = true;
+        if (spriteEl) spriteEl.style.backgroundPosition = '100% 0%';
+        syncLabels();
+      }
+
+      function startSing() {
+        askBubble.classList.remove('is-open');
+        controls.hidden = false;
+        singingItem.classList.add('is-playing');
+        window.dispatchEvent(new CustomEvent('galaxy:hero-song-start'));
+        const res = audio.play();
+        if (res?.catch) res.catch(() => {});
+      }
+
+      audio.addEventListener('playing', () => {
+        playing = true;
+        singingItem.classList.add('is-playing');
+        syncLabels();
+        tickSing();
+      });
+      audio.addEventListener('pause', () => {
+        playing = false;
+        clearTimeout(animTimer);
+        singingItem.classList.remove('is-playing');
+        syncLabels();
+      });
+      audio.addEventListener('ended', stopSing);
+
+      btnYes.addEventListener('click', e => { e.stopPropagation(); startSing(); });
+      btnNo.addEventListener('click', e => { e.stopPropagation(); askBubble.classList.remove('is-open'); });
+      btnToggle.addEventListener('click', e => {
+        e.stopPropagation();
+        if (audio.paused) startSing();
+        else audio.pause();
+      });
+      btnStop.addEventListener('click', e => { e.stopPropagation(); stopSing(); });
+
+      singingItem.addEventListener('click', () => {
+        if (!controls.hidden) {
+          if (audio.paused) startSing();
+          else audio.pause();
+          return;
+        }
+        syncLabels();
+        askBubble.classList.toggle('is-open');
+      });
+
+      document.addEventListener('click', e => {
+        if (!singingItem.contains(e.target)) askBubble.classList.remove('is-open');
+      });
+      window.addEventListener('pagehide', stopSing);
+    }
+  }
+
+  initHeroCharacters();
 
   const progressTrack = document.createElement('div');
   progressTrack.className = 'scroll-progress-track';

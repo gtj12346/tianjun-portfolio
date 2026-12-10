@@ -65,9 +65,7 @@
     }
     document.body.classList.remove('is-intro-active');
     document.documentElement.classList.add('is-hero-entered');
-    window.GalaxyCallButton?.setOut(false);
-    if (!immediate) window.GalaxyCallButton?.catchBounce();
-    window.dispatchEvent(new CustomEvent('galaxy:intro-complete', { detail: { immediate, dockedInButton: true } }));
+    window.dispatchEvent(new CustomEvent('galaxy:intro-complete', { detail: { immediate } }));
   }
 
   function playIntro(force = false) {
@@ -84,7 +82,6 @@
     running = true;
     document.body.classList.add('is-intro-active');
     document.documentElement.classList.remove('is-hero-entered');
-    window.GalaxyCallButton?.setOut(true);
     window.dispatchEvent(new CustomEvent('galaxy:intro-start'));
 
     const companionSrc = assetUrl('companion.webp');
@@ -92,7 +89,7 @@
 
     const lang = document.documentElement.lang || 'en';
     const skipLabel = lang === 'zh-Hans' ? '点击任意处跳过' : lang.startsWith('zh') ? '點擊任意處跳過' : 'CLICK TO SKIP';
-    const hiLabel = lang === 'zh-Hans' ? '哈喽！点右上角随时呼叫我 ↗' : lang.startsWith('zh') ? '哈囉！點右上角隨時呼叫我 ↗' : 'Hi! Call me anytime ↗';
+    const hiLabel = lang === 'zh-Hans' ? '吃了吗您内？逛逛吧 ✌️' : lang.startsWith('zh') ? '食咗飯未呀？逛下啦 ✌️' : 'Good day, mate! ✌️';
 
     const stage = document.createElement('div');
     stage.className = 'intro-stage';
@@ -157,15 +154,16 @@
     const T_SQUASH_END = 1570;
     const startTime = performance.now();
 
-    function getButtonTarget() {
+    function getPetLanding() {
       const vw = document.documentElement.clientWidth;
-      if (window.GalaxyCallButton?.getAvatarRect) {
-        const r = window.GalaxyCallButton.getAvatarRect();
-        if (r && r.width > 0) {
-          return { cx: r.left + r.width / 2, cy: r.top + r.height / 2, size: r.width };
-        }
+      const vh = window.innerHeight;
+      if (typeof window.GalaxyPetTarget === 'function') {
+        const t = window.GalaxyPetTarget();
+        if (t && !t.tucked) return { x: t.x, y: t.y, w: t.w, h: t.h };
       }
-      return { cx: vw - 56, cy: 48, size: 40 };
+      const w = vw <= 760 ? 80 : 104;
+      const h = w * 1.5;
+      return { x: vw - w - 18, y: Math.max(10, vh - h - 14), w, h };
     }
 
     function frame(now) {
@@ -241,10 +239,10 @@
         const waveRot = Math.sin(wp * Math.PI * 4) * 4;
         actor.style.transform = `translate3d(${cx.toFixed(1)}px, ${(cy - hopBob).toFixed(1)}px, 0) rotate(${waveRot.toFixed(2)}deg)`;
       } else if (elapsed < TOTAL) {
-        // Phase 4: Squash → Parabolic Leap UP into top-right "呼叫小高" avatar!
+        // Phase 4: Squash → Parabolic Leap into bottom-right companion spot!
         hiBubble.classList.remove('is-shown');
-        const btnTarget = getButtonTarget();
-        const targetScale = (btnTarget.size * 1.15) / actorW;
+        const landing = getPetLanding();
+        const targetScale = landing.w / actorW;
 
         if (elapsed < T_SQUASH_END) {
           const sp = (elapsed - T_WAVE_END) / (T_SQUASH_END - T_WAVE_END);
@@ -254,21 +252,20 @@
           const jp = clamp((elapsed - T_SQUASH_END) / (TOTAL - T_SQUASH_END), 0, 1);
           const moveT = easeOutCubic(jp);
 
-          // Actor's head center is around (actorW * 0.5, actorH * 0.34); transform-origin is (50%, 85%)
-          const endX = btnTarget.cx - actorW * 0.5;
-          const endY = btnTarget.cy - actorH * 0.72;
+          const endX = landing.x - (actorW - landing.w) * 0.5;
+          const endY = landing.y - (actorH - landing.h) * 0.85;
 
           const curX = cx + (endX - cx) * moveT;
           const linearY = cy + (endY - cy) * moveT;
-          const arcLift = Math.sin(jp * Math.PI) * Math.min(180, vh * 0.22);
+          const arcLift = Math.sin(jp * Math.PI) * Math.min(200, vh * 0.25);
           const curY = linearY - arcLift;
 
           const curScale = 1 + (targetScale - 1) * moveT;
           const stretch = Math.sin(jp * Math.PI);
-          const rot = stretch * 16;
+          const rot = stretch * 14;
 
           actor.style.transform = `translate3d(${curX.toFixed(1)}px, ${curY.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg) scale(${(curScale * (1 - stretch * 0.08)).toFixed(3)}, ${(curScale * (1 + stretch * 0.12)).toFixed(3)})`;
-          actor.style.opacity = jp > 0.86 ? String(clamp(1 - (jp - 0.86) / 0.14, 0, 1)) : '1';
+          actor.style.opacity = jp > 0.9 ? String(clamp(1 - (jp - 0.9) / 0.1, 0, 1)) : '1';
         }
       } else {
         window.removeEventListener('keydown', onKey);
