@@ -267,16 +267,16 @@ const translatedSections = [
   "重播開場"
  ],
  [
+  ".sticker-photo-tag",
+  "同款來一杯 🍺"
+ ],
+ [
   ".sticker-loc-text",
   "悉尼 ⇄ 深圳"
  ],
  [
   ".sticker-count-label",
   "精選作品"
- ],
- [
-  ".sticker-human-text",
-  "從人的角度出發"
  ],
  [
   ".composition-caption > span",

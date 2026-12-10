@@ -435,15 +435,99 @@ html:lang(zh) .hero-replay-btn {
   transition: transform 0.1s ease-out;
 }
 
-/* 2. Top-Right Yellow Coordinate Badge */
+/* 2. Top-Right Interactive Sydney Opera House Polaroid Sticker (links real Tianjun <-> Mini-Tianjun!) */
+.sticker-photo {
+  top: 10%;
+  right: max(3.6%, 28px);
+  --st-rot: 4.5deg;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 7px 10px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1.5px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+  cursor: pointer;
+  transition-delay: 0.26s;
+}
+.sticker-photo-frame {
+  display: block;
+  width: 104px;
+  height: 132px;
+  border-radius: 7px;
+  overflow: hidden;
+  border: 1px solid rgb(23 23 22 / 0.12);
+}
+.sticker-photo-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 28%;
+  transition: transform 0.45s var(--ease-expo);
+}
+.sticker-photo:hover .sticker-photo-frame img {
+  transform: scale(1.06);
+}
+.sticker-photo-tag {
+  display: inline-block;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--yellow);
+  border: 1px solid var(--ink);
+  font: 700 10px/1 'Courier New', monospace;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+html:lang(zh) .sticker-photo-tag {
+  font-family: inherit;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+.sticker-photo.is-toasting,
+.about-photo.is-toasting {
+  animation: photo-cheers 0.62s var(--ease-spring) both !important;
+  box-shadow: 0 0 0 4px rgb(246 203 56 / 0.55), 5px 5px 0 var(--ink) !important;
+}
+@keyframes photo-cheers {
+  0%   { transform: translate3d(var(--st-x, 0px), var(--st-y, 0px), 0) rotate(var(--st-rot, 0deg)) scale(1); }
+  28%  { transform: translate3d(var(--st-x, 0px), calc(var(--st-y, 0px) - 8px), 0) rotate(-8deg) scale(1.08); }
+  62%  { transform: translate3d(var(--st-x, 0px), calc(var(--st-y, 0px) - 3px), 0) rotate(5deg) scale(1.03); }
+  100% { transform: translate3d(var(--st-x, 0px), var(--st-y, 0px), 0) rotate(var(--st-rot, 0deg)) scale(1); }
+}
+
+/* 3. Mid-Left Clickable 2x2 Bauhaus Mini-Remix Cube */
+.sticker-remix.composition {
+  bottom: 20%;
+  left: max(4.2%, 34px);
+  --st-rot: -5deg;
+  width: 82px;
+  height: 82px;
+  padding: 6px;
+  gap: 5px;
+  border-radius: 16px;
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  cursor: pointer;
+  transition-delay: 0.32s;
+}
+.sticker-remix.composition:hover {
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+/* 4. Bottom-Left Yellow Coordinate Badge */
 .sticker-loc {
-  top: 15%;
-  right: max(3.8%, 30px);
-  --st-rot: 4deg;
+  bottom: 8%;
+  left: max(14%, 140px);
+  --st-rot: 2.5deg;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 11px 18px;
+  padding: 10px 16px;
   border-radius: 999px;
   background: var(--yellow);
   border: 1.5px solid var(--ink);
@@ -451,7 +535,7 @@ html:lang(zh) .hero-replay-btn {
   font: 700 11px/1 'Courier New', monospace;
   letter-spacing: 0.1em;
   color: var(--ink);
-  transition-delay: 0.28s;
+  transition-delay: 0.36s;
 }
 html:lang(zh) .sticker-loc {
   font-family: inherit;
@@ -465,31 +549,11 @@ html:lang(zh) .sticker-loc {
   background: var(--ink);
 }
 
-/* 3. Mid-Left Clickable 2x2 Bauhaus Mini-Remix Cube */
-.sticker-remix.composition {
-  bottom: 18%;
-  left: max(4.5%, 36px);
-  --st-rot: -5deg;
-  width: 82px;
-  height: 82px;
-  padding: 6px;
-  gap: 5px;
-  border-radius: 16px;
-  background: var(--paper);
-  border: 1.5px solid var(--ink);
-  box-shadow: 4px 4px 0 var(--ink);
-  cursor: pointer;
-  transition-delay: 0.34s;
-}
-.sticker-remix.composition:hover {
-  box-shadow: 6px 6px 0 var(--ink);
-}
-
-/* 4. Mid-Right Green Project Counter Badge */
+/* 5. Bottom-Right Green Project Counter Badge (sits neatly above pet lane) */
 .sticker-count {
   bottom: 22%;
   right: max(4.2%, 34px);
-  --st-rot: -4deg;
+  --st-rot: -3.5deg;
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -501,7 +565,7 @@ html:lang(zh) .sticker-loc {
   color: var(--ink);
   font: 700 11px/1 'Courier New', monospace;
   letter-spacing: 0.08em;
-  transition-delay: 0.38s;
+  transition-delay: 0.4s;
 }
 html:lang(zh) .sticker-count {
   font-family: inherit;
@@ -518,24 +582,8 @@ html:lang(zh) .sticker-count {
   font: 700 11px/1 monospace;
 }
 
-/* 5. Bottom-Left Warm Orange Tag */
-.sticker-human {
-  bottom: 8%;
-  left: 19%;
-  --st-rot: 3deg;
-  padding: 8px 15px;
-  border-radius: 999px;
-  background: #f18936;
-  border: 1.5px solid var(--ink);
-  box-shadow: 3px 3px 0 var(--ink);
-  font: 700 10px/1 'Courier New', monospace;
-  letter-spacing: 0.1em;
-  color: var(--ink);
-  transition-delay: 0.42s;
-}
-html:lang(zh) .sticker-human {
-  font-family: inherit;
-  font-size: 11px;
+.about-photo {
+  cursor: pointer;
 }
 
 /* Editorial Hero Endnote Strip */
@@ -1190,16 +1238,20 @@ html:lang(zh) .stack-card-inner {
 }
 
 @media (max-width: 1180px) {
-  .sticker-human {
+  .sticker-loc {
     display: none;
   }
   .sticker-eye {
     top: 8%;
     left: 3%;
   }
-  .sticker-loc {
-    top: 8%;
+  .sticker-photo {
+    top: 7%;
     right: 3%;
+  }
+  .sticker-photo-frame {
+    width: 82px;
+    height: 104px;
   }
   .sticker-remix.composition {
     bottom: 9%;
@@ -1221,7 +1273,7 @@ html:lang(zh) .stack-card-inner {
   .home-editorial .hero-editorial,
   html:lang(zh) .home-editorial .hero-editorial {
     min-height: clamp(460px, calc(100svh - 150px), 660px);
-    padding: 46px 6% 42px;
+    padding: 40px 6% 42px;
   }
   .home-editorial .hero-copy h1 {
     font-size: clamp(46px, 13vw, 76px);
@@ -1238,9 +1290,10 @@ html:lang(zh) .stack-card-inner {
     position: relative;
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     justify-content: center;
-    gap: 10px;
-    margin-bottom: 24px;
+    gap: 12px;
+    margin-bottom: 22px;
     inset: auto;
   }
   .hero-sticker {
@@ -1248,9 +1301,25 @@ html:lang(zh) .stack-card-inner {
     --st-rot: 0deg;
   }
   .sticker-remix.composition,
-  .sticker-human,
+  .sticker-loc,
   .sticker-count {
     display: none;
+  }
+  .sticker-photo {
+    flex-direction: row;
+    padding: 5px 10px 5px 5px;
+    border-radius: 999px;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+  .sticker-photo-frame {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+  }
+  .sticker-photo-tag {
+    border: 0;
+    background: transparent;
+    padding: 0 2px;
   }
   .sticker-eye {
     padding: 8px 12px;
@@ -1263,11 +1332,6 @@ html:lang(zh) .stack-card-inner {
   .bauhaus-eye i {
     width: 8px;
     height: 8px;
-  }
-  .sticker-loc {
-    padding: 9px 14px;
-    font-size: 10px;
-    box-shadow: 3px 3px 0 var(--ink);
   }
 
   body > header.is-floating {
