@@ -171,6 +171,13 @@ const projectMotifs = [
   `<div class="card-motif card-motif-3" aria-hidden="true"><svg viewBox="0 0 240 240"><rect x="34" y="148" width="26" height="62" rx="4"/><rect x="78" y="114" width="26" height="96" rx="4"/><rect x="122" y="76" width="26" height="134" rx="4"/><rect x="166" y="42" width="26" height="168" rx="4"/></svg></div>`,
   `<div class="card-motif card-motif-4" aria-hidden="true"><svg viewBox="0 0 240 240"><path d="M16 56 Q120 42 224 56" stroke-width="1.8"/><path d="M16 82 Q120 96 224 82" stroke-width="1.8"/><path d="M16 108 Q120 94 224 108" stroke-width="2"/><path d="M16 134 Q120 148 224 134" stroke-width="2"/><path d="M16 160 Q120 146 224 160" stroke-width="2.2"/><path d="M16 186 Q120 198 224 186" stroke-width="2.4"/></svg></div>`
 ];
+const projectPreviews = [
+  { src: 'projects/cs14-attention-platform/images/demo-tracking.jpg', label: 'ATTENTION · LIVE DEMO' },
+  { src: 'projects/flash-man/images/01-customer.png', label: 'FLASH MAN · AGENT APP' },
+  { vector: true, label: 'GEOAI · SPATIAL RADAR' },
+  { src: 'projects/raizz-growth/images/01-public-article.png', label: 'RAIZZ · GROWTH ENGINE' },
+  { src: 'projects/fretline/images/01-play-along.png', label: 'FRETLINE · PLAY ALONG' }
+];
 let activeProject = 0;
 const projectRoutes = {
   0: "/tianjun-portfolio/projects/cs14-attention-platform/",
@@ -180,12 +187,22 @@ const projectRoutes = {
   4: "/tianjun-portfolio/projects/fretline/"
 };
 
+function buildPreviewFrame(i, altText) {
+  const prev = projectPreviews[i];
+  if (!prev) return '';
+  if (prev.vector) {
+    return `<div class="card-preview-window card-preview-gis" aria-hidden="true"><div class="preview-chrome"><i></i><i></i><i></i><span>${prev.label}</span></div><div class="gis-radar-stage"><svg viewBox="0 0 360 190"><g fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.4"><path d="M-10 150 Q80 95 160 120 T370 70"/><path d="M-10 125 Q90 65 180 95 T370 40"/><path d="M-10 175 Q110 130 200 148 T370 112"/><circle cx="180" cy="95" r="76" stroke-dasharray="5 6"/><circle cx="180" cy="95" r="46"/><circle cx="180" cy="95" r="18"/></g><line x1="180" y1="10" x2="180" y2="180" stroke="rgba(255,255,255,0.2)"/><line x1="30" y1="95" x2="330" y2="95" stroke="rgba(255,255,255,0.2)"/><circle cx="180" cy="95" r="7" fill="#f6cb38"/><circle cx="122" cy="72" r="5" fill="#ed4332"/><circle cx="242" cy="116" r="5" fill="#32986a"/></svg></div></div>`;
+  }
+  return `<div class="card-preview-window"><div class="preview-chrome" aria-hidden="true"><i></i><i></i><i></i><span>${prev.label}</span></div><img src="${prev.src}" alt="${altText}" loading="lazy" decoding="async"></div>`;
+}
+
 function buildProjectCardHTML(i) {
   const p = localizedProject(i);
   const num = projectNumber(i);
   const total = projectNumber(projects.length - 1);
   const motif = projectMotifs[i % projectMotifs.length] || '';
-  return ui(`<div class="stack-card-inner"><div class="project-visual" style="background:${p.color};color:${p.ink}">${motif}<div class="visual-top"><span>${language !== 'en' ? '項目手記' : 'FIELD NOTES'} — ${num}</span><span>Galaxy</span></div><div class="visual-title">${p.short.replace('\n','<br>')}</div><div class="mini-flow" aria-label="${p.steps.join(language !== 'en' ? '，然後' : ', then ')}">${p.steps.map((s,n)=>(n?'<b aria-hidden="true"></b>':'')+`<span>${s}</span>`).join('')}</div><div class="visual-bottom"><span>${p.footer}</span><span>${num}/${total}</span></div></div><div class="project-info"><p class="eyebrow">${p.category}</p><h3>${p.title}</h3><p class="project-description">${p.description}</p><div class="project-stat">${p.stat}${p.statUnit ? `<span class="stat-unit">${p.statUnit}</span>` : ''}</div><p class="stat-label">${p.statLabel}</p><div class="project-actions">${projectRoutes[i]?`<a class="text-button" data-magnetic href="${projectRoutes[i]}">`:`<button class="text-button" data-magnetic data-open-case="${i}" type="button">`}${language !== 'en' ? '探索項目' : 'Explore the project'}<span aria-hidden="true" class="action-arrow">↗</span>${projectRoutes[i]?'</a>':'</button>'}${p.appPath ? `<a class="text-button fretline-launch" data-magnetic href="${p.appPath}">${language === 'en' ? 'Open Fretline' : language === 'zh-CN' ? '打开弦录' : '打開弦錄'}<span aria-hidden="true" class="action-arrow">↗</span></a>` : ''}</div></div></div>`);
+  const preview = buildPreviewFrame(i, p.title);
+  return ui(`<div class="stack-card-inner"><div class="project-visual" style="background:${p.color};color:${p.ink}">${motif}<div class="visual-top"><span>${language !== 'en' ? '項目手記' : 'FIELD NOTES'} — ${num}</span><span>Galaxy</span></div><div class="visual-title">${p.short.replace('\n','<br>')}</div>${preview}<div class="mini-flow" aria-label="${p.steps.join(language !== 'en' ? '，然後' : ', then ')}">${p.steps.map((s,n)=>(n?'<b aria-hidden="true"></b>':'')+`<span>${s}</span>`).join('')}</div><div class="visual-bottom"><span>${p.footer}</span><span>${num}/${total}</span></div></div><div class="project-info"><p class="eyebrow">${p.category}</p><h3>${p.title}</h3><p class="project-description">${p.description}</p><div class="project-stat">${p.stat}${p.statUnit ? `<span class="stat-unit">${p.statUnit}</span>` : ''}</div><p class="stat-label">${p.statLabel}</p><div class="project-actions">${projectRoutes[i]?`<a class="text-button" data-magnetic href="${projectRoutes[i]}">`:`<button class="text-button" data-magnetic data-open-case="${i}" type="button">`}${language !== 'en' ? '探索項目' : 'Explore the project'}<span aria-hidden="true" class="action-arrow">↗</span>${projectRoutes[i]?'</a>':'</button>'}${p.appPath ? `<a class="text-button fretline-launch" data-magnetic href="${p.appPath}">${language === 'en' ? 'Open Fretline' : language === 'zh-CN' ? '打开弦录' : '打開弦錄'}<span aria-hidden="true" class="action-arrow">↗</span></a>` : ''}</div></div></div>`);
 }
 
 function renderProjects() {
@@ -271,12 +288,20 @@ const translatedSections = [
   "同款來一杯 🍺"
  ],
  [
-  ".sticker-loc-text",
-  "悉尼 ⇄ 深圳"
+  ".scene-twin-badge",
+  "迷你版我 ↗"
  ],
  [
-  ".sticker-count-label",
-  "精選作品"
+  ".scene-coding-label",
+  "用 AI 動手做產品"
+ ],
+ [
+  ".scene-singing-label",
+  "吉他與靈感"
+ ],
+ [
+  ".sheet-lead",
+  "我是高天駿，悉尼大學數據科學碩士在讀。專注 AI 應用、Agent 工作流與從人的視角出發的真實產品。"
  ],
  [
   ".composition-caption > span",

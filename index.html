@@ -6,61 +6,107 @@
 <title>Galaxy — Ideas into things that work</title>
 <meta name="description" content="Galaxy is the personal website of Tianjun Gao, building AI-powered products and workflows. Explore selected work in agent systems, research platforms, growth and GIS.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f7f6f2'/%3E%3Ccircle cx='32' cy='32' r='23' fill='%23ef402f'/%3E%3Cpath d='M32 9v46h23V9' fill='%23161616'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
 <link rel="stylesheet" href="style.css?v=6df3a1c9c065">
-<link rel="stylesheet" href="pet.css?v=mm20261210">
-<link rel="stylesheet" href="motion.css?v=v2hero20261210">
-<link rel="stylesheet" href="intro-stage.css?v=v2hero20261210">
+<link rel="stylesheet" href="pet.css?v=v3mm20261210">
+<link rel="stylesheet" href="motion.css?v=v3mm20261210">
+<link rel="stylesheet" href="intro-stage.css?v=v3mm20261210">
 </head>
 <body class="home-editorial">
 <a class="skip" href="#work">Skip to work</a>
 <header><a class="wordmark brand-wordmark" lang="en" href="/tianjun-portfolio/" aria-label="Galaxy home">Galaxy<span class="logo-dot"></span></a><nav aria-label="Main navigation"><details class="site-explore"><summary>Explore</summary><div class="explore-menu"><a data-project-nav="attention" href="/tianjun-portfolio/projects/cs14-attention-platform/">Attention research platform</a><a data-project-nav="flash" href="/tianjun-portfolio/projects/flash-man/">Flash Man</a><a data-project-nav="deyan" href="/tianjun-portfolio/projects/deyan-gis-internship/">AI + GIS internship</a><a data-project-nav="raizz" href="/tianjun-portfolio/projects/raizz-growth/">raizz internship</a><a data-project-nav="fretline" href="/tianjun-portfolio/projects/fretline/">Fretline</a></div></details><a href="/tianjun-portfolio/blog/">Journal</a><a href="/tianjun-portfolio/ai-usage/" class="usage-link">AI Token Usage</a><a href="#contact">Contact</a></nav><div class="language-switch" role="group" aria-label="Language / 語言"><button type="button" data-language="en" aria-pressed="true" lang="en">EN</button><span aria-hidden="true">/</span><button type="button" data-language="zh-CN" aria-pressed="false" lang="zh-Hans">简中</button><span aria-hidden="true">/</span><button type="button" data-language="zh" aria-pressed="false" lang="zh-Hant">繁中</button></div></header>
 <main>
-<section class="hero hero-editorial" aria-labelledby="hero-title">
+<section class="hero hero-editorial hero-yellow-stage" aria-labelledby="hero-title">
+  <div class="hero-sky-deco" aria-hidden="true">
+    <svg class="sky-cloud sky-cloud-left" viewBox="0 0 180 76" data-parallax="18"><path d="M22 64 C8 64 4 50 16 44 C15 24 38 14 56 26 C68 6 106 6 116 28 C134 20 160 32 156 50 C172 52 172 66 152 66 Z" fill="#fff"/></svg>
+    <svg class="sky-cloud sky-cloud-right" viewBox="0 0 210 86" data-parallax="-16"><path d="M24 72 C6 72 4 54 20 48 C18 24 46 12 68 26 C84 4 128 6 138 30 C162 20 192 36 186 56 C204 58 202 74 180 74 Z" fill="#fff"/></svg>
+    <svg class="sky-squiggle sky-sq-1" viewBox="0 0 96 42" data-parallax="22"><path d="M8 26 Q22 6 36 22 T64 18 T90 12" fill="none" stroke="#ed4332" stroke-width="9" stroke-linecap="round"/></svg>
+    <svg class="sky-squiggle sky-sq-2" viewBox="0 0 84 48" data-parallax="-20"><path d="M10 14 Q26 38 44 20 T76 28" fill="none" stroke="#2456df" stroke-width="8" stroke-linecap="round"/></svg>
+    <span class="sky-dot sky-dot-1" data-parallax="14"></span>
+    <span class="sky-dot sky-dot-2" data-parallax="-12"></span>
+  </div>
+
   <div class="hero-stickers">
     <div class="hero-sticker sticker-eye" data-parallax="18" aria-hidden="true">
       <span class="bauhaus-eye"><i></i></span>
       <span class="bauhaus-eye"><i></i></span>
     </div>
-    <button type="button" class="hero-sticker sticker-photo" data-parallax="-14" data-cheers-photo aria-label="Cheers with Tianjun">
-      <span class="sticker-photo-frame"><img src="assets/photos/tianjun-sydney-small.jpg" alt="Tianjun holding a drink by the Sydney Opera House" width="108" height="144" decoding="async"></span>
-      <span class="sticker-photo-tag">SAME DRINK 🍺</span>
-    </button>
-    <button type="button" class="hero-sticker sticker-remix composition" data-remix="0" data-parallax="16" aria-label="Remix the geometric composition">
+    <button type="button" class="hero-sticker sticker-remix composition" data-remix="0" data-parallax="-16" aria-label="Remix the geometric composition">
       <span class="geo cell-a"><i></i></span>
       <span class="geo cell-b"><i></i></span>
       <span class="geo cell-c"><i></i></span>
       <span class="geo cell-d"></span>
     </button>
-    <div class="hero-sticker sticker-loc" data-parallax="12" aria-hidden="true">
-      <i class="sticker-dot"></i><span class="sticker-loc-text">SYDNEY ⇄ SHENZHEN</span>
-    </div>
-    <a href="#work" class="hero-sticker sticker-count" data-parallax="-16" tabindex="-1">
-      <span class="sticker-count-num">05</span><span class="sticker-count-label">SELECTED WORKS</span>
-    </a>
   </div>
+
   <div class="hero-copy">
     <p class="eyebrow"><i class="eyebrow-dot" aria-hidden="true"></i><span class="eyebrow-text">AI × PRODUCT × PEOPLE</span></p>
     <h1 id="hero-title">Ideas into<br><span class="hero-accent">things that work.</span></h1>
-    <p class="intro">I'm Tianjun. I turn complex problems into<br class="desktop"> useful products—with AI, data, and a human point of view.</p>
+    <p class="intro">One curious builder — turning complex problems into useful products with AI, data, and a human point of view.</p>
     <div class="hero-actions">
       <a class="button dark hero-primary-cta" data-magnetic href="#work">Explore my work <span class="action-arrow" aria-hidden="true">↗</span></a>
       <a class="button hero-secondary-cta" data-magnetic href="/tianjun-portfolio/blog/">Journal <span class="action-arrow" aria-hidden="true">↗</span></a>
       <button type="button" class="hero-replay-btn" id="replay-intro" data-magnetic><span class="replay-icon" aria-hidden="true">↻</span><span class="replay-label">Replay intro</span></button>
     </div>
   </div>
+
+  <!-- Overlapping Multi-Scene Foreground Stage (breaks cleanly across the yellow hero & rising warm-paper sheet!) -->
+  <div class="hero-foreground-scene">
+    <div class="scene-hills" aria-hidden="true">
+      <svg viewBox="0 0 1440 220" preserveAspectRatio="none">
+        <path d="M-40 220 Q180 65 440 160 T980 120 T1480 185 L1480 220 Z" fill="#32986a" opacity="0.22"/>
+        <path d="M-40 220 Q290 120 620 175 T1220 95 T1480 190 L1480 220 Z" fill="#ed4332" opacity="0.16"/>
+      </svg>
+    </div>
+
+    <div class="scene-cast">
+      <!-- Left Vignette: Coding Tianjun -->
+      <div class="scene-item scene-coding" data-scene-depth="1.15">
+        <span class="scene-tag scene-tag-blue"><i aria-hidden="true">&lt;/&gt;</i><span class="scene-coding-label">BUILDING WITH AI</span></span>
+        <div class="scene-sprite sprite-coding" role="img" aria-label="Mini Tianjun coding on a laptop"></div>
+      </div>
+
+      <!-- Center Vignette: Real Sydney Opera House Polaroid + Mini-Tianjun Cheers Twin -->
+      <div class="scene-item scene-center-duo" data-scene-depth="0.85">
+        <button type="button" class="hero-polaroid sticker-photo" data-cheers-photo aria-label="Cheers with Tianjun">
+          <span class="sticker-photo-frame"><img src="assets/photos/tianjun-sydney-small.jpg" alt="Tianjun holding a drink by the Sydney Opera House" width="152" height="196" decoding="async"></span>
+          <span class="sticker-photo-tag">SAME DRINK 🍺</span>
+        </button>
+        <button type="button" class="scene-mini-twin" data-cheers-photo aria-label="Clink glasses with Mini Tianjun">
+          <img src="assets/pet/companion.webp" alt="Mini Tianjun holding a golden drink" width="160" height="240" decoding="async">
+          <span class="scene-twin-badge">MINI ME ↗</span>
+        </button>
+      </div>
+
+      <!-- Right Vignette: Acoustic Guitar Singing Tianjun -->
+      <div class="scene-item scene-singing" data-scene-depth="1.25">
+        <span class="scene-notes" aria-hidden="true"><i>♪</i><b>♫</b></span>
+        <span class="scene-tag scene-tag-green"><span class="scene-singing-label">GUITAR &amp; FLOW</span></span>
+        <div class="scene-sprite sprite-singing" role="img" aria-label="Mini Tianjun playing acoustic guitar"></div>
+      </div>
+    </div>
+  </div>
 </section>
-<div class="hero-endnote">
-  <div class="hero-bottom"><span>PRODUCT THINKING. HANDS-ON BUILDING.</span><span>SYDNEY &amp; SHENZHEN</span><span class="index-mark">01 / 05</span></div>
+
+<!-- Rising Rounded Warm-Paper Canvas (MindMarket Screenshot 3 depth overlap!) -->
+<div class="paper-sheet">
+  <div class="paper-sheet-intro">
+    <p class="sheet-lead">I'm Tianjun Gao — a Master of Data Science candidate at the University of Sydney, building AI-powered products, agent workflows, and human-first digital tools.</p>
+    <div class="hero-bottom"><span>PRODUCT THINKING. HANDS-ON BUILDING.</span><span>SYDNEY &amp; SHENZHEN</span><span class="index-mark">01 / 05</span></div>
+  </div>
+  <div class="color-bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <section class="work section" id="work"><div class="section-heading"><p class="eyebrow">01 — SELECTED WORK</p><h2>From question<br>to something real.</h2><p>Products, experiments, and workflows.<br>Built around what people actually need.</p></div><div id="project-content"></div></section>
+  <section id="about" class="section about"><div class="about-opening"><div class="about-copy"><p class="eyebrow">02 — A BIT ABOUT ME</p><h2>Curious by nature.<br>Practical by choice.</h2><p class="about-intro">I'm a Master of Data Science candidate at the University of Sydney, working at the intersection of AI, product, and real-world problems.</p></div><figure class="about-photo"><img src="assets/photos/tianjun-sydney.jpg" srcset="assets/photos/tianjun-sydney-small.jpg 540w, assets/photos/tianjun-sydney.jpg 900w" sizes="(max-width: 760px) 280px, 320px" width="900" height="1200" loading="lazy" decoding="async" alt="Tianjun by the Sydney Opera House at night"><figcaption><span class="photo-label">Don’t be shy,</span><span class="photo-caption">come grab a drink with me!</span></figcaption></figure></div><div id="about-content"></div></section>
+  <section id="contact" class="section contact contact-stage"><p class="eyebrow">03 — SAY HELLO</p><h2>Good things start<br>with a conversation<span>.</span></h2><div class="contact-actions"><a class="email" href="mailto:gaotianjun319@gmail.com">gaotianjun319@gmail.com</a><button id="copy-email" type="button">Copy email</button></div><span id="copy-status" role="status"></span></section>
 </div>
-<div class="color-bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-<section class="work section" id="work"><div class="section-heading"><p class="eyebrow">01 — SELECTED WORK</p><h2>From question<br>to something real.</h2><p>Products, experiments, and workflows.<br>Built around what people actually need.</p></div><div id="project-content"></div></section>
-<section id="about" class="section about"><div class="about-opening"><div class="about-copy"><p class="eyebrow">02 — A BIT ABOUT ME</p><h2>Curious by nature.<br>Practical by choice.</h2><p class="about-intro">I'm a Master of Data Science candidate at the University of Sydney, working at the intersection of AI, product, and real-world problems.</p></div><figure class="about-photo"><img src="assets/photos/tianjun-sydney.jpg" srcset="assets/photos/tianjun-sydney-small.jpg 540w, assets/photos/tianjun-sydney.jpg 900w" sizes="(max-width: 760px) 280px, 320px" width="900" height="1200" loading="lazy" decoding="async" alt="Tianjun by the Sydney Opera House at night"><figcaption><span class="photo-label">Don’t be shy,</span><span class="photo-caption">come grab a drink with me!</span></figcaption></figure></div><div id="about-content"></div></section>
-<section id="contact" class="section contact"><p class="eyebrow">03 — SAY HELLO</p><h2>Good things start<br>with a conversation<span>.</span></h2><a class="email" href="mailto:gaotianjun319@gmail.com">gaotianjun319@gmail.com</a><button id="copy-email" type="button">Copy email</button><span id="copy-status" role="status"></span></section>
-</main><footer><a class="wordmark brand-wordmark" lang="en" href="/tianjun-portfolio/">Galaxy<span class="logo-dot"></span></a><p>A human point of view.</p><span>© 2026 Tianjun Gao</span><a href="#">Back to top</a></footer><div class="color-bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+</main>
+<footer><a class="wordmark brand-wordmark" lang="en" href="/tianjun-portfolio/">Galaxy<span class="logo-dot"></span></a><p>A human point of view.</p><span>© 2026 Tianjun Gao</span><a href="#">Back to top</a></footer><div class="color-bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 <script src="locale.js?v=5515fde6aac1"></script>
-<script src="app.js?v=v2hero20261210"></script>
+<script src="app.js?v=v3mm20261210"></script>
 <script src="header.js?v=2bdd2c1f72f8"></script>
-<script src="motion.js?v=v2hero20261210"></script>
-<script src="pet.js?v=v2hero20261210"></script>
-<script src="intro-stage.js?v=v2hero20261210"></script>
+<script src="motion.js?v=v3mm20261210"></script>
+<script src="pet.js?v=v3mm20261210"></script>
+<script src="intro-stage.js?v=v3mm20261210"></script>
 </body></html>

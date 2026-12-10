@@ -1,5 +1,5 @@
 (() => {
-  const SESSION_KEY = 'galaxy-intro-played-v2';
+  const SESSION_KEY = 'galaxy-intro-played-v3';
   const reduceQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
@@ -11,7 +11,6 @@
   };
   const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
 
-  // Matching South Park chunky cartoon hand gripping door edge (peach #f0c18c + ink #171716 + blue cuff #2456df)
   function handSVG(side) {
     const flip = side === 'right' ? 'transform="translate(74,0) scale(-1,1)"' : '';
     return `<svg viewBox="0 0 74 62" aria-hidden="true"><g ${flip}>
@@ -29,7 +28,7 @@
         <line x1="198" y1="36" x2="218" y2="20"/>
         <line x1="206" y1="60" x2="230" y2="56"/>
       </g>
-      <g stroke="#f6cb38" stroke-width="3" stroke-linecap="round">
+      <g stroke="#171716" stroke-width="3" stroke-linecap="round">
         <line x1="94" y1="16" x2="88" y2="2"/>
         <line x1="146" y1="16" x2="152" y2="2"/>
       </g>
@@ -66,7 +65,9 @@
     }
     document.body.classList.remove('is-intro-active');
     document.documentElement.classList.add('is-hero-entered');
-    window.dispatchEvent(new CustomEvent('galaxy:intro-complete', { detail: { immediate } }));
+    window.GalaxyCallButton?.setOut(false);
+    if (!immediate) window.GalaxyCallButton?.catchBounce();
+    window.dispatchEvent(new CustomEvent('galaxy:intro-complete', { detail: { immediate, dockedInButton: true } }));
   }
 
   function playIntro(force = false) {
@@ -83,6 +84,7 @@
     running = true;
     document.body.classList.add('is-intro-active');
     document.documentElement.classList.remove('is-hero-entered');
+    window.GalaxyCallButton?.setOut(true);
     window.dispatchEvent(new CustomEvent('galaxy:intro-start'));
 
     const companionSrc = assetUrl('companion.webp');
@@ -90,12 +92,14 @@
 
     const lang = document.documentElement.lang || 'en';
     const skipLabel = lang === 'zh-Hans' ? '点击任意处跳过' : lang.startsWith('zh') ? '點擊任意處跳過' : 'CLICK TO SKIP';
+    const hiLabel = lang === 'zh-Hans' ? '哈喽！点右上角随时呼叫我 ↗' : lang.startsWith('zh') ? '哈囉！點右上角隨時呼叫我 ↗' : 'Hi! Call me anytime ↗';
 
     const stage = document.createElement('div');
     stage.className = 'intro-stage';
     stage.setAttribute('role', 'presentation');
     stage.innerHTML = `
       <div class="intro-actor" aria-hidden="true">
+        <span class="intro-hi-bubble">${hiLabel}</span>
         <div class="intro-actor-inner">
           <img class="intro-actor-img" src="${companionSrc}" alt="" width="156" height="234" draggable="false">
           <span class="intro-actor-excited" style="background-image:url('${actionsSrc}')"></span>
@@ -122,10 +126,10 @@
     const leftMark = leftDoor.querySelector('.intro-door-mark');
     const rightMark = rightDoor.querySelector('.intro-door-mark');
     const actor = stage.querySelector('.intro-actor');
+    const hiBubble = stage.querySelector('.intro-hi-bubble');
     const effort = stage.querySelector('.intro-effort');
     const skipHint = stage.querySelector('.intro-skip-hint');
 
-    // Preload actions sprite in background so excited jump frame is crisp
     const preload = new Image();
     preload.src = actionsSrc;
 
@@ -139,30 +143,29 @@
     stage.addEventListener('click', onSkip, { once: true });
     window.addEventListener('keydown', onKey, { once: true });
 
-    // Timeline (total 1820ms):
-    // 0 -> 240ms:    closed doors settle
-    // 240 -> 600ms:  South Park hands clamp onto seam + slight crack & strain wobble
-    // 600 -> 1180ms: character pries both doors wide open (-102% / +102%), revealing Hero
-    // 1180 -> 1820ms: character squashes, vaults in a joyful parabolic arc straight to pet.js spot!
-    const TOTAL = 1820;
-    const T_GRAB_START = 220;
-    const T_PRY_START = 580;
-    const T_PRY_END = 1160;
-    const T_SQUASH_END = 1250;
+    // Timeline (2080ms):
+    // 0 -> 210ms:      Closed split doors
+    // 210 -> 540ms:    Hands grab seam & crack open with comedic strain
+    // 540 -> 1080ms:   Pry doors wide open, revealing Bauhaus Yellow Hero!
+    // 1080 -> 1480ms:  Wave hello + greeting bubble ("Hi! Call me anytime ↗")
+    // 1480 -> 2080ms:  Squash → Parabolic leap UP into top-right "呼叫小高" avatar!
+    const TOTAL = 2080;
+    const T_GRAB_START = 210;
+    const T_PRY_START = 540;
+    const T_PRY_END = 1080;
+    const T_WAVE_END = 1480;
+    const T_SQUASH_END = 1570;
     const startTime = performance.now();
 
-    function getPetLanding() {
+    function getButtonTarget() {
       const vw = document.documentElement.clientWidth;
-      const vh = window.innerHeight;
-      if (typeof window.GalaxyPetTarget === 'function') {
-        const t = window.GalaxyPetTarget();
-        if (t && !t.tucked) {
-          return { x: t.x, y: t.y, w: t.w, h: t.h };
+      if (window.GalaxyCallButton?.getAvatarRect) {
+        const r = window.GalaxyCallButton.getAvatarRect();
+        if (r && r.width > 0) {
+          return { cx: r.left + r.width / 2, cy: r.top + r.height / 2, size: r.width };
         }
       }
-      const w = vw <= 760 ? 80 : 104;
-      const h = w * 1.5;
-      return { x: vw - w - 18, y: Math.max(10, vh - h - 14), w, h };
+      return { cx: vw - 56, cy: 48, size: 40 };
     }
 
     function frame(now) {
@@ -176,12 +179,10 @@
       const cy = (vh - actorH) / 2 + 12;
 
       if (elapsed < T_GRAB_START) {
-        // Phase 0: Crisp closed door moment
         leftDoor.style.transform = 'translate3d(0, 0, 0)';
         rightDoor.style.transform = 'translate3d(0, 0, 0)';
         actor.style.opacity = '0';
       } else if (elapsed < T_PRY_START) {
-        // Phase 1: Hands pop onto center seam & crack doors open with comedic strain!
         const p = clamp((elapsed - T_GRAB_START) / (T_PRY_START - T_GRAB_START), 0, 1);
         const handPop = easeOutBack(clamp(p * 1.6, 0, 1));
         const crack = easeOutCubic(clamp((p - 0.35) / 0.65, 0, 1)) * 18;
@@ -195,82 +196,79 @@
         leftHand.style.transform = `translate3d(${((1 - handPop) * 24).toFixed(2)}px, -42%, 0) scale(${(0.75 + handPop * 0.25).toFixed(3)})`;
         rightHand.style.transform = `translate3d(${(-(1 - handPop) * 24).toFixed(2)}px, -42%, 0) scale(${(0.75 + handPop * 0.25).toFixed(3)})`;
 
-        // Peek actor right behind the cracking seam
         const peekScale = 0.88 + easeOutCubic(p) * 0.12;
         actor.style.opacity = String(clamp((p - 0.2) * 2.2, 0, 1));
         actor.style.transform = `translate3d(${cx.toFixed(1)}px, ${(cy + 10).toFixed(1)}px, 0) scale(${peekScale.toFixed(3)})`;
         effort.classList.toggle('is-visible', p > 0.48);
       } else if (elapsed < T_PRY_END) {
-        // Phase 2: Prying the webpage wide open!
         const p = clamp((elapsed - T_PRY_START) / (T_PRY_END - T_PRY_START), 0, 1);
         const openEase = easeInOutQuint(p);
-        const doorShiftPct = openEase * 105;
+        const doorShiftPct = openEase * 106;
         const baseCrack = (1 - openEase) * 18;
 
         leftDoor.style.transform = `translate3d(calc(${-doorShiftPct.toFixed(2)}% - ${baseCrack.toFixed(1)}px), 0, 0)`;
         rightDoor.style.transform = `translate3d(calc(${doorShiftPct.toFixed(2)}% + ${baseCrack.toFixed(1)}px), 0, 0)`;
 
-        // Hands stay clamped on the doors until ~68% open, then release
-        const handFade = clamp(1 - (p - 0.52) / 0.22, 0, 1);
+        const handFade = clamp(1 - (p - 0.5) / 0.22, 0, 1);
         leftHand.style.opacity = String(handFade);
         rightHand.style.opacity = String(handFade);
         leftMark.style.opacity = String(clamp(1 - p * 2.4, 0, 1));
         rightMark.style.opacity = String(clamp(1 - p * 2.4, 0, 1));
         effort.classList.toggle('is-visible', p < 0.45);
 
-        // Reveal hero typography once doors are halfway open!
         if (p > 0.42) {
           document.documentElement.classList.add('is-hero-entered');
           skipHint.style.opacity = '0';
         }
 
-        // Character stands proud & switches to excited grin as doors clear
         const sx = 1 + Math.sin(p * Math.PI) * 0.08;
         const sy = 1 - Math.sin(p * Math.PI) * 0.05;
         actor.classList.toggle('is-excited', p > 0.55);
         actor.style.opacity = '1';
         actor.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
-      } else if (elapsed < TOTAL) {
-        // Phase 3: Squash → Elastic Parabolic Vault straight to pet.js bottom-right spot!
+      } else if (elapsed < T_WAVE_END) {
+        // Phase 3: Wave Hello!
         stage.classList.add('is-vaulting');
         leftDoor.style.transform = 'translate3d(-110%, 0, 0)';
         rightDoor.style.transform = 'translate3d(110%, 0, 0)';
         effort.classList.remove('is-visible');
         document.documentElement.classList.add('is-hero-entered');
         actor.classList.add('is-excited');
+        hiBubble.classList.add('is-shown');
 
-        const landing = getPetLanding();
-        const targetScale = landing.w / actorW;
+        const wp = (elapsed - T_PRY_END) / (T_WAVE_END - T_PRY_END);
+        const hopBob = Math.abs(Math.sin(wp * Math.PI * 2)) * 10;
+        const waveRot = Math.sin(wp * Math.PI * 4) * 4;
+        actor.style.transform = `translate3d(${cx.toFixed(1)}px, ${(cy - hopBob).toFixed(1)}px, 0) rotate(${waveRot.toFixed(2)}deg)`;
+      } else if (elapsed < TOTAL) {
+        // Phase 4: Squash → Parabolic Leap UP into top-right "呼叫小高" avatar!
+        hiBubble.classList.remove('is-shown');
+        const btnTarget = getButtonTarget();
+        const targetScale = (btnTarget.size * 1.15) / actorW;
 
         if (elapsed < T_SQUASH_END) {
-          const sp = (elapsed - T_PRY_END) / (T_SQUASH_END - T_PRY_END);
+          const sp = (elapsed - T_WAVE_END) / (T_SQUASH_END - T_WAVE_END);
           const sq = Math.sin(sp * Math.PI);
-          const sx = 1 + sq * 0.18;
-          const sy = 1 - sq * 0.2;
-          actor.style.transform = `translate3d(${cx.toFixed(1)}px, ${(cy + sq * 12).toFixed(1)}px, 0) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
+          actor.style.transform = `translate3d(${cx.toFixed(1)}px, ${(cy + sq * 14).toFixed(1)}px, 0) scale(${(1 + sq * 0.18).toFixed(3)}, ${(1 - sq * 0.22).toFixed(3)})`;
         } else {
           const jp = clamp((elapsed - T_SQUASH_END) / (TOTAL - T_SQUASH_END), 0, 1);
           const moveT = easeOutCubic(jp);
 
-          // Parabolic arc from center to exact pet coordinates
-          const startX = cx;
-          const startY = cy;
-          // Target origin adjusted because actor transform-origin is (50%, 85%)
-          const endX = landing.x - (actorW - landing.w) * 0.5;
-          const endY = landing.y - (actorH - landing.h) * 0.85;
+          // Actor's head center is around (actorW * 0.5, actorH * 0.34); transform-origin is (50%, 85%)
+          const endX = btnTarget.cx - actorW * 0.5;
+          const endY = btnTarget.cy - actorH * 0.72;
 
-          const curX = startX + (endX - startX) * moveT;
-          const linearY = startY + (endY - startY) * moveT;
-          const arcHeight = Math.min(220, vh * 0.28);
-          const curY = linearY - Math.sin(jp * Math.PI) * arcHeight;
+          const curX = cx + (endX - cx) * moveT;
+          const linearY = cy + (endY - cy) * moveT;
+          const arcLift = Math.sin(jp * Math.PI) * Math.min(180, vh * 0.22);
+          const curY = linearY - arcLift;
 
           const curScale = 1 + (targetScale - 1) * moveT;
-          const stretchY = 1 + Math.sin(jp * Math.PI) * 0.12;
-          const stretchX = 1 - Math.sin(jp * Math.PI) * 0.08;
-          const rot = Math.sin(jp * Math.PI) * 14;
+          const stretch = Math.sin(jp * Math.PI);
+          const rot = stretch * 16;
 
-          actor.style.transform = `translate3d(${curX.toFixed(1)}px, ${curY.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg) scale(${(curScale * stretchX).toFixed(3)}, ${(curScale * stretchY).toFixed(3)})`;
-          actor.style.opacity = jp > 0.92 ? String(clamp(1 - (jp - 0.92) / 0.08, 0, 1)) : '1';
+          actor.style.transform = `translate3d(${curX.toFixed(1)}px, ${curY.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg) scale(${(curScale * (1 - stretch * 0.08)).toFixed(3)}, ${(curScale * (1 + stretch * 0.12)).toFixed(3)})`;
+          actor.style.opacity = jp > 0.86 ? String(clamp(1 - (jp - 0.86) / 0.14, 0, 1)) : '1';
         }
       } else {
         window.removeEventListener('keydown', onKey);

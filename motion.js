@@ -94,18 +94,101 @@
   }
 
   /* ========================================================================
-     2. HERO ENTRANCE + FLOATING MORPHING HEADER + READING PROGRESS
+     2. MINDMARKET SPLIT FLOATING WHITE HEADER + "呼叫小高" BUTTON (SITEWIDE)
      ======================================================================== */
   const header = document.querySelector('body > header');
   const isHome = document.body.classList.contains('home-editorial');
-  let headerSpacer = null;
 
-  if (header) {
-    headerSpacer = document.createElement('div');
-    headerSpacer.className = 'header-float-spacer';
-    headerSpacer.setAttribute('aria-hidden', 'true');
-    header.insertAdjacentElement('afterend', headerSpacer);
+  function motionAssetUrl(relPath) {
+    const script = document.querySelector('script[src*="motion.js"]');
+    return new URL(relPath, script ? script.src : location.href).href;
   }
+
+  function initSplitHeader() {
+    if (!header || header.classList.contains('mm-split-header')) return;
+    header.classList.add('mm-split-header');
+
+    // Wrap existing brand + nav + language switch inside the left crisp white floating card
+    const pill = document.createElement('div');
+    pill.className = 'header-pill';
+    while (header.firstChild) {
+      pill.append(header.firstChild);
+    }
+    header.append(pill);
+
+    // Detached right white CTA card: "呼叫小高 [Mini-Tianjun Avatar]" (MindMarket Screenshot 1 & 4!)
+    const callBtn = document.createElement('button');
+    callBtn.type = 'button';
+    callBtn.className = 'call-tianjun-btn';
+    callBtn.id = 'call-tianjun';
+    callBtn.setAttribute('aria-pressed', 'false');
+    const avatarSrc = motionAssetUrl('assets/pet/companion.webp');
+    callBtn.innerHTML = `
+      <span class="call-tianjun-label">Call Tianjun</span>
+      <span class="call-tianjun-avatar" aria-hidden="true">
+        <img src="${avatarSrc}" alt="" width="40" height="40" draggable="false">
+        <span class="call-avatar-empty">↩</span>
+      </span>
+    `;
+    header.append(callBtn);
+
+    const labelEl = callBtn.querySelector('.call-tianjun-label');
+    const avatarEl = callBtn.querySelector('.call-tianjun-avatar');
+    let isOut = false;
+
+    function updateCallLabel() {
+      const lang = document.documentElement.lang || 'en';
+      if (lang.startsWith('en')) {
+        labelEl.textContent = isOut ? 'Tuck Tianjun' : 'Call Tianjun';
+      } else if (lang === 'zh-Hans') {
+        labelEl.textContent = isOut ? '收起小高' : '呼叫小高';
+      } else {
+        labelEl.textContent = isOut ? '收起小高' : '呼叫小高';
+      }
+      callBtn.setAttribute('aria-pressed', String(isOut));
+      callBtn.classList.toggle('is-pet-out', isOut);
+    }
+
+    updateCallLabel();
+    new MutationObserver(updateCallLabel).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['lang']
+    });
+
+    callBtn.addEventListener('click', () => {
+      if (typeof window.GalaxyPetToggle === 'function') {
+        window.GalaxyPetToggle();
+      } else {
+        location.href = `${CONFIG.basePath}#contact`;
+      }
+    });
+
+    let catchTimer = 0;
+    window.GalaxyCallButton = {
+      el: callBtn,
+      avatarEl,
+      setOut(out) {
+        isOut = Boolean(out);
+        updateCallLabel();
+      },
+      catchBounce() {
+        clearTimeout(catchTimer);
+        callBtn.classList.remove('is-catching');
+        void callBtn.offsetWidth;
+        callBtn.classList.add('is-catching');
+        catchTimer = setTimeout(() => callBtn.classList.remove('is-catching'), 520);
+      },
+      getAvatarRect() {
+        return avatarEl.getBoundingClientRect();
+      }
+    };
+
+    if (!isHome) {
+      document.body.classList.add('has-floating-nav-offset');
+    }
+  }
+
+  initSplitHeader();
 
   const progressTrack = document.createElement('div');
   progressTrack.className = 'scroll-progress-track';
@@ -115,7 +198,8 @@
   const progressBar = progressTrack.querySelector('.scroll-progress-bar');
 
   const heroSection = document.querySelector('.home-editorial .hero-editorial');
-  const heroStickers = [...document.querySelectorAll('.hero-sticker[data-parallax]')];
+  const heroStickers = [...document.querySelectorAll('.hero-sticker[data-parallax], .hero-sky-deco [data-parallax]')];
+  const sceneItems = [...document.querySelectorAll('.hero-foreground-scene [data-scene-depth]')];
   const bauhausEyes = [...document.querySelectorAll('.bauhaus-eye')];
 
   function triggerHeroEnter() {
@@ -188,22 +272,22 @@
 
   function setupJourneyPath() {
     if (!isHome) return;
-    const mainEl = document.querySelector('main');
-    if (!mainEl) return;
-    journey.mainEl = mainEl;
+    const sheetEl = document.querySelector('.paper-sheet') || document.querySelector('main');
+    if (!sheetEl) return;
+    journey.mainEl = sheetEl;
 
-    let layer = mainEl.querySelector('.journey-path-layer');
+    let layer = sheetEl.querySelector('.journey-path-layer');
     if (!layer) {
       layer = document.createElement('div');
       layer.className = 'journey-path-layer';
       layer.setAttribute('aria-hidden', 'true');
-      mainEl.prepend(layer);
+      sheetEl.prepend(layer);
     }
     journey.layer = layer;
     rebuildJourneyPath();
 
     const ro = new ResizeObserver(() => rebuildJourneyPath());
-    ro.observe(mainEl);
+    ro.observe(sheetEl);
     window.addEventListener('resize', rebuildJourneyPath, { passive: true });
     document.fonts?.ready?.then(rebuildJourneyPath);
   }
@@ -222,46 +306,45 @@
       return (r.top - mainRect.top) + r.height * ratio;
     };
 
-    const yStart = Math.max(120, getRelY('.hero-endnote', 0.5) ?? window.innerHeight);
-    const yWork = getRelY('#work .section-heading', 0.35) ?? yStart + 180;
-    const yWorkEnd = getRelY('#work .project-footnote', 0.5) ?? yWork + 900;
-    const yAbout = getRelY('#about .about-opening', 0.35) ?? yWorkEnd + 260;
+    const yStart = Math.max(30, getRelY('.paper-sheet-intro', 0.35) ?? 80);
+    const yWork = getRelY('#work .section-heading', 0.35) ?? yStart + 220;
+    const yWorkEnd = getRelY('#work .project-footnote', 0.5) ?? yWork + 950;
+    const yAbout = getRelY('#about .about-opening', 0.35) ?? yWorkEnd + 280;
     const yAboutEnd = getRelY('#about', 0.92) ?? yAbout + 520;
-    const yContact = getRelY('#contact h2', 0.45) ?? Math.min(height - 140, yAboutEnd + 240);
+    const yContact = getRelY('#contact', 0.25) ?? Math.min(height - 160, yAboutEnd + 220);
 
     let d = '';
     let milestones = [];
 
     if (mobile) {
-      const x = 14;
+      const x = 18;
       d = `M ${x} ${yStart} L ${x} ${yContact}`;
       milestones = [
-        { x, y: yStart, color: 'var(--red)', shape: 'circle', r: 5 },
-        { x, y: yWork, color: 'var(--yellow)', shape: 'square', r: 5 },
-        { x, y: yAbout, color: 'var(--blue)', shape: 'circle', r: 5 },
-        { x, y: yContact, color: 'var(--green)', shape: 'circle', r: 5 }
+        { x, y: yStart, color: 'var(--red)', shape: 'circle', r: 6 },
+        { x, y: yWork, color: 'var(--yellow)', shape: 'square', r: 6 },
+        { x, y: yAbout, color: 'var(--blue)', shape: 'circle', r: 6 },
+        { x, y: yContact, color: 'var(--green)', shape: 'circle', r: 6 }
       ];
     } else {
-      const rightX = width - Math.max(24, width * 0.024);
-      const leftX = Math.max(24, width * 0.024);
-      const midRight = width * 0.78;
-      const midLeft = width * 0.22;
+      const rightX = width - Math.max(48, width * 0.055);
+      const leftX = Math.max(48, width * 0.055);
+      const midX = width * 0.52;
 
       d = [
-        `M ${midRight} ${yStart}`,
-        `C ${rightX} ${yStart + 40}, ${rightX} ${yWork - 60}, ${rightX} ${yWork}`,
-        `L ${rightX} ${yWorkEnd - 60}`,
-        `C ${rightX} ${yWorkEnd + 90}, ${leftX} ${yWorkEnd + 20}, ${leftX} ${yAbout}`,
-        `L ${leftX} ${yAboutEnd - 50}`,
-        `C ${leftX} ${yAboutEnd + 90}, ${midLeft} ${yContact - 80}, ${rightX * 0.92} ${yContact}`
+        `M ${width * 0.26} ${yStart}`,
+        `C ${width * 0.32} ${yStart + 110}, ${rightX} ${yWork - 110}, ${rightX} ${yWork}`,
+        `L ${rightX} ${yWorkEnd - 80}`,
+        `C ${rightX} ${yWorkEnd + 110}, ${leftX} ${yWorkEnd + 40}, ${leftX} ${yAbout}`,
+        `L ${leftX} ${yAboutEnd - 70}`,
+        `C ${leftX} ${yAboutEnd + 120}, ${midX} ${yContact - 100}, ${midX} ${yContact}`
       ].join(' ');
 
       milestones = [
-        { x: midRight, y: yStart, color: 'var(--red)', shape: 'circle', r: 7 },
-        { x: rightX, y: yWork, color: 'var(--yellow)', shape: 'square', r: 7 },
-        { x: rightX, y: yWorkEnd - 60, color: '#f18936', shape: 'circle', r: 6 },
-        { x: leftX, y: yAbout, color: 'var(--blue)', shape: 'ring', r: 8 },
-        { x: rightX * 0.92, y: yContact, color: 'var(--green)', shape: 'circle', r: 8 }
+        { x: width * 0.26, y: yStart, color: 'var(--red)', shape: 'circle', r: 10 },
+        { x: rightX, y: yWork, color: 'var(--yellow)', shape: 'square', r: 10 },
+        { x: rightX, y: yWorkEnd - 80, color: '#f18936', shape: 'circle', r: 9 },
+        { x: leftX, y: yAbout, color: 'var(--blue)', shape: 'ring', r: 11 },
+        { x: midX, y: yContact, color: 'var(--green)', shape: 'circle', r: 11 }
       ];
     }
 
@@ -270,6 +353,11 @@
     svg.setAttribute('class', 'journey-path-svg');
     svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
     svg.setAttribute('preserveAspectRatio', 'none');
+
+    // Bold MindMarket-style wide organic colored ribbon behind the crisp editorial line!
+    const ribbon = document.createElementNS(ns, 'path');
+    ribbon.setAttribute('class', 'journey-ribbon-wide');
+    ribbon.setAttribute('d', d);
 
     const ghost = document.createElementNS(ns, 'path');
     ghost.setAttribute('class', 'journey-path-ghost');
@@ -283,7 +371,7 @@
     accent.setAttribute('class', 'journey-path-accent');
     accent.setAttribute('d', d);
 
-    svg.append(ghost, active, accent);
+    svg.append(ribbon, ghost, active, accent);
 
     const nodeEntries = milestones.map(m => {
       let el;
@@ -293,7 +381,10 @@
         el.setAttribute('y', String(m.y - m.r));
         el.setAttribute('width', String(m.r * 2));
         el.setAttribute('height', String(m.r * 2));
+        el.setAttribute('rx', '3');
         el.setAttribute('fill', m.color);
+        el.setAttribute('stroke', '#171716');
+        el.setAttribute('stroke-width', '2');
       } else if (m.shape === 'ring') {
         el = document.createElementNS(ns, 'circle');
         el.setAttribute('cx', String(m.x));
@@ -301,13 +392,15 @@
         el.setAttribute('r', String(m.r));
         el.setAttribute('fill', 'var(--paper)');
         el.setAttribute('stroke', m.color);
-        el.setAttribute('stroke-width', '3');
+        el.setAttribute('stroke-width', '4');
       } else {
         el = document.createElementNS(ns, 'circle');
         el.setAttribute('cx', String(m.x));
         el.setAttribute('cy', String(m.y));
         el.setAttribute('r', String(m.r));
         el.setAttribute('fill', m.color);
+        el.setAttribute('stroke', '#171716');
+        el.setAttribute('stroke-width', '2');
       }
       el.setAttribute('class', 'journey-node');
       svg.append(el);
@@ -317,6 +410,7 @@
 
     journey.layer.replaceChildren(svg);
     journey.svg = svg;
+    journey.ribbonPath = ribbon;
     journey.activePath = active;
     journey.accentPath = accent;
     journey.nodes = nodeEntries;
@@ -327,14 +421,17 @@
     journey.totalLength = len;
 
     if (isReduced()) {
+      ribbon.style.strokeDasharray = 'none';
       active.style.strokeDasharray = 'none';
       active.style.strokeDashoffset = '0';
       accent.style.display = 'none';
       nodeEntries.forEach(n => n.el.classList.add('is-lit'));
     } else {
+      ribbon.style.strokeDasharray = `${len}`;
+      ribbon.style.strokeDashoffset = `${len}`;
       active.style.strokeDasharray = `${len}`;
       active.style.strokeDashoffset = `${len}`;
-      const comet = Math.min(140, len * 0.08);
+      const comet = Math.min(180, len * 0.1);
       accent.style.strokeDasharray = `${comet} ${len}`;
       accent.style.strokeDashoffset = `${comet}`;
     }
@@ -428,25 +525,24 @@
     progressBar.style.transform = `scaleX(${globalProgress.toFixed(4)})`;
     progressTrack.classList.toggle('is-visible', y > 40);
 
-    // Floating morphing header
+    // Floating header scroll elevation
     if (header) {
-      const floatThreshold = 56;
-      const shouldFloat = y > floatThreshold;
-      if (headerSpacer && shouldFloat && !header.classList.contains('is-floating')) {
-        headerSpacer.style.height = `${header.offsetHeight}px`;
-      }
-      header.classList.toggle('is-floating', shouldFloat);
-      document.body.classList.toggle('has-header-spacer', shouldFloat);
+      header.classList.toggle('is-scrolled', y > 32);
     }
 
-    // Homepage Hero subtle scroll lift
+    // Homepage Hero subtle scroll lift + multi-layer foreground parallax (MindMarket Screenshot 3 depth!)
     if (isHome && heroSection && !isReduced()) {
-      const heroH = Math.max(heroSection.offsetHeight, vh * 0.7);
-      const heroP = clamp(y / (heroH * 0.85), 0, 1);
+      const heroH = Math.max(heroSection.offsetHeight, vh * 0.75);
+      const heroP = clamp(y / (heroH * 0.9), 0, 1);
       document.documentElement.style.setProperty('--hero-p', heroP.toFixed(4));
+      for (const item of sceneItems) {
+        const depth = parseFloat(item.dataset.sceneDepth || '1');
+        const shiftY = heroP * -38 * depth;
+        item.style.setProperty('--scene-py', `${shiftY.toFixed(2)}px`);
+      }
     }
 
-    // Homepage Bauhaus SVG Path Scrubbing
+    // Homepage Bauhaus Wide Ribbon & SVG Path Scrubbing
     if (isHome && journey.activePath && journey.totalLength > 0 && !isReduced()) {
       const mainTop = journey.mainEl.getBoundingClientRect().top + window.scrollY;
       const probeY = (y - mainTop) + vh * 0.62;
@@ -456,12 +552,15 @@
         1
       );
       const offset = journey.totalLength * (1 - pathProgress);
+      if (journey.ribbonPath) {
+        journey.ribbonPath.style.strokeDashoffset = offset.toFixed(2);
+      }
       journey.activePath.style.strokeDashoffset = offset.toFixed(2);
 
-      const comet = Math.min(140, journey.totalLength * 0.08);
+      const comet = Math.min(180, journey.totalLength * 0.1);
       const accentOffset = comet - pathProgress * (journey.totalLength + comet);
       journey.accentPath.style.strokeDashoffset = accentOffset.toFixed(2);
-      journey.accentPath.style.opacity = pathProgress > 0.01 && pathProgress < 0.99 ? '0.88' : '0';
+      journey.accentPath.style.opacity = pathProgress > 0.01 && pathProgress < 0.99 ? '0.9' : '0';
 
       for (const node of journey.nodes) {
         node.el.classList.toggle('is-lit', pathProgress >= node.ratio - 0.03);

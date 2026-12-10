@@ -185,6 +185,27 @@ body.is-intro-active .pet-stage {
   opacity: 1;
 }
 
+.intro-hi-bubble {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 14px);
+  transform: translateX(-50%) scale(0.75);
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1.5px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  font: 700 13px/1.2 'Plus Jakarta Sans', Arial, sans-serif;
+  color: var(--ink);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.22s ease, transform 0.36s cubic-bezier(0.22, 1.35, 0.36, 1);
+}
+.intro-hi-bubble.is-shown {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+
 /* Subtle comedic comic effort lines when prying the doors */
 .intro-effort {
   position: fixed;

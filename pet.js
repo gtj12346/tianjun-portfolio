@@ -74,7 +74,7 @@
   const size = () => { const w=parseFloat(getComputedStyle(root).getPropertyValue('--pet-size'));return {w,h:w*1.5+(performing?38:0)}; };
   const viewport = () => ({w:document.documentElement.clientWidth,h:window.innerHeight});
   const floor = () => Math.max(10,viewport().h-size().h-14);
-  let tucked = false, x = 0, y = 0, onFloor = true, state = 'idle';
+  let tucked = false, inButton = false, x = 0, y = 0, onFloor = true, state = 'idle';
   let hovered = false, focused = false, drag = null, swallowClick = false;
   let frame = 0, actionTimer = 0, bubbleTimer = 0, brainTimer = 0, idleTimer = 0, dragFrame = 0, dockTimer = 0, settleTimer = 0, move = null, bounceTimer = 0;
   let nextWalk = now()+3000;
@@ -94,19 +94,19 @@
     en:{
       name:'Galaxy companion',greet:'Say hi — click or drag me!',hide:'Tuck the companion away',restore:'Bring the companion back',peek:'Bring me back — click or drag left',
       help:'Click to interact. Drag and toss to move; drag to the right edge to peek out. Arrow keys move the companion; Home returns it to the bottom. Escape closes its speech bubble.',
-      drink:'Cheers!\nHere’s to good ideas.',hop:'Boing! Ready to explore?',wave:'Hey there!\nNice seeing you.',photoTwin:'Hey, that’s literally me!\nSame jacket, same drink 🍺',photoCheers:'Cheers from Sydney!\nDon’t be shy 🍺',doubleCheers:'Two Tianjuns,\ndouble the drinks! 🍻',invite:'Wanna hear me sing?',yes:'Sure',no:'No thanks',pause:'Pause',resume:'Play',loading:'Loading…',stop:'End the song',retry:'Try again',audioError:'Couldn’t play this time. Try again?',
+      drink:'Cheers!\nHere’s to good ideas.',hop:'Boing! Ready to explore?',wave:'Hey there!\nNice seeing you.',summoned:'I’m here!\nLet’s explore together ✌️',photoTwin:'Hey, that’s literally me!\nSame jacket, same drink 🍺',photoCheers:'Cheers from Sydney!\nDon’t be shy 🍺',doubleCheers:'Two Tianjuns,\ndouble the drinks! 🍻',invite:'Wanna hear me sing?',yes:'Sure',no:'No thanks',pause:'Pause',resume:'Play',loading:'Loading…',stop:'End the song',retry:'Try again',audioError:'Couldn’t play this time. Try again?',
       welcome:'Good day, mate!\nHow’s your day going?',journal:'A few thoughts,\nstill taking shape.',usage:'Turns out, curiosity\nuses a lot of tokens.'
     },
     'zh-Hans':{
       name:'Galaxy 小伙伴',greet:'点我互动，也可以拖起丢着玩',hide:'收起小伙伴',restore:'叫小伙伴回来',peek:'点一下或向左拖，把我叫回来',
       help:'点击互动，拖动换位置，拖到右边缘可以探头。方向键移动，Home 键回到底边，Escape 键关闭气泡。',
-      drink:'碰个杯，\n好想法慢慢聊。',hop:'嘿咻！到处逛逛～',wave:'哈喽！\n今天也在认真看作品吗？',photoTwin:'哎，那不是真人版我吗！\n同款穿搭，同款来一杯 🍺',photoCheers:'干杯！别拘着了，\n一起喝一杯 🍺',doubleCheers:'双倍高天骏，\n双倍干杯！🍻',invite:'你想听我唱歌吗？',yes:'可以',no:'不了',pause:'暂停',resume:'继续',loading:'加载中…',stop:'结束演唱',retry:'重试',audioError:'暂时播放不了，点一下重试。',
+      drink:'碰个杯，\n好想法慢慢聊。',hop:'嘿咻！到处逛逛～',wave:'哈喽！\n今天也在认真看作品吗？',summoned:'来啦！\n呼叫小高成功 ✌️',photoTwin:'哎，那不是真人版我吗！\n同款穿搭，同款来一杯 🍺',photoCheers:'干杯！别拘着了，\n一起喝一杯 🍺',doubleCheers:'双倍高天骏，\n双倍干杯！🍻',invite:'你想听我唱歌吗？',yes:'可以',no:'不了',pause:'暂停',resume:'继续',loading:'加载中…',stop:'结束演唱',retry:'重试',audioError:'暂时播放不了，点一下重试。',
       welcome:'吃了吗您内？',journal:'一些还在生长的想法，\n慢慢看。',usage:'好奇心，\n原来真的会消耗 Token。'
     },
     'zh-Hant':{
       name:'Galaxy 小夥伴',greet:'點我互動，也可以拖起丟著玩',hide:'收起小夥伴',restore:'叫小夥伴回來',peek:'點一下或向左拖，把我叫回來',
       help:'點擊互動，拖動換位置，拖到右邊緣可以探頭。方向鍵移動，Home 鍵回到底邊，Escape 鍵關閉氣泡。',
-      drink:'碰個杯，\n好想法慢慢聊。',hop:'嘿咻！到處逛逛～',wave:'哈囉！\n今天也在認真看作品嗎？',photoTwin:'欸，那不是真人版我嗎！\n同款穿搭，同款來一杯 🍺',photoCheers:'乾杯！別拘著了，\n一起喝一杯 🍺',doubleCheers:'雙倍高天駿，\n雙倍乾杯！🍻',invite:'你想聽我唱歌嗎？',yes:'可以',no:'不了',pause:'暫停',resume:'繼續',loading:'載入中…',stop:'結束演唱',retry:'重試',audioError:'暫時播放不了，點一下重試。',
+      drink:'碰個杯，\n好想法慢慢聊。',hop:'嘿咻！到處逛逛～',wave:'哈囉！\n今天也在認真看作品嗎？',summoned:'來啦！\n呼叫小高成功 ✌️',photoTwin:'欸，那不是真人版我嗎！\n同款穿搭，同款來一杯 🍺',photoCheers:'乾杯！別拘著了，\n一起喝一杯 🍺',doubleCheers:'雙倍高天駿，\n雙倍乾杯！🍻',invite:'你想聽我唱歌嗎？',yes:'可以',no:'不了',pause:'暫停',resume:'繼續',loading:'載入中…',stop:'結束演唱',retry:'重試',audioError:'暫時播放不了，點一下重試。',
       welcome:'食咗飯未呀？',journal:'一些還在生長的想法，\n慢慢看。',usage:'好奇心，\n原來真的會消耗 Token。'
     }
   };
@@ -186,7 +186,7 @@
   }
   function stopMotion() { cancelAnimationFrame(frame); frame = 0; move = null; setActorTransform(0, 1, 1); }
   function idle() { stopMotion(); clearTimeout(actionTimer);clearTimeout(dockTimer); setState(performing?'singing':'idle'); pose(); root.style.setProperty('--facing',1); setActorTransform(0, 1, 1); }
-  function blocked() { return tucked || state==='peek' || state==='docking' || document.hidden || document.body.classList.contains('is-intro-active') || !!document.querySelector('dialog[open]') || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '') || document.activeElement?.isContentEditable; }
+  function blocked() { return tucked || inButton || state==='peek' || state==='docking' || state==='vault' || document.hidden || document.body.classList.contains('is-intro-active') || !!document.querySelector('dialog[open]') || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '') || document.activeElement?.isContentEditable; }
   function engage() {
     lastPetInteraction=now();quietMode='';root.dataset.activity='';
     if(state==='coding')idle();
@@ -623,7 +623,10 @@
   root.addEventListener('focusin',()=>{engage();focused=true;if(state==='walk')idle();});
   root.addEventListener('focusout',event=>{if(!root.contains(event.relatedTarget))focused=false;});
   root.addEventListener('keydown',event=>{if(event.key==='Escape'){silence();dismissInvitation();}});
-  hide.addEventListener('click',()=>{dismissInvitation();endSong();tucked=true;idle();silence();renderTucked(true);try{localStorage.setItem('galaxy-pet-tucked','true');}catch{}});
+  hide.addEventListener('click',()=>{
+    if (window.GalaxyCallButton) { leapToButton(); return; }
+    dismissInvitation();endSong();tucked=true;idle();silence();renderTucked(true);try{localStorage.setItem('galaxy-pet-tucked','true');}catch{}
+  });
   restore.addEventListener('click',event=>{tucked=false;idle();if(onFloor)y=floor();renderTucked(true);if(event.detail>0){greet.blur();focused=false;}nextWalk=now()+6000;try{localStorage.setItem('galaxy-pet-tucked','false');}catch{}});
   // Mouse clicks should not leave the keyboard-focus pause latched indefinitely.
   greet.addEventListener('pointerup',()=>{if(!greet.matches(':focus-visible')){greet.blur();focused=false;}});
@@ -654,27 +657,148 @@
   else if(path.includes('/ai-usage/'))contextPending='usage';
   else if(!path.includes('/projects/') && document.querySelector('.hero'))contextPending='welcome';
   contextAt=now()+1000;
-  x=viewport().w-size().w-18;y=floor();setState('idle');draw();localize();renderTucked();brain();
+  // =========================================================================
+  // "呼叫小高" TOP-RIGHT BUTTON DOCK & PARABOLIC LEAP OUT / BACK IN
+  // =========================================================================
+  function setInButton(docked) {
+    inButton = docked;
+    stage.hidden = docked;
+    window.GalaxyCallButton?.setOut(!docked);
+    try { sessionStorage.setItem('galaxy-pet-out', docked ? '0' : '1'); } catch {}
+  }
+
+  function leapFromButton(onLanded = null) {
+    tucked = false;
+    try { localStorage.setItem('galaxy-pet-tucked', 'false'); } catch {}
+    renderTucked(false);
+    actionArt.load();
+    idleArt.load();
+    setInButton(false);
+
+    const dim = size();
+    const view = viewport();
+    const endX = clamp(view.w - dim.w - 22, 14, view.w - dim.w - 14);
+    const endY = floor();
+
+    if (reducedMotion.matches || !window.GalaxyCallButton?.getAvatarRect) {
+      x = endX; y = endY; onFloor = true;
+      idle(); draw(); triggerBounce();
+      if (onLanded) onLanded(); else say('summoned');
+      return;
+    }
+
+    const r = window.GalaxyCallButton.getAvatarRect();
+    const startX = clamp((r?.left ?? view.w - 60) + (r?.width ?? 40) / 2 - dim.w / 2, 10, view.w - dim.w - 10);
+    const startY = Math.max(8, (r?.top ?? 24) + (r?.height ?? 40) / 2 - dim.h * 0.35);
+
+    stopMotion();
+    setState('vault');
+    root.style.setProperty('--facing', -1);
+    const began = now();
+    const dur = 580;
+
+    const tick = t => {
+      if (state !== 'vault') return;
+      const p = Math.min((t - began) / dur, 1);
+      const easeT = 1 - Math.pow(1 - p, 3);
+      x = startX + (endX - startX) * easeT - Math.sin(p * Math.PI) * 76;
+      y = startY + (endY - startY) * (p * p * (3 - 2 * p)) - Math.sin(p * Math.PI) * 58;
+      const sc = 0.36 + 0.64 * easeT;
+      const tilt = Math.sin(p * Math.PI) * -18;
+      root.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;
+      setActorTransform(tilt, sc * (1 - Math.sin(p * Math.PI) * 0.08), sc * (1 + Math.sin(p * Math.PI) * 0.1));
+      if (actionArt.ready) pose(p < 0.84 ? 4 : -1);
+      if (p >= 1) {
+        x = endX; y = endY; onFloor = true;
+        idle(); draw(); triggerBounce();
+        nextWalk = now() + 3400;
+        if (onLanded) onLanded(); else say('summoned');
+        return;
+      }
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+  }
+
+  function leapToButton() {
+    dismissInvitation();
+    endSong();
+    silence();
+    if (reducedMotion.matches || !window.GalaxyCallButton?.getAvatarRect) {
+      idle();
+      setInButton(true);
+      window.GalaxyCallButton?.catchBounce();
+      return;
+    }
+
+    const dim = size();
+    const view = viewport();
+    const startX = x;
+    const startY = y;
+    const r = window.GalaxyCallButton.getAvatarRect();
+    const endX = (r?.left ?? view.w - 60) + (r?.width ?? 40) / 2 - dim.w / 2;
+    const endY = (r?.top ?? 24) + (r?.height ?? 40) / 2 - dim.h * 0.4;
+
+    stopMotion();
+    setState('vault');
+    root.style.setProperty('--facing', 1);
+    const began = now();
+    const dur = 500;
+
+    const tick = t => {
+      if (state !== 'vault') return;
+      const p = Math.min((t - began) / dur, 1);
+      const easeT = p * p * (3 - 2 * p);
+      x = startX + (endX - startX) * easeT;
+      y = startY + (endY - startY) * easeT - Math.sin(p * Math.PI) * 110;
+      const sc = Math.max(0.28, 1 - 0.68 * easeT);
+      const tilt = Math.sin(p * Math.PI) * 18;
+      root.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;
+      setActorTransform(tilt, sc, sc * 1.08);
+      if (actionArt.ready) pose(4);
+      if (p >= 1) {
+        idle();
+        setInButton(true);
+        window.GalaxyCallButton?.catchBounce();
+        return;
+      }
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+  }
+
+  window.GalaxyPetToggle = () => {
+    if (inButton || tucked) leapFromButton();
+    else leapToButton();
+  };
+
+  x=viewport().w-size().w-18;y=floor();setState('idle');draw();localize();renderTucked();
+  // Default docked inside "呼叫小高" button until summoned (unless already summoned this session)
+  let wasOutThisSession = false;
+  try { wasOutThisSession = sessionStorage.getItem('galaxy-pet-out') === '1'; } catch {}
+  if (window.GalaxyCallButton) {
+    setInButton(!wasOutThisSession);
+  }
+  brain();
+
   window.GalaxyPetTarget = () => {
     const dim = size();
-    return { x, y, w: dim.w, h: dim.h, tucked };
+    return { x, y, w: dim.w, h: dim.h, tucked: tucked || inButton };
   };
+  window.addEventListener('galaxy:intro-start', () => {
+    setInButton(true);
+    window.GalaxyCallButton?.setOut(true);
+  });
   window.addEventListener('galaxy:intro-complete', event => {
-    if (tucked) return;
+    if (event.detail?.dockedInButton && window.GalaxyCallButton) {
+      setInButton(true);
+      return;
+    }
+    if (tucked || inButton) return;
     onFloor = true;
     x = viewport().w - size().w - 18;
     y = floor();
     draw();
-    if (!event.detail?.immediate) {
-      stage.classList.remove('is-just-landed');
-      void stage.offsetWidth;
-      stage.classList.add('is-just-landed');
-      setTimeout(() => stage.classList.remove('is-just-landed'), 480);
-    }
-    if (!blocked() && !drag && !invited) {
-      contextPending = '';
-      say('welcome');
-    }
   });
 
   // =========================================================================
@@ -707,7 +831,17 @@
     photoEl.classList.add('is-toasting');
     setTimeout(() => photoEl.classList.remove('is-toasting'), 680);
 
-    if (tucked || blocked() || performing) return;
+    // If user clicks the photo while Mini-Tianjun is inside "呼叫小高", he joyfully leaps OUT to clink glasses!
+    if (inButton && window.GalaxyCallButton && msgKey === 'photoCheers') {
+      leapFromButton(() => {
+        flashSpark();
+        if (idleArt.ready) sip(false);
+        say(msgKey);
+      });
+      return;
+    }
+
+    if (tucked || inButton || blocked() || performing) return;
     engage();
     flashSpark();
     const r = photoEl.getBoundingClientRect();
@@ -731,7 +865,7 @@
     say(msgKey);
   }
 
-  const photoEls = [...document.querySelectorAll('.sticker-photo, .about-photo')];
+  const photoEls = [...document.querySelectorAll('[data-cheers-photo], .about-photo')];
   photoEls.forEach(el => {
     el.addEventListener('click', () => toastWithPhoto(el, 'photoCheers', true));
     el.addEventListener('pointerenter', event => {
