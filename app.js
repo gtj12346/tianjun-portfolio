@@ -172,11 +172,11 @@ const projectMotifs = [
   `<div class="card-motif card-motif-4" aria-hidden="true"><svg viewBox="0 0 240 240"><path d="M16 56 Q120 42 224 56" stroke-width="1.8"/><path d="M16 82 Q120 96 224 82" stroke-width="1.8"/><path d="M16 108 Q120 94 224 108" stroke-width="2"/><path d="M16 134 Q120 148 224 134" stroke-width="2"/><path d="M16 160 Q120 146 224 160" stroke-width="2.2"/><path d="M16 186 Q120 198 224 186" stroke-width="2.4"/></svg></div>`
 ];
 const projectPreviews = [
-  { src: 'projects/cs14-attention-platform/images/participant-start.png', label: 'CS14 · RESEARCH PLATFORM' },
-  { src: 'projects/flash-man/images/01-customer.png', label: 'FLASH MAN · AGENT APP' },
+  { src: 'assets/previews/cs14.jpg', label: 'CS14 · RESEARCH PLATFORM' },
+  { src: 'assets/previews/flash-man.jpg', label: 'FLASH MAN · AGENT APP' },
   { vector: true, label: 'GEOAI · SPATIAL RADAR' },
-  { src: 'projects/raizz-growth/images/01-public-article.png', label: 'RAIZZ · GROWTH ENGINE' },
-  { src: 'projects/fretline/images/01-play-along.png', label: 'FRETLINE · PLAY ALONG' }
+  { src: 'assets/previews/raizz.jpg', label: 'RAIZZ · GROWTH ENGINE' },
+  { src: 'assets/previews/fretline.jpg', label: 'FRETLINE · PLAY ALONG' }
 ];
 let activeProject = 0;
 const projectRoutes = {
