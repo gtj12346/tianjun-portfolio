@@ -164,29 +164,63 @@ function localizedProject(index) {
   return {...project, ...copy};
 }
 const projectNumber = index => String(index + 1).padStart(2, '0');
-document.querySelector('#project-content').innerHTML=`<div class="project-tabs" role="tablist" aria-label="Selected projects">${projects.map((p,i)=>`<button type="button" role="tab" id="tab-${i}" aria-controls="project-panel" aria-selected="${i===0}" tabindex="${i===0?0:-1}" data-project="${i}"><span>${projectNumber(i)}</span>${p.tab}</button>`).join('')}</div><div id="project-panel" class="project-panel" role="tabpanel" aria-labelledby="tab-0" tabindex="0"></div><p class="project-footnote">DIFFERENT PROBLEMS. THE SAME CURIOSITY.</p>`;
-let activeProject=0;
-const projectRoutes={0:"/tianjun-portfolio/projects/cs14-attention-platform/",1:"/tianjun-portfolio/projects/flash-man/",2:"/tianjun-portfolio/projects/deyan-gis-internship/",3:"/tianjun-portfolio/projects/raizz-growth/",4:"/tianjun-portfolio/projects/fretline/"};
-function renderProject(i,focus=false){activeProject=i;const p=localizedProject(i);document.querySelectorAll('[data-project]').forEach((b,n)=>{b.innerHTML=`<span>${projectNumber(n)}</span>${ui(localizedProject(n).tab)}`;b.setAttribute('aria-selected',n===i);b.tabIndex=n===i?0:-1;if(n===i&&focus)b.focus();});const panel=document.querySelector('#project-panel');panel.setAttribute('aria-labelledby',`tab-${i}`);panel.innerHTML=ui(`<div class="project-visual" style="background:${p.color};color:${p.ink}"><div class="visual-top"><span>${language !== 'en' ? '項目手記' : 'FIELD NOTES'} — ${projectNumber(i)}</span><span>Galaxy</span></div><div class="visual-title">${p.short.replace('\n','<br>')}</div><div class="mini-flow" aria-label="${p.steps.join(language !== 'en' ? '，然後' : ', then ')}">${p.steps.map((s,n)=>(n?'<b aria-hidden="true"></b>':'')+`<span>${s}</span>`).join('')}</div><div class="visual-bottom"><span>${p.footer}</span><span>${projectNumber(i)}/${projectNumber(projects.length - 1)}</span></div></div><div class="project-info"><p class="eyebrow">${p.category}</p><h3>${p.title}</h3><p class="project-description">${p.description}</p><div class="project-stat">${p.stat}${p.statUnit ? `<span class="stat-unit">${p.statUnit}</span>` : ''}</div><p class="stat-label">${p.statLabel}</p>${projectRoutes[i]?'<a class="text-button" id="read-case" href="'+projectRoutes[i]+'">':'<button class="text-button" id="read-case" type="button">'}${language !== 'en' ? '探索項目' : 'Explore the project'}<span aria-hidden="true" class="action-arrow">↗</span>${projectRoutes[i]?'</a>':'</button>'}${p.appPath ? `<a class="text-button fretline-launch" href="${p.appPath}">${language === 'en' ? 'Open Fretline' : language === 'zh-CN' ? '打开弦录' : '打開弦錄'}<span aria-hidden="true" class="action-arrow">↗</span></a>` : ''}</div>`);if(!projectRoutes[i])document.querySelector('#read-case').addEventListener('click',openCase);}
-document.querySelectorAll('[data-project]').forEach((button, index) => {
-  button.addEventListener('click', () => renderProject(index));
-  button.addEventListener('keydown', event => {
-    const last = projects.length - 1;
-    const targets = {
-      ArrowRight: (index + 1) % projects.length,
-      ArrowLeft: (index + last) % projects.length,
-      Home: 0,
-      End: last
-    };
-    if (!Object.hasOwn(targets, event.key)) return;
-    event.preventDefault();
-    renderProject(targets[event.key], true);
+const projectMotifs = [
+  `<div class="card-motif card-motif-0" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>`,
+  `<div class="card-motif card-motif-1" aria-hidden="true"><svg viewBox="0 0 240 240"><circle class="orbit-ring" cx="120" cy="120" r="88" stroke-width="2"/><circle cx="120" cy="120" r="52" stroke-width="2"/><circle cx="120" cy="32" r="7" fill="currentColor" stroke="none"/><circle cx="196" cy="164" r="6" fill="currentColor" stroke="none"/><path d="M56 168 L120 120 L182 88" stroke-width="2"/></svg></div>`,
+  `<div class="card-motif card-motif-2" aria-hidden="true"><svg viewBox="0 0 240 240"><circle cx="120" cy="120" r="92" stroke-width="1.5"/><circle cx="120" cy="120" r="64" stroke-width="2"/><circle cx="120" cy="120" r="34" stroke-width="2"/><line x1="20" y1="120" x2="220" y2="120" stroke-width="1.2"/><line x1="120" y1="20" x2="120" y2="220" stroke-width="1.2"/></svg></div>`,
+  `<div class="card-motif card-motif-3" aria-hidden="true"><svg viewBox="0 0 240 240"><rect x="34" y="148" width="26" height="62" rx="4"/><rect x="78" y="114" width="26" height="96" rx="4"/><rect x="122" y="76" width="26" height="134" rx="4"/><rect x="166" y="42" width="26" height="168" rx="4"/></svg></div>`,
+  `<div class="card-motif card-motif-4" aria-hidden="true"><svg viewBox="0 0 240 240"><path d="M16 56 Q120 42 224 56" stroke-width="1.8"/><path d="M16 82 Q120 96 224 82" stroke-width="1.8"/><path d="M16 108 Q120 94 224 108" stroke-width="2"/><path d="M16 134 Q120 148 224 134" stroke-width="2"/><path d="M16 160 Q120 146 224 160" stroke-width="2.2"/><path d="M16 186 Q120 198 224 186" stroke-width="2.4"/></svg></div>`
+];
+let activeProject = 0;
+const projectRoutes = {
+  0: "/tianjun-portfolio/projects/cs14-attention-platform/",
+  1: "/tianjun-portfolio/projects/flash-man/",
+  2: "/tianjun-portfolio/projects/deyan-gis-internship/",
+  3: "/tianjun-portfolio/projects/raizz-growth/",
+  4: "/tianjun-portfolio/projects/fretline/"
+};
+
+function buildProjectCardHTML(i) {
+  const p = localizedProject(i);
+  const num = projectNumber(i);
+  const total = projectNumber(projects.length - 1);
+  const motif = projectMotifs[i % projectMotifs.length] || '';
+  return ui(`<div class="stack-card-inner"><div class="project-visual" style="background:${p.color};color:${p.ink}">${motif}<div class="visual-top"><span>${language !== 'en' ? '項目手記' : 'FIELD NOTES'} — ${num}</span><span>Galaxy</span></div><div class="visual-title">${p.short.replace('\n','<br>')}</div><div class="mini-flow" aria-label="${p.steps.join(language !== 'en' ? '，然後' : ', then ')}">${p.steps.map((s,n)=>(n?'<b aria-hidden="true"></b>':'')+`<span>${s}</span>`).join('')}</div><div class="visual-bottom"><span>${p.footer}</span><span>${num}/${total}</span></div></div><div class="project-info"><p class="eyebrow">${p.category}</p><h3>${p.title}</h3><p class="project-description">${p.description}</p><div class="project-stat">${p.stat}${p.statUnit ? `<span class="stat-unit">${p.statUnit}</span>` : ''}</div><p class="stat-label">${p.statLabel}</p><div class="project-actions">${projectRoutes[i]?`<a class="text-button" data-magnetic href="${projectRoutes[i]}">`:`<button class="text-button" data-magnetic data-open-case="${i}" type="button">`}${language !== 'en' ? '探索項目' : 'Explore the project'}<span aria-hidden="true" class="action-arrow">↗</span>${projectRoutes[i]?'</a>':'</button>'}${p.appPath ? `<a class="text-button fretline-launch" data-magnetic href="${p.appPath}">${language === 'en' ? 'Open Fretline' : language === 'zh-CN' ? '打开弦录' : '打開弦錄'}<span aria-hidden="true" class="action-arrow">↗</span></a>` : ''}</div></div></div>`);
+}
+
+function renderProjects() {
+  const host = document.querySelector('#project-content');
+  if (!host) return;
+  let shell = host.querySelector('.work-stack-shell');
+  if (!shell) {
+    host.innerHTML = `<div class="work-stack-shell"><div class="stack-nav-wrap"><div class="stack-nav" role="navigation" aria-label="Selected projects"><span class="stack-nav-pill" aria-hidden="true"></span>${projects.map((p, i) => `<button type="button" data-stack-target="${i}" style="--tab-accent:${p.color}" aria-current="${i === 0 ? 'true' : 'false'}"><i class="nav-dot" aria-hidden="true"></i><span class="nav-num">${projectNumber(i)}</span><span class="nav-label">${p.tab}</span></button>`).join('')}</div></div><div class="work-stack-list">${projects.map((_, i) => `<div class="stack-card-slot" id="project-card-${i}"><article class="project-stack-card" data-card-index="${i}" style="--card-i:${i}"></article></div>`).join('')}</div></div><p class="project-footnote">DIFFERENT PROBLEMS. THE SAME CURIOSITY.</p>`;
+    shell = host.querySelector('.work-stack-shell');
+  }
+
+  shell.querySelectorAll('.stack-nav button[data-stack-target]').forEach((btn, i) => {
+    const label = btn.querySelector('.nav-label');
+    if (label) label.textContent = ui(localizedProject(i).tab);
   });
-});
+
+  shell.querySelectorAll('.project-stack-card').forEach((card, i) => {
+    card.innerHTML = buildProjectCardHTML(i);
+    const modalBtn = card.querySelector('[data-open-case]');
+    if (modalBtn) {
+      modalBtn.addEventListener('click', () => {
+        activeProject = i;
+        openCase();
+      });
+    }
+  });
+
+  window.dispatchEvent(new CustomEvent('galaxy:projects-rendered'));
+}
+
+renderProjects();
 document.querySelector('#about-content').innerHTML=`<div class="about-grid"><div><p class="small-title">MY TOOLKIT</p><div class="toolkit-groups"><div class="skill-list"><span>Agent workflows</span><span>Tool calling &amp; context</span><span>Human-in-the-loop</span><span>Failure recovery</span><span>ChatGPT / Claude / Gemini</span><span>Cursor</span><span>User &amp; competitor research</span><span>PRDs</span><span>Figma / Axure</span><span>A/B testing</span><span>SQL / Python / R</span><span>Excel / Tableau</span><span>Funnels &amp; KPIs</span><span>SEO / GEO</span><span>Search Console</span><span>React / Next.js</span><span>GitHub</span><span>SuperMap</span></div></div><div class="about-recognition"><p class="small-title">RECOGNITION <span>2023</span></p><div class="award-line"><div aria-hidden="true" class="award-mark"><i></i><b></b></div><div><h3>Provincial first prize</h3><p>National College Student<br/>Advertising Art Competition</p></div></div><ul class="award-list"><li><span>2022–23</span><p>University Third-Class Scholarship<br>Outstanding Class Leader</p></li><li><span>2021–22</span><p>University Second-Class Scholarship</p></li></ul></div></div><div class="about-education"><p class="small-title">EDUCATION</p><div class="education"><p><strong>The University of Sydney</strong>Master of Data Science<br/><span>NOV 2024 — DEC 2026<br/>TOP 15% · AVERAGE 72/100</span></p><p><strong>Hebei University of Science and Technology</strong>B.Eng. in Communication Engineering<br/><span>2020 — 2024 · TOP 5% · GPA 3.58/4.00</span></p></div><div class="about-languages"><p class="small-title">LANGUAGES</p><p><strong>Mandarin</strong> Native · Putonghua Level 2-A</p><p><strong>English</strong> Working proficiency<br/><span>IELTS 6.5 · Reading 7.5</span></p><ul class="language-practice"><li><strong>Research</strong><p>Independent research into English-language sources and competing products.</p></li><li><strong>Teamwork</strong><p>Cross-cultural communication, requirements discussions and product delivery with international teams.</p></li></ul></div></div></div>`;
 const dialog=document.createElement('dialog');dialog.setAttribute('aria-labelledby','case-title');dialog.innerHTML='<div class="modal-header"><span>SELECTED WORK / CASE NOTES</span><button type="button" id="close-case">Close ✕</button></div><div class="modal-body" id="case-body"></div>';document.body.append(dialog);
 function openCase(){const p=localizedProject(activeProject);document.querySelector('#case-body').innerHTML=ui(`<p class="eyebrow">0${activeProject+1} — ${p.tab.toUpperCase()}</p><h2 id="case-title">${p.title}</h2><p class="modal-meta">${p.meta}</p><h3>${language !== 'en' ? '項目背景' : 'The challenge'}</h3><p>${p.challenge}</p><h3>${language !== 'en' ? '工作內容' : 'What I did'}</h3><ul>${p.contribution.map(x=>`<li>${x}</li>`).join('')}</ul><div class="modal-result"><strong>${p.result}</strong><p>${p.outcome}</p></div>`);if(!dialog.open) dialog.showModal();dialog.scrollTop=0;document.body.style.overflow='hidden';}
-document.querySelector('#close-case').addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>{document.body.style.overflow='';document.querySelector('#read-case').focus();});dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});renderProject(0);
+document.querySelector('#close-case').addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>{document.body.style.overflow='';document.querySelector('#work .text-button')?.focus();});dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
 
 // Each locale has its own editorial hierarchy; English originals stay reversible.
 const translatedSections = [
@@ -327,9 +361,9 @@ function applyLanguage(next, persist = true) {
  document.querySelector('#close-case').textContent=chinese?ui('關閉 ✕'):'Close ✕';
  document.querySelector('nav').setAttribute('aria-label',chinese?ui('主要導覽'):'Main navigation');
  document.querySelector('header .wordmark').setAttribute('aria-label',chinese?ui('Galaxy 首頁'):'Galaxy home');
- document.querySelector('.project-tabs').setAttribute('aria-label',chinese?ui('精選作品'):'Selected projects');
+ document.querySelector('.stack-nav')?.setAttribute('aria-label',chinese?ui('精選作品'):'Selected projects');
  document.querySelectorAll('.brand-wordmark').forEach(el=>el.lang='en');
- renderProject(activeProject);
+ renderProjects();
  if(dialog.open) openCase();
  if(persist){try{localStorage.setItem('tianjun-language',language);}catch{}}
 }

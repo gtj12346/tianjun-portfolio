@@ -1,0 +1,701 @@
+(() => {
+  const CONFIG = {
+    lerp: 0.12,
+    heroMinScale: 0.945,
+    cardScaleStep: 0.042,
+    magneticStrength: 0.22,
+    magneticMaxPx: 7,
+    curtainMs: 320,
+    basePath: '/tianjun-portfolio/'
+  };
+
+  const reduceQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const finePointerQuery = window.matchMedia('(pointer: fine)');
+  const isReduced = () => reduceQuery.matches;
+
+  const clamp = (v, min, max) => Math.min(Math.max(v, min), max);
+  const lerp = (a, b, t) => a + (b - a) * t;
+
+  document.documentElement.classList.add('motion-ready');
+
+  /* ========================================================================
+     1. PAGE TRANSITION CURTAIN (Seamless /tianjun-portfolio/ navigation)
+     ======================================================================== */
+  function initPageTransitions() {
+    if (isReduced()) return;
+
+    const curtain = document.createElement('div');
+    curtain.className = 'galaxy-curtain';
+    curtain.setAttribute('aria-hidden', 'true');
+    curtain.innerHTML = '<span class="galaxy-curtain-mark">Galaxy<i></i></span>';
+    document.body.append(curtain);
+
+    let entering = false;
+    try {
+      entering = sessionStorage.getItem('galaxy-transition') === '1';
+      sessionStorage.removeItem('galaxy-transition');
+    } catch {}
+
+    if (entering) {
+      curtain.classList.add('is-entering');
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          curtain.classList.remove('is-entering');
+          curtain.classList.add('is-revealing');
+          window.setTimeout(() => {
+            curtain.classList.remove('is-revealing');
+          }, 600);
+        });
+      });
+    }
+
+    // Clear curtain on bfcache restore (Back / Forward)
+    window.addEventListener('pageshow', () => {
+      curtain.classList.remove('is-leaving', 'is-entering', 'is-revealing');
+    });
+
+    document.addEventListener('click', event => {
+      if (isReduced() || event.defaultPrevented || event.button !== 0) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+      const link = event.target.closest('a[href]');
+      if (!link) return;
+      if (link.target && link.target !== '_self') return;
+      if (link.hasAttribute('download')) return;
+      if (link.closest('.figure-link')) return;
+
+      const rawHref = link.getAttribute('href') || '';
+      if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('mailto:') || rawHref.startsWith('tel:')) return;
+
+      let url;
+      try {
+        url = new URL(link.href, location.href);
+      } catch {
+        return;
+      }
+
+      if (url.origin !== location.origin) return;
+      if (!url.pathname.startsWith(CONFIG.basePath)) return;
+      if (url.pathname.startsWith(`${CONFIG.basePath}projects/fretline/app/`)) return;
+      if (/\.(png|jpe?g|webp|gif|svg|pdf|mp4|mp3)$/i.test(url.pathname)) return;
+      if (url.pathname === location.pathname && url.search === location.search) return;
+
+      event.preventDefault();
+      try {
+        sessionStorage.setItem('galaxy-transition', '1');
+      } catch {}
+
+      curtain.classList.remove('is-revealing');
+      curtain.classList.add('is-leaving');
+      window.setTimeout(() => {
+        location.href = url.href;
+      }, CONFIG.curtainMs);
+    });
+  }
+
+  /* ========================================================================
+     2. HERO ENTRANCE + FLOATING MORPHING HEADER + READING PROGRESS
+     ======================================================================== */
+  const header = document.querySelector('body > header');
+  const isHome = document.body.classList.contains('home-film');
+  let headerSpacer = null;
+
+  if (header && !isHome) {
+    headerSpacer = document.createElement('div');
+    headerSpacer.className = 'header-float-spacer';
+    headerSpacer.setAttribute('aria-hidden', 'true');
+    header.insertAdjacentElement('afterend', headerSpacer);
+  }
+
+  const progressTrack = document.createElement('div');
+  progressTrack.className = 'scroll-progress-track';
+  progressTrack.setAttribute('aria-hidden', 'true');
+  progressTrack.innerHTML = '<span class="scroll-progress-bar"></span>';
+  document.body.append(progressTrack);
+  const progressBar = progressTrack.querySelector('.scroll-progress-bar');
+
+  // Add subtle scroll cue to hero film on homepage
+  const heroSection = document.querySelector('.home-film .hero-film');
+  if (heroSection && !heroSection.querySelector('.hero-scroll-cue')) {
+    const cue = document.createElement('div');
+    cue.className = 'hero-scroll-cue';
+    cue.setAttribute('aria-hidden', 'true');
+    cue.innerHTML = '<span>SCROLL</span><i></i>';
+    heroSection.append(cue);
+  }
+
+  function triggerHeroEnter() {
+    requestAnimationFrame(() => {
+      document.documentElement.classList.add('is-hero-entered');
+    });
+  }
+
+  /* ========================================================================
+     3. DYNAMIC BAUHAUS SVG PATH THREAD (Homepage Scroll-Driven Path)
+     ======================================================================== */
+  const journey = {
+    layer: null,
+    svg: null,
+    activePath: null,
+    accentPath: null,
+    totalLength: 0,
+    nodes: [],
+    mainEl: null
+  };
+
+  function setupJourneyPath() {
+    if (!isHome) return;
+    const mainEl = document.querySelector('main');
+    if (!mainEl) return;
+    journey.mainEl = mainEl;
+
+    let layer = mainEl.querySelector('.journey-path-layer');
+    if (!layer) {
+      layer = document.createElement('div');
+      layer.className = 'journey-path-layer';
+      layer.setAttribute('aria-hidden', 'true');
+      mainEl.prepend(layer);
+    }
+    journey.layer = layer;
+    rebuildJourneyPath();
+
+    const ro = new ResizeObserver(() => rebuildJourneyPath());
+    ro.observe(mainEl);
+    window.addEventListener('resize', rebuildJourneyPath, { passive: true });
+    document.fonts?.ready?.then(rebuildJourneyPath);
+  }
+
+  function rebuildJourneyPath() {
+    if (!journey.layer || !journey.mainEl) return;
+    const mainRect = journey.mainEl.getBoundingClientRect();
+    const width = Math.max(mainRect.width, 320);
+    const height = Math.max(journey.mainEl.scrollHeight, 1200);
+    const mobile = width <= 760;
+
+    const getRelY = (selector, ratio = 0.5) => {
+      const el = journey.mainEl.querySelector(selector);
+      if (!el) return null;
+      const r = el.getBoundingClientRect();
+      return (r.top - mainRect.top) + r.height * ratio;
+    };
+
+    const yStart = Math.max(120, getRelY('.hero-endnote', 0.5) ?? window.innerHeight);
+    const yWork = getRelY('#work .section-heading', 0.35) ?? yStart + 180;
+    const yWorkEnd = getRelY('#work .project-footnote', 0.5) ?? yWork + 900;
+    const yAbout = getRelY('#about .about-opening', 0.35) ?? yWorkEnd + 260;
+    const yAboutEnd = getRelY('#about', 0.92) ?? yAbout + 520;
+    const yContact = getRelY('#contact h2', 0.45) ?? Math.min(height - 140, yAboutEnd + 240);
+
+    let d = '';
+    let milestones = [];
+
+    if (mobile) {
+      const x = 14;
+      d = `M ${x} ${yStart} L ${x} ${yContact}`;
+      milestones = [
+        { x, y: yStart, color: 'var(--red)', shape: 'circle', r: 5 },
+        { x, y: yWork, color: 'var(--yellow)', shape: 'square', r: 5 },
+        { x, y: yAbout, color: 'var(--blue)', shape: 'circle', r: 5 },
+        { x, y: yContact, color: 'var(--green)', shape: 'circle', r: 5 }
+      ];
+    } else {
+      const rightX = width - Math.max(24, width * 0.024);
+      const leftX = Math.max(24, width * 0.024);
+      const midRight = width * 0.78;
+      const midLeft = width * 0.22;
+
+      d = [
+        `M ${midRight} ${yStart}`,
+        `C ${rightX} ${yStart + 40}, ${rightX} ${yWork - 60}, ${rightX} ${yWork}`,
+        `L ${rightX} ${yWorkEnd - 60}`,
+        `C ${rightX} ${yWorkEnd + 90}, ${leftX} ${yWorkEnd + 20}, ${leftX} ${yAbout}`,
+        `L ${leftX} ${yAboutEnd - 50}`,
+        `C ${leftX} ${yAboutEnd + 90}, ${midLeft} ${yContact - 80}, ${rightX * 0.92} ${yContact}`
+      ].join(' ');
+
+      milestones = [
+        { x: midRight, y: yStart, color: 'var(--red)', shape: 'circle', r: 7 },
+        { x: rightX, y: yWork, color: 'var(--yellow)', shape: 'square', r: 7 },
+        { x: rightX, y: yWorkEnd - 60, color: '#f18936', shape: 'circle', r: 6 },
+        { x: leftX, y: yAbout, color: 'var(--blue)', shape: 'ring', r: 8 },
+        { x: rightX * 0.92, y: yContact, color: 'var(--green)', shape: 'circle', r: 8 }
+      ];
+    }
+
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('class', 'journey-path-svg');
+    svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+    svg.setAttribute('preserveAspectRatio', 'none');
+
+    const ghost = document.createElementNS(ns, 'path');
+    ghost.setAttribute('class', 'journey-path-ghost');
+    ghost.setAttribute('d', d);
+
+    const active = document.createElementNS(ns, 'path');
+    active.setAttribute('class', 'journey-path-active');
+    active.setAttribute('d', d);
+
+    const accent = document.createElementNS(ns, 'path');
+    accent.setAttribute('class', 'journey-path-accent');
+    accent.setAttribute('d', d);
+
+    svg.append(ghost, active, accent);
+
+    const nodeEntries = milestones.map(m => {
+      let el;
+      if (m.shape === 'square') {
+        el = document.createElementNS(ns, 'rect');
+        el.setAttribute('x', String(m.x - m.r));
+        el.setAttribute('y', String(m.y - m.r));
+        el.setAttribute('width', String(m.r * 2));
+        el.setAttribute('height', String(m.r * 2));
+        el.setAttribute('fill', m.color);
+      } else if (m.shape === 'ring') {
+        el = document.createElementNS(ns, 'circle');
+        el.setAttribute('cx', String(m.x));
+        el.setAttribute('cy', String(m.y));
+        el.setAttribute('r', String(m.r));
+        el.setAttribute('fill', 'var(--paper)');
+        el.setAttribute('stroke', m.color);
+        el.setAttribute('stroke-width', '3');
+      } else {
+        el = document.createElementNS(ns, 'circle');
+        el.setAttribute('cx', String(m.x));
+        el.setAttribute('cy', String(m.y));
+        el.setAttribute('r', String(m.r));
+        el.setAttribute('fill', m.color);
+      }
+      el.setAttribute('class', 'journey-node');
+      svg.append(el);
+      const ratio = clamp((m.y - yStart) / Math.max(1, yContact - yStart), 0, 1);
+      return { el, y: m.y, ratio };
+    });
+
+    journey.layer.replaceChildren(svg);
+    journey.svg = svg;
+    journey.activePath = active;
+    journey.accentPath = accent;
+    journey.nodes = nodeEntries;
+    journey.yStart = yStart;
+    journey.yEnd = yContact;
+
+    const len = active.getTotalLength();
+    journey.totalLength = len;
+
+    if (isReduced()) {
+      active.style.strokeDasharray = 'none';
+      active.style.strokeDashoffset = '0';
+      accent.style.display = 'none';
+      nodeEntries.forEach(n => n.el.classList.add('is-lit'));
+    } else {
+      active.style.strokeDasharray = `${len}`;
+      active.style.strokeDashoffset = `${len}`;
+      const comet = Math.min(140, len * 0.08);
+      accent.style.strokeDasharray = `${comet} ${len}`;
+      accent.style.strokeDashoffset = `${comet}`;
+    }
+  }
+
+  /* ========================================================================
+     4. SELECTED WORK: 5-CARD SCROLL STACK + 01–05 FLOATING INDEX PILL
+     ======================================================================== */
+  const stackState = {
+    slots: [],
+    cards: [],
+    inners: [],
+    nav: null,
+    pill: null,
+    buttons: [],
+    activeIndex: 0
+  };
+
+  function bindStackCards() {
+    const shell = document.querySelector('.work-stack-shell');
+    if (!shell) return;
+    stackState.slots = [...shell.querySelectorAll('.stack-card-slot')];
+    stackState.cards = [...shell.querySelectorAll('.project-stack-card')];
+    stackState.inners = [...shell.querySelectorAll('.stack-card-inner')];
+    stackState.nav = shell.querySelector('.stack-nav');
+    stackState.pill = shell.querySelector('.stack-nav-pill');
+    stackState.buttons = [...shell.querySelectorAll('.stack-nav button[data-stack-target]')];
+
+    stackState.buttons.forEach((btn, idx) => {
+      if (btn.dataset.stackBound) return;
+      btn.dataset.stackBound = '1';
+      btn.addEventListener('click', () => {
+        const slot = stackState.slots[idx];
+        const card = stackState.cards[idx];
+        if (!slot || !card) return;
+        const stickyTop = parseFloat(getComputedStyle(card).top) || 160;
+        const targetY = Math.max(0, slot.getBoundingClientRect().top + window.scrollY - stickyTop + 6);
+        window.scrollTo({
+          top: targetY,
+          behavior: isReduced() ? 'auto' : 'smooth'
+        });
+        setActiveStackTab(idx, true);
+      });
+    });
+
+    positionStackPill(stackState.activeIndex);
+  }
+
+  function positionStackPill(index) {
+    if (!stackState.nav || !stackState.pill || !stackState.buttons[index]) return;
+    const btn = stackState.buttons[index];
+    stackState.nav.style.setProperty('--pill-x', `${btn.offsetLeft}px`);
+    stackState.nav.style.setProperty('--pill-w', `${btn.offsetWidth}px`);
+  }
+
+  function setActiveStackTab(index, scrollNavIntoView = false) {
+    if (!stackState.buttons.length) return;
+    const clamped = clamp(index, 0, stackState.buttons.length - 1);
+    const changed = clamped !== stackState.activeIndex;
+    stackState.activeIndex = clamped;
+
+    stackState.buttons.forEach((btn, i) => {
+      btn.setAttribute('aria-current', i === clamped ? 'true' : 'false');
+    });
+    positionStackPill(clamped);
+
+    if ((changed || scrollNavIntoView) && stackState.nav && stackState.buttons[clamped]) {
+      const btn = stackState.buttons[clamped];
+      const nav = stackState.nav;
+      if (nav.scrollWidth > nav.clientWidth + 4) {
+        const targetLeft = btn.offsetLeft - (nav.clientWidth - btn.offsetWidth) / 2;
+        nav.scrollTo({ left: Math.max(0, targetLeft), behavior: isReduced() ? 'auto' : 'smooth' });
+      }
+    }
+  }
+
+  /* ========================================================================
+     5. UNIFIED DAMPED SCROLL ENGINE (Hero Framing + Path + Stack + Parallax)
+     ======================================================================== */
+  const aboutPhoto = document.querySelector('.about-photo');
+  let targetScrollY = window.scrollY;
+  let smoothScrollY = window.scrollY;
+  let rafId = 0;
+
+  function updateScrollVisuals(y) {
+    const vh = window.innerHeight || 800;
+    const docHeight = Math.max(1, document.documentElement.scrollHeight - vh);
+    const globalProgress = clamp(y / docHeight, 0, 1);
+
+    // Top reading/scroll progress hairline
+    progressBar.style.transform = `scaleX(${globalProgress.toFixed(4)})`;
+    progressTrack.classList.toggle('is-visible', y > 40);
+
+    // Floating morphing header
+    if (header) {
+      const heroHeight = heroSection ? heroSection.offsetHeight : 0;
+      const floatThreshold = isHome ? Math.max(220, heroHeight * 0.68) : 56;
+      const shouldFloat = y > floatThreshold;
+      if (!isHome && headerSpacer && shouldFloat && !header.classList.contains('is-floating')) {
+        headerSpacer.style.height = `${header.offsetHeight}px`;
+      }
+      header.classList.toggle('is-floating', shouldFloat);
+      if (!isHome) {
+        document.body.classList.toggle('has-header-spacer', shouldFloat);
+      }
+    }
+
+    // Homepage Hero scroll framing
+    if (isHome && heroSection && !isReduced()) {
+      const heroH = Math.max(heroSection.offsetHeight, vh);
+      const heroP = clamp(y / (heroH * 0.85), 0, 1);
+      document.documentElement.style.setProperty('--hero-p', heroP.toFixed(4));
+    }
+
+    // Homepage Bauhaus SVG Path Scrubbing
+    if (isHome && journey.activePath && journey.totalLength > 0 && !isReduced()) {
+      const mainTop = journey.mainEl.getBoundingClientRect().top + window.scrollY;
+      const probeY = (y - mainTop) + vh * 0.62;
+      const pathProgress = clamp(
+        (probeY - journey.yStart) / Math.max(1, journey.yEnd - journey.yStart),
+        0,
+        1
+      );
+      const offset = journey.totalLength * (1 - pathProgress);
+      journey.activePath.style.strokeDashoffset = offset.toFixed(2);
+
+      const comet = Math.min(140, journey.totalLength * 0.08);
+      const accentOffset = comet - pathProgress * (journey.totalLength + comet);
+      journey.accentPath.style.strokeDashoffset = accentOffset.toFixed(2);
+      journey.accentPath.style.opacity = pathProgress > 0.01 && pathProgress < 0.99 ? '0.88' : '0';
+
+      for (const node of journey.nodes) {
+        node.el.classList.toggle('is-lit', pathProgress >= node.ratio - 0.03);
+      }
+    }
+
+    // Selected Work 5-Card Stack depth & active tab sync
+    if (stackState.slots.length) {
+      const deltaY = y - window.scrollY;
+      const count = stackState.slots.length;
+      let currentActive = 0;
+
+      // Read natural slot viewport positions adjusted by damped delta
+      const slotTops = stackState.slots.map(slot => slot.getBoundingClientRect().top - deltaY);
+      const stickyTops = stackState.cards.map(card => parseFloat(getComputedStyle(card).top) || 158);
+
+      for (let i = 0; i < count; i++) {
+        if (slotTops[i] <= stickyTops[i] + vh * 0.24) {
+          currentActive = i;
+        }
+        if (isReduced()) continue;
+
+        let depth = 0;
+        for (let j = i + 1; j < count; j++) {
+          const nextTop = slotTops[j];
+          const cardH = Math.max(320, stackState.inners[i]?.offsetHeight || 480);
+          // Smoothly ramp from 0 → 1 as card j rises across card i
+          const cover = clamp((stickyTops[i] + cardH * 0.85 - nextTop) / (cardH * 0.72), 0, 1);
+          depth += cover;
+        }
+        const inner = stackState.inners[i];
+        if (inner) {
+          inner.style.setProperty('--stack-depth', Math.min(depth, 2.4).toFixed(4));
+        }
+      }
+
+      if (currentActive !== stackState.activeIndex) {
+        setActiveStackTab(currentActive, false);
+      }
+    }
+
+    // Subtle About Photo vertical parallax
+    if (aboutPhoto && !isReduced()) {
+      const rect = aboutPhoto.getBoundingClientRect();
+      if (rect.bottom > -120 && rect.top < vh + 120) {
+        const centerProgress = ((rect.top + rect.height * 0.5) - vh * 0.5) / vh;
+        const shift = clamp(centerProgress * -22, -20, 20);
+        aboutPhoto.style.setProperty('--photo-py', `${shift.toFixed(2)}px`);
+      }
+    }
+  }
+
+  function tickScroll() {
+    if (isReduced()) {
+      smoothScrollY = targetScrollY;
+      updateScrollVisuals(smoothScrollY);
+      rafId = 0;
+      return;
+    }
+
+    smoothScrollY = lerp(smoothScrollY, targetScrollY, CONFIG.lerp);
+    if (Math.abs(targetScrollY - smoothScrollY) < 0.35) {
+      smoothScrollY = targetScrollY;
+    }
+    updateScrollVisuals(smoothScrollY);
+
+    if (Math.abs(targetScrollY - smoothScrollY) >= 0.35) {
+      rafId = requestAnimationFrame(tickScroll);
+    } else {
+      rafId = 0;
+    }
+  }
+
+  function requestScrollTick() {
+    targetScrollY = window.scrollY;
+    if (!rafId) rafId = requestAnimationFrame(tickScroll);
+  }
+
+  /* ========================================================================
+     6. EDITORIAL SCROLL REVEALS (IntersectionObserver)
+     ======================================================================== */
+  let revealObserver = null;
+
+  function annotateRevealTargets() {
+    const selectors = [
+      '.section-heading > *',
+      '.project-footnote',
+      '.about-copy > *',
+      '.about-photo',
+      '.about-grid > div',
+      '.contact > *',
+      '.journal-intro > *',
+      '.journal-toolbar',
+      '.story-hero > div > *',
+      '.story-hero > [aria-hidden="true"]',
+      '.fretline-intro > *',
+      '.essay-chapter',
+      '.essay-figure',
+      '.usage-intro > *',
+      '.total-block',
+      '.model-section',
+      '#trend'
+    ];
+
+    selectors.forEach(sel => {
+      document.querySelectorAll(sel).forEach((el, idx) => {
+        if (el.hasAttribute('data-reveal')) return;
+        el.setAttribute('data-reveal', '');
+        const stagger = Math.min(idx * 0.06, 0.24);
+        el.style.setProperty('--reveal-delay', `${stagger.toFixed(2)}s`);
+      });
+    });
+
+    if (isReduced()) {
+      document.querySelectorAll('[data-reveal]').forEach(el => el.classList.add('is-revealed'));
+      return;
+    }
+
+    if (!revealObserver) {
+      revealObserver = new IntersectionObserver(
+        entries => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-revealed');
+              revealObserver.unobserve(entry.target);
+            }
+          }
+        },
+        { threshold: 0.06, rootMargin: '0px 0px -4% 0px' }
+      );
+    }
+
+    document.querySelectorAll('[data-reveal]:not(.is-revealed)').forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.94) {
+        el.classList.add('is-revealed');
+      } else {
+        revealObserver.observe(el);
+      }
+    });
+  }
+
+  /* ========================================================================
+     7. MAGNETIC SPRING BUTTONS + ABOUT PHOTO 3D TILT
+     ======================================================================== */
+  function bindMagneticElements() {
+    if (!finePointerQuery.matches || isReduced()) return;
+
+    const targets = document.querySelectorAll(
+      '[data-magnetic], .hero-copy .button, .project-actions .text-button, #copy-email, .blog-page .button, .story-back, .fretline-back, .fretline-cta'
+    );
+
+    targets.forEach(el => {
+      if (el.dataset.magBound) return;
+      el.dataset.magBound = '1';
+      el.setAttribute('data-magnetic', '');
+
+      el.addEventListener('pointermove', event => {
+        if (event.pointerType !== 'mouse') return;
+        const r = el.getBoundingClientRect();
+        const dx = (event.clientX - (r.left + r.width / 2)) * CONFIG.magneticStrength;
+        const dy = (event.clientY - (r.top + r.height / 2)) * CONFIG.magneticStrength;
+        const mx = clamp(dx, -CONFIG.magneticMaxPx, CONFIG.magneticMaxPx);
+        const my = clamp(dy, -CONFIG.magneticMaxPx, CONFIG.magneticMaxPx);
+        el.classList.add('is-magnet-active');
+        el.style.setProperty('--mag-x', `${mx.toFixed(2)}px`);
+        el.style.setProperty('--mag-y', `${my.toFixed(2)}px`);
+      });
+
+      const reset = () => {
+        el.classList.remove('is-magnet-active');
+        el.style.setProperty('--mag-x', '0px');
+        el.style.setProperty('--mag-y', '0px');
+      };
+      el.addEventListener('pointerleave', reset);
+      el.addEventListener('blur', reset);
+    });
+
+    if (aboutPhoto && !aboutPhoto.dataset.tiltBound) {
+      aboutPhoto.dataset.tiltBound = '1';
+      aboutPhoto.addEventListener('pointermove', event => {
+        if (event.pointerType !== 'mouse') return;
+        const r = aboutPhoto.getBoundingClientRect();
+        const nx = ((event.clientX - r.left) / r.width - 0.5) * 2;
+        const ny = ((event.clientY - r.top) / r.height - 0.5) * 2;
+        aboutPhoto.classList.add('is-tilting');
+        aboutPhoto.style.setProperty('--tilt-y', `${(nx * 3.8).toFixed(2)}deg`);
+        aboutPhoto.style.setProperty('--tilt-x', `${(-ny * 3.8).toFixed(2)}deg`);
+      });
+      aboutPhoto.addEventListener('pointerleave', () => {
+        aboutPhoto.classList.remove('is-tilting');
+        aboutPhoto.style.setProperty('--tilt-x', '0deg');
+        aboutPhoto.style.setProperty('--tilt-y', '0deg');
+      });
+    }
+  }
+
+  /* ========================================================================
+     8. SUBPAGE ENHANCEMENTS (Blog Hub Focus + Story Active Chapter)
+     ======================================================================== */
+  function initSubpageEnhancements() {
+    // Blog Hub hover focus
+    const postList = document.querySelector('#post-list');
+    if (postList) {
+      postList.addEventListener('pointerover', event => {
+        if (event.target.closest('.post-row')) postList.classList.add('has-row-hover');
+      });
+      postList.addEventListener('pointerleave', () => {
+        postList.classList.remove('has-row-hover');
+      });
+      postList.addEventListener('focusin', event => {
+        if (event.target.closest('.post-row')) postList.classList.add('has-row-hover');
+      });
+      postList.addEventListener('focusout', event => {
+        if (!postList.contains(event.relatedTarget)) postList.classList.remove('has-row-hover');
+      });
+    }
+
+    // Story sidebar active-chapter tracking
+    const tocLinks = [...document.querySelectorAll('.story-contents nav a[href^="#"]')];
+    if (tocLinks.length) {
+      const chapters = tocLinks
+        .map(a => document.querySelector(a.getAttribute('href')))
+        .filter(Boolean);
+
+      const updateToc = () => {
+        let activeId = chapters[0]?.id;
+        for (const ch of chapters) {
+          if (ch.getBoundingClientRect().top <= 160) activeId = ch.id;
+        }
+        tocLinks.forEach(a => {
+          const match = a.getAttribute('href') === `#${activeId}`;
+          if (match) a.setAttribute('aria-current', 'location');
+          else a.removeAttribute('aria-current');
+        });
+      };
+
+      window.addEventListener('scroll', updateToc, { passive: true });
+      updateToc();
+    }
+  }
+
+  /* ========================================================================
+     BOOT & EVENT HOOKS
+     ======================================================================== */
+  initPageTransitions();
+  triggerHeroEnter();
+  setupJourneyPath();
+  bindStackCards();
+  annotateRevealTargets();
+  bindMagneticElements();
+  initSubpageEnhancements();
+  updateScrollVisuals(window.scrollY);
+
+  window.addEventListener('scroll', requestScrollTick, { passive: true });
+  window.addEventListener('resize', () => {
+    positionStackPill(stackState.activeIndex);
+    requestScrollTick();
+  }, { passive: true });
+
+  // Sync whenever app.js renders/updates projects or switches language
+  window.addEventListener('galaxy:projects-rendered', () => {
+    bindStackCards();
+    bindMagneticElements();
+    annotateRevealTargets();
+    rebuildJourneyPath();
+    requestScrollTick();
+  });
+
+  new MutationObserver(() => {
+    requestAnimationFrame(() => {
+      positionStackPill(stackState.activeIndex);
+      rebuildJourneyPath();
+      requestScrollTick();
+    });
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+})();

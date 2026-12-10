@@ -1,0 +1,1037 @@
+/* Galaxy Motion Language — Swiss / Bauhaus choreography inspired by MindMarket.
+   Zero external dependencies. Preserves warm paper (#f8f7f3), deep ink (#171716),
+   and Bauhaus primary accents across EN / 简中 / 繁中. */
+
+:root {
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.22, 1.25, 0.36, 1);
+  --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
+  --header-float-bg: rgb(248 247 243 / 0.88);
+  --stack-base-top: 158px;
+}
+
+/* Keep sticky ancestors unbroken; clip only horizontal bleed safely. */
+html {
+  overflow-x: clip;
+}
+body {
+  overflow-x: clip;
+}
+
+/* ==========================================================================
+   1. PAGE TRANSITION CURTAIN (Seamless /tianjun-portfolio/ navigation)
+   ========================================================================== */
+.galaxy-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  background: var(--paper);
+  transform: translate3d(0, -100%, 0);
+  will-change: transform;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.galaxy-curtain::after {
+  content: '';
+  display: block;
+  height: 6px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    var(--red) 0% 20%,
+    #ef842f 20% 40%,
+    var(--yellow) 40% 60%,
+    var(--green) 60% 80%,
+    var(--blue) 80% 100%
+  );
+}
+.galaxy-curtain.is-entering {
+  transform: translate3d(0, 0, 0);
+}
+.galaxy-curtain.is-revealing {
+  transform: translate3d(0, -102%, 0);
+  transition: transform 0.56s var(--ease-expo);
+}
+.galaxy-curtain.is-leaving {
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.34s var(--ease-expo);
+}
+.galaxy-curtain-mark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 800 22px/1 Arial, Helvetica, sans-serif;
+  letter-spacing: 0.025em;
+  color: var(--ink);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.galaxy-curtain-mark i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--red);
+}
+.galaxy-curtain.is-leaving .galaxy-curtain-mark,
+.galaxy-curtain.is-entering .galaxy-curtain-mark {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   2. FLOATING MORPHING HEADER + READING PROGRESS HAIRLINE
+   ========================================================================== */
+.scroll-progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 35;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.scroll-progress-track.is-visible {
+  opacity: 1;
+}
+.scroll-progress-bar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(
+    90deg,
+    var(--red) 0%,
+    #ef842f 26%,
+    var(--yellow) 52%,
+    var(--green) 76%,
+    var(--blue) 100%
+  );
+  will-change: transform;
+}
+
+/* Make headers smoothly capable of floating on both homepage and subpages. */
+body > header {
+  z-index: 30;
+  transition:
+    background-color 0.38s var(--ease-snap),
+    border-color 0.38s var(--ease-snap),
+    box-shadow 0.38s var(--ease-snap),
+    color 0.3s ease,
+    border-radius 0.4s var(--ease-expo),
+    transform 0.4s var(--ease-expo),
+    top 0.4s var(--ease-expo),
+    left 0.4s var(--ease-expo),
+    right 0.4s var(--ease-expo),
+    height 0.35s var(--ease-expo),
+    padding 0.35s var(--ease-expo);
+}
+
+.home-film > header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+body:not(.home-film) > header {
+  position: sticky;
+  top: 0;
+}
+
+body > header.is-floating {
+  position: fixed;
+  top: 14px;
+  left: max(20px, 3.2%);
+  right: max(20px, 3.2%);
+  height: 68px;
+  padding: 0 26px;
+  border-radius: 999px;
+  background: var(--header-float-bg);
+  color: var(--ink);
+  border: 1px solid rgb(23 23 22 / 0.1);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.92),
+    0 14px 36px -18px rgb(23 23 22 / 0.24),
+    0 2px 8px -2px rgb(23 23 22 / 0.08);
+  -webkit-backdrop-filter: blur(20px) saturate(1.2);
+  backdrop-filter: blur(20px) saturate(1.2);
+}
+
+/* Spacer injected on subpages when sticky header detaches to fixed pill */
+.header-float-spacer {
+  display: none;
+  height: 96px;
+}
+body.has-header-spacer .header-float-spacer {
+  display: block;
+}
+
+/* Restore crisp dark-ink controls when homepage header floats onto paper */
+.home-film > header.is-floating .wordmark {
+  font-size: 24px;
+}
+.home-film > header.is-floating .logo-dot {
+  background: var(--red);
+  width: 9px;
+  height: 9px;
+  margin-bottom: 4px;
+}
+.home-film > header.is-floating nav a:after {
+  background: var(--red);
+}
+.home-film > header.is-floating .language-switch.glass-language {
+  border-color: rgb(23 23 22 / 0.08);
+  background: transparent;
+}
+.home-film > header.is-floating .language-switch.glass-language button {
+  color: #77766e;
+}
+.home-film > header.is-floating .language-switch.glass-language button:is(:hover, [aria-pressed="true"]) {
+  color: var(--ink);
+}
+.home-film > header.is-floating .glass-language:before {
+  background: linear-gradient(155deg, rgb(255 255 255 / var(--lens-clarity, 0.72)), #ffffff14 55%, #ffffff60);
+  border-color: #ffffffec;
+  box-shadow: inset 0 1px 1px #fff, inset 0 -1px 2px #77736324, 0 2px 5px #17171612;
+}
+.home-film > header.is-floating :is(a, button, summary):focus-visible {
+  outline-color: var(--blue);
+}
+
+/* ==========================================================================
+   3. HERO FILM: KINETIC REVEAL + SCROLL-DRIVEN FRAMING
+   ========================================================================== */
+.hero-stage {
+  position: relative;
+  background: var(--paper);
+  z-index: 2;
+}
+
+.home-film .hero-film {
+  transform-origin: center top;
+  transform:
+    scale(calc(1 - var(--hero-p, 0) * 0.055))
+    translate3d(0, calc(var(--hero-p, 0) * 16px), 0);
+  border-radius: calc(var(--hero-p, 0) * 28px);
+  box-shadow: 0 calc(var(--hero-p, 0) * 26px) calc(var(--hero-p, 0) * 56px)
+    rgb(23 23 22 / calc(var(--hero-p, 0) * 0.16));
+  will-change: transform, border-radius;
+}
+
+.hero-film-media video {
+  transform:
+    scale(calc(1.04 - var(--hero-p, 0) * 0.04))
+    translate3d(0, calc(var(--hero-p, 0) * 42px), 0);
+  will-change: transform;
+}
+
+.home-film .hero-copy {
+  transform: translate3d(0, calc(var(--hero-p, 0) * -28px), 0);
+  opacity: calc(1 - var(--hero-p, 0) * 0.48);
+  will-change: transform, opacity;
+}
+
+/* Staggered kinetic entrance for hero elements */
+.motion-ready .home-film .hero-copy > * {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition:
+    opacity 0.78s var(--ease-expo),
+    transform 0.9s var(--ease-expo);
+}
+.motion-ready.is-hero-entered .home-film .hero-copy > * {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+.motion-ready.is-hero-entered .home-film .hero-copy > :nth-child(1) { transition-delay: 0.06s; }
+.motion-ready.is-hero-entered .home-film .hero-copy > :nth-child(2) { transition-delay: 0.16s; }
+.motion-ready.is-hero-entered .home-film .hero-copy > :nth-child(3) { transition-delay: 0.28s; }
+.motion-ready.is-hero-entered .home-film .hero-copy > :nth-child(4) { transition-delay: 0.38s; }
+
+/* Subtle scroll cue dot at bottom right of hero film */
+.hero-scroll-cue {
+  position: absolute;
+  right: 4.5%;
+  bottom: 84px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 10px/1 'Courier New', monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.72);
+  pointer-events: none;
+  opacity: calc(1 - var(--hero-p, 0) * 2.4);
+  transform: translate3d(0, calc(var(--hero-p, 0) * -14px), 0);
+}
+.hero-scroll-cue i {
+  display: block;
+  width: 2px;
+  height: 28px;
+  background: rgb(255 255 255 / 0.26);
+  position: relative;
+  overflow: hidden;
+}
+.hero-scroll-cue i::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  transform-origin: top center;
+  animation: cue-drop 2.2s var(--ease-expo) infinite;
+}
+@keyframes cue-drop {
+  0% { transform: translateY(-100%); }
+  45% { transform: translateY(0%); }
+  100% { transform: translateY(105%); }
+}
+
+/* ==========================================================================
+   4. SCROLL-DRIVEN BAUHAUS PATH THREAD (MindMarket Path Scroll Translation)
+   ========================================================================== */
+.home-film main {
+  position: relative;
+}
+
+.journey-path-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.journey-path-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.journey-path-ghost {
+  fill: none;
+  stroke: rgb(23 23 22 / 0.08);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 7;
+  vector-effect: non-scaling-stroke;
+}
+
+.journey-path-active {
+  fill: none;
+  stroke: rgb(23 23 22 / 0.42);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.journey-path-accent {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.85;
+}
+
+.journey-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.35);
+  opacity: 0.28;
+  transition: transform 0.55s var(--ease-spring), opacity 0.4s ease;
+}
+.journey-node.is-lit {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.home-film main > section,
+.home-film main > .hero-endnote,
+.home-film main > .color-bar {
+  position: relative;
+  z-index: 1;
+}
+
+/* Keep #about warm tonal background slightly translucent so the path subtly threads behind it */
+.home-film #about {
+  background: rgb(238 237 232 / 0.86);
+}
+
+/* ==========================================================================
+   5. SELECTED WORK — 5-CARD SCROLL STACK + 01–05 FLOATING INDEX PILL
+   ========================================================================== */
+.work-stack-shell {
+  position: relative;
+}
+
+.stack-nav-wrap {
+  position: sticky;
+  top: 94px;
+  z-index: 22;
+  margin-bottom: 34px;
+  display: flex;
+  justify-content: flex-start;
+  pointer-events: none;
+}
+
+.stack-nav {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 5px;
+  border-radius: 999px;
+  background: rgb(248 247 243 / 0.9);
+  border: 1px solid rgb(23 23 22 / 0.12);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 12px 30px -16px rgb(23 23 22 / 0.22);
+  -webkit-backdrop-filter: blur(18px) saturate(1.15);
+  backdrop-filter: blur(18px) saturate(1.15);
+  pointer-events: auto;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.stack-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.stack-nav-pill {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 0;
+  width: var(--pill-w, 120px);
+  transform: translate3d(var(--pill-x, 5px), 0, 0);
+  border-radius: 999px;
+  background: var(--ink);
+  transition:
+    transform 0.45s var(--ease-spring),
+    width 0.4s var(--ease-expo),
+    background-color 0.3s ease;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.stack-nav button {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  background: transparent;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  line-height: 1.25;
+  white-space: nowrap;
+  color: #555550;
+  transition: color 0.25s ease;
+}
+.stack-nav button .nav-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--tab-accent, var(--red));
+  flex-shrink: 0;
+  transition: transform 0.35s var(--ease-spring);
+}
+.stack-nav button .nav-num {
+  font: 11px/1 monospace;
+  opacity: 0.6;
+}
+.stack-nav button .nav-label {
+  font-weight: 500;
+}
+.stack-nav button:hover {
+  color: var(--ink);
+}
+.stack-nav button:hover .nav-dot {
+  transform: scale(1.35);
+}
+.stack-nav button[aria-current="true"] {
+  color: var(--paper);
+}
+.stack-nav button[aria-current="true"] .nav-num {
+  opacity: 0.78;
+}
+.stack-nav button[aria-current="true"] .nav-dot {
+  transform: scale(1.25);
+}
+
+/* The vertical stack of 5 project slots */
+.work-stack-list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(46px, 8vh, 88px);
+  padding-bottom: 28px;
+}
+
+.stack-card-slot {
+  position: relative;
+}
+
+.project-stack-card {
+  position: sticky;
+  top: calc(var(--stack-base-top) + var(--card-i, 0) * 16px);
+  z-index: calc(10 + var(--card-i, 0));
+}
+
+.stack-card-inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  min-height: clamp(460px, 60vh, 560px);
+  background: #eeede8;
+  border-radius: 22px;
+  border: 1px solid rgb(23 23 22 / 0.11);
+  overflow: hidden;
+  transform-origin: center top;
+  transform:
+    translate3d(0, calc(var(--stack-depth, 0) * -6px), 0)
+    scale(calc(1 - var(--stack-depth, 0) * 0.042));
+  box-shadow:
+    0 24px 56px -28px rgb(23 23 22 / 0.22),
+    0 4px 12px -4px rgb(23 23 22 / 0.08);
+  transition: box-shadow 0.35s var(--ease-snap);
+  will-change: transform;
+}
+
+.stack-card-inner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  opacity: calc(min(var(--stack-depth, 0), 2.5) * 0.055);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.project-stack-card:hover .stack-card-inner {
+  box-shadow:
+    0 30px 68px -28px rgb(23 23 22 / 0.28),
+    0 6px 16px -4px rgb(23 23 22 / 0.1);
+}
+
+.project-stack-card .project-visual {
+  position: relative;
+  padding: 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.project-stack-card .visual-top,
+.project-stack-card .visual-title,
+.project-stack-card .mini-flow,
+.project-stack-card .visual-bottom {
+  position: relative;
+  z-index: 2;
+}
+
+/* Cancel old tab-switch keyframes inside stack cards */
+.project-stack-card .project-info > *,
+.project-stack-card .project-visual .visual-title {
+  animation: none;
+}
+
+.project-stack-card .project-info {
+  padding: 46px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: var(--paper);
+}
+
+.project-stack-card .project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 26px;
+}
+
+.project-stack-card .project-actions .text-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 0;
+  border-bottom: 1.5px solid var(--ink);
+  transition: color 0.2s ease, border-color 0.2s ease, transform 0.35s var(--ease-spring);
+}
+.project-stack-card .project-actions .text-button:hover {
+  color: var(--blue);
+  border-bottom-color: var(--blue);
+}
+.project-stack-card .project-actions .fretline-launch {
+  margin-top: 0;
+}
+
+/* Animated step pills on hover */
+.project-stack-card .mini-flow span {
+  border-radius: 999px;
+  padding: 8px 14px;
+  transition: transform 0.35s var(--ease-spring), background-color 0.25s ease;
+}
+.project-stack-card:hover .mini-flow span:nth-of-type(1) { transform: translateY(-2px); }
+.project-stack-card:hover .mini-flow span:nth-of-type(2) { transform: translateY(-2px); transition-delay: 0.04s; }
+.project-stack-card:hover .mini-flow span:nth-of-type(3) { transform: translateY(-2px); transition-delay: 0.08s; }
+
+/* Distinct Bauhaus Living Geometric Motifs inside each project visual */
+.card-motif {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.16;
+  transition: transform 0.7s var(--ease-expo), opacity 0.4s ease;
+}
+.project-stack-card:hover .card-motif {
+  opacity: 0.26;
+  transform: scale(1.04) translate3d(4px, -4px, 0);
+}
+
+/* 01 Attention: 3x3 calibration grid */
+.card-motif-0 {
+  display: grid;
+  grid-template-columns: repeat(3, 18px);
+  gap: 28px;
+  align-content: center;
+  justify-content: end;
+  padding-right: 42px;
+}
+.card-motif-0 i {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: currentColor;
+  transition: transform 0.45s var(--ease-spring);
+}
+.card-motif-0 i:nth-child(5) {
+  box-shadow: 0 0 0 8px currentColor;
+  transform: scale(1.15);
+}
+.project-stack-card:hover .card-motif-0 i:nth-child(5) {
+  transform: scale(1.45);
+}
+
+/* 02 Flash Man: Orbiting dispatch rings */
+.card-motif-1 svg,
+.card-motif-2 svg,
+.card-motif-3 svg,
+.card-motif-4 svg {
+  position: absolute;
+  right: -24px;
+  top: 50%;
+  width: 280px;
+  height: 280px;
+  transform: translateY(-50%);
+  stroke: currentColor;
+  fill: none;
+}
+
+.project-stack-card .card-motif-1 .orbit-ring {
+  stroke-dasharray: 8 10;
+  transform-origin: center;
+  transition: transform 0.9s var(--ease-expo);
+}
+.project-stack-card:hover .card-motif-1 .orbit-ring {
+  transform: rotate(35deg);
+}
+
+.project-stack-card .card-motif-2 circle {
+  transform-origin: center;
+  transition: transform 0.75s var(--ease-expo);
+}
+.project-stack-card:hover .card-motif-2 circle:nth-child(2) { transform: scale(1.08); }
+.project-stack-card:hover .card-motif-2 circle:nth-child(3) { transform: scale(0.92); }
+
+.project-stack-card .card-motif-3 rect {
+  transform-origin: bottom center;
+  fill: currentColor;
+  stroke: none;
+  transition: transform 0.55s var(--ease-spring);
+}
+.project-stack-card:hover .card-motif-3 rect:nth-child(1) { transform: scaleY(1.12); }
+.project-stack-card:hover .card-motif-3 rect:nth-child(2) { transform: scaleY(1.18); transition-delay: 0.04s; }
+.project-stack-card:hover .card-motif-3 rect:nth-child(3) { transform: scaleY(1.24); transition-delay: 0.08s; }
+.project-stack-card:hover .card-motif-3 rect:nth-child(4) { transform: scaleY(1.15); transition-delay: 0.12s; }
+
+.project-stack-card .card-motif-4 path {
+  transition: transform 0.5s var(--ease-spring);
+}
+.project-stack-card:hover .card-motif-4 path:nth-child(odd) { transform: translateY(-4px); }
+.project-stack-card:hover .card-motif-4 path:nth-child(even) { transform: translateY(4px); }
+
+/* Chinese adjustments for stack cards */
+html:lang(zh) .stack-nav button {
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+html:lang(zh) .stack-card-inner {
+  grid-template-columns: 1fr 1fr;
+}
+
+/* ==========================================================================
+   6. EDITORIAL SCROLL REVEALS & PLAYFUL MICRO-INTERACTIONS
+   ========================================================================== */
+.motion-ready [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition:
+    opacity 0.72s var(--ease-expo),
+    transform 0.82s var(--ease-expo);
+  transition-delay: var(--reveal-delay, 0s);
+}
+.motion-ready [data-reveal].is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Magnetic interactive targets */
+[data-magnetic] {
+  --mag-x: 0px;
+  --mag-y: 0px;
+  transform: translate3d(var(--mag-x), var(--mag-y), 0);
+  transition:
+    transform 0.42s var(--ease-spring),
+    background-color 0.22s ease,
+    color 0.22s ease,
+    border-color 0.22s ease;
+}
+[data-magnetic].is-magnet-active {
+  transition:
+    transform 0.14s ease-out,
+    background-color 0.22s ease,
+    color 0.22s ease,
+    border-color 0.22s ease;
+}
+
+/* About Photo — subtle parallax + 3D spring tilt on hover */
+.about-photo {
+  border-radius: 6px;
+  box-shadow: 0 18px 40px -28px rgb(23 23 22 / 0.25);
+  transform:
+    perspective(900px)
+    translate3d(0, var(--photo-py, 0px), 0)
+    rotateX(var(--tilt-x, 0deg))
+    rotateY(var(--tilt-y, 0deg));
+  transition: transform 0.5s var(--ease-spring), box-shadow 0.35s ease;
+  will-change: transform;
+}
+.about-photo.is-tilting {
+  transition: transform 0.12s ease-out, box-shadow 0.35s ease;
+  box-shadow: 0 26px 52px -24px rgb(23 23 22 / 0.32);
+}
+.about-photo img {
+  border-radius: 3px;
+  transition: transform 0.65s var(--ease-expo);
+}
+.about-photo:hover img {
+  transform: scale(1.025);
+}
+
+/* Toolkit skill pills — cross-element hover focus + Bauhaus spring pop */
+#about .skill-list span {
+  border-radius: 999px;
+  background: rgb(248 247 243 / 0.72);
+  transition:
+    transform 0.36s var(--ease-spring),
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease,
+    opacity 0.22s ease;
+  cursor: default;
+}
+#about .skill-list:hover span {
+  opacity: 0.64;
+}
+#about .skill-list span:hover {
+  opacity: 1;
+  transform: translateY(-4px) scale(1.04);
+  background: var(--paper);
+  border-color: var(--ink);
+  color: var(--ink);
+  box-shadow: 0 8px 18px -10px rgb(23 23 22 / 0.26);
+}
+#about .skill-list span:nth-child(5n + 1):hover { border-color: var(--red); }
+#about .skill-list span:nth-child(5n + 2):hover { border-color: var(--blue); }
+#about .skill-list span:nth-child(5n + 3):hover { border-color: #d4a112; }
+#about .skill-list span:nth-child(5n + 4):hover { border-color: var(--green); }
+#about .skill-list span:nth-child(5n):hover { border-color: #f18936; }
+
+/* Award mark spring reaction */
+.award-mark i,
+.award-mark b {
+  transition: transform 0.55s var(--ease-spring);
+}
+.award-line:hover .award-mark i {
+  transform: translate(-4px, -4px) scale(1.08);
+}
+.award-line:hover .award-mark b {
+  transform: translate(4px, 3px) rotate(6deg);
+}
+
+/* Contact email sweep & tactile copy button */
+.contact .email {
+  position: relative;
+  border-bottom: 1.5px solid rgb(23 23 22 / 0.25);
+  padding-bottom: 4px;
+  transition: color 0.22s ease;
+}
+.contact .email::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1.5px;
+  height: 2px;
+  background: var(--red);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.42s var(--ease-expo);
+}
+.contact .email:hover::after {
+  transform: scaleX(1);
+}
+.contact button#copy-email {
+  border-radius: 999px;
+  padding: 11px 20px;
+  border-color: rgb(23 23 22 / 0.24);
+  transition:
+    transform 0.35s var(--ease-spring),
+    background-color 0.22s ease,
+    border-color 0.22s ease;
+}
+.contact button#copy-email:hover {
+  border-color: var(--ink);
+}
+
+/* ==========================================================================
+   7. SUBPAGE UNIFIED ENHANCEMENTS (Blog Hub Hover, Story TOC & Figures, Usage)
+   ========================================================================== */
+/* Blog Hub: Cross-element focus + Bauhaus accent rail */
+.blog-page .post-row {
+  position: relative;
+  border-radius: 12px;
+  transition:
+    padding 0.38s var(--ease-spring),
+    background-color 0.28s ease,
+    opacity 0.28s ease,
+    transform 0.38s var(--ease-spring);
+}
+.blog-page .post-row::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 18px;
+  bottom: 18px;
+  width: 4px;
+  border-radius: 4px;
+  background: var(--red);
+  transform: scaleY(0);
+  transform-origin: center;
+  transition: transform 0.38s var(--ease-spring);
+}
+.blog-page .post-row:nth-child(4n + 2)::before { background: var(--blue); }
+.blog-page .post-row:nth-child(4n + 3)::before { background: var(--green); }
+.blog-page .post-row:nth-child(4n + 4)::before { background: #f18936; }
+
+.blog-page #post-list.has-row-hover .post-row {
+  opacity: 0.52;
+}
+.blog-page #post-list.has-row-hover .post-row:hover,
+.blog-page #post-list.has-row-hover .post-row:focus-visible {
+  opacity: 1;
+}
+.blog-page .post-row:hover::before,
+.blog-page .post-row:focus-visible::before {
+  transform: scaleY(1);
+}
+.blog-page .post-row .row-arrow {
+  transition: transform 0.38s var(--ease-spring), color 0.2s ease;
+}
+.blog-page .post-row:hover .row-arrow {
+  transform: translate(4px, -4px);
+  color: var(--blue);
+}
+
+.blog-page dialog[open] {
+  animation: modal-pop 0.38s var(--ease-expo) both;
+}
+@keyframes modal-pop {
+  from { opacity: 0; transform: translateY(18px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Project Story Pages: smooth figure lift + sidebar offset for floating header */
+.story-page .story-sidebar {
+  top: 102px;
+}
+.story-page .figure-link {
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform 0.45s var(--ease-expo), box-shadow 0.35s ease;
+}
+.story-page .figure-link img {
+  transition: transform 0.65s var(--ease-expo);
+}
+.story-page .figure-link:hover {
+  box-shadow: 0 18px 42px -24px rgb(23 23 22 / 0.26);
+}
+.story-page .figure-link:hover img {
+  transform: scale(1.018);
+}
+.story-page .story-contents nav a {
+  transition: color 0.2s ease, transform 0.3s var(--ease-spring);
+}
+.story-page .story-contents nav a:hover,
+.story-page .story-contents nav a[aria-current="location"] {
+  transform: translateX(4px);
+}
+
+/* AI Usage artwork gentle hover response */
+.usage-art i {
+  transition: transform 0.5s var(--ease-spring);
+  transform-origin: bottom center;
+}
+.usage-art:hover i:nth-child(1) { transform: scaleY(1.16); }
+.usage-art:hover i:nth-child(2) { transform: scaleY(1.08); transition-delay: 0.04s; }
+.usage-art:hover i:nth-child(3) { transform: scaleY(1.12); transition-delay: 0.08s; }
+
+/* ==========================================================================
+   8. RESPONSIVE ADAPTATIONS (Tablet & Mobile <= 760px)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  :root {
+    --stack-base-top: 148px;
+  }
+  .stack-card-inner {
+    min-height: 430px;
+  }
+  .project-stack-card .project-visual,
+  .project-stack-card .project-info {
+    padding: 32px;
+  }
+}
+
+@media (max-width: 760px) {
+  :root {
+    --stack-base-top: 150px;
+  }
+
+  body > header.is-floating {
+    top: 10px;
+    left: 12px;
+    right: 12px;
+    height: auto;
+    min-height: 0;
+    padding: 13px 16px 12px;
+    border-radius: 20px;
+  }
+  .home-film > header.is-floating {
+    background: var(--header-float-bg);
+  }
+  .header-float-spacer {
+    height: 112px;
+  }
+
+  .hero-scroll-cue {
+    display: none;
+  }
+
+  .stack-nav-wrap {
+    top: 104px;
+    margin-bottom: 22px;
+  }
+  .stack-nav {
+    padding: 4px;
+  }
+  .stack-nav button {
+    padding: 8px 12px;
+    font-size: 12px;
+    gap: 6px;
+  }
+
+  .work-stack-list {
+    gap: 28px;
+  }
+  .project-stack-card {
+    top: calc(var(--stack-base-top) + var(--card-i, 0) * 10px);
+  }
+  .stack-card-inner,
+  html:lang(zh) .stack-card-inner {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    border-radius: 18px;
+  }
+  .project-stack-card .project-visual {
+    min-height: 240px;
+    padding: 24px;
+  }
+  .project-stack-card .visual-title {
+    margin: 22px 0;
+    font-size: clamp(34px, 9.5vw, 50px);
+  }
+  .project-stack-card .project-info {
+    padding: 24px;
+  }
+  .project-stack-card .project-info h3 {
+    font-size: 24px;
+  }
+  .project-stack-card .project-stat {
+    font-size: 40px;
+    margin-top: 6px;
+  }
+  .card-motif {
+    opacity: 0.11;
+  }
+}
+
+/* ==========================================================================
+   9. ACCESSIBILITY: REDUCED MOTION
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .galaxy-curtain,
+  .hero-scroll-cue {
+    display: none !important;
+  }
+  .motion-ready [data-reveal],
+  .motion-ready .home-film .hero-copy > * {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .home-film .hero-film,
+  .hero-film-media video,
+  .home-film .hero-copy,
+  .stack-card-inner,
+  .about-photo,
+  [data-magnetic] {
+    transform: none !important;
+    opacity: 1 !important;
+    border-radius: 0 !important;
+    transition: none !important;
+  }
+  .stack-card-inner {
+    border-radius: 18px !important;
+  }
+  .journey-node {
+    transform: scale(1) !important;
+    opacity: 0.85 !important;
+  }
+}
