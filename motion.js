@@ -155,7 +155,8 @@
       attributeFilter: ['lang']
     });
 
-    callBtn.addEventListener('click', () => {
+    callBtn.addEventListener('click', event => {
+      if (event.detail > 0) callBtn.blur();
       if (typeof window.GalaxyPetToggle === 'function') {
         window.GalaxyPetToggle();
       } else {
@@ -530,14 +531,14 @@
       header.classList.toggle('is-scrolled', y > 32);
     }
 
-    // Homepage Hero subtle scroll lift + multi-layer foreground parallax (MindMarket Screenshot 3 depth!)
+    // Homepage Hero MindMarket 1->2->3 scroll curtain progress (0 at top -> 1 as paper sheet covers hero)
     if (isHome && heroSection && !isReduced()) {
-      const heroH = Math.max(heroSection.offsetHeight, vh * 0.75);
-      const heroP = clamp(y / (heroH * 0.9), 0, 1);
+      const heroH = Math.max(heroSection.offsetHeight, vh);
+      const heroP = clamp(y / (heroH * 0.88), 0, 1);
       document.documentElement.style.setProperty('--hero-p', heroP.toFixed(4));
       for (const item of sceneItems) {
         const depth = parseFloat(item.dataset.sceneDepth || '1');
-        const shiftY = heroP * -38 * depth;
+        const shiftY = heroP * -26 * depth;
         item.style.setProperty('--scene-py', `${shiftY.toFixed(2)}px`);
       }
     }

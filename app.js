@@ -172,7 +172,7 @@ const projectMotifs = [
   `<div class="card-motif card-motif-4" aria-hidden="true"><svg viewBox="0 0 240 240"><path d="M16 56 Q120 42 224 56" stroke-width="1.8"/><path d="M16 82 Q120 96 224 82" stroke-width="1.8"/><path d="M16 108 Q120 94 224 108" stroke-width="2"/><path d="M16 134 Q120 148 224 134" stroke-width="2"/><path d="M16 160 Q120 146 224 160" stroke-width="2.2"/><path d="M16 186 Q120 198 224 186" stroke-width="2.4"/></svg></div>`
 ];
 const projectPreviews = [
-  { src: 'projects/cs14-attention-platform/images/demo-tracking.jpg', label: 'ATTENTION · LIVE DEMO' },
+  { src: 'projects/cs14-attention-platform/images/participant-start.png', label: 'CS14 · RESEARCH PLATFORM' },
   { src: 'projects/flash-man/images/01-customer.png', label: 'FLASH MAN · AGENT APP' },
   { vector: true, label: 'GEOAI · SPATIAL RADAR' },
   { src: 'projects/raizz-growth/images/01-public-article.png', label: 'RAIZZ · GROWTH ENGINE' },
@@ -260,24 +260,16 @@ const translatedSections = [
   "聯絡"
  ],
  [
-  ".hero-copy .eyebrow-text",
-  "AI 應用 × Agent 產品"
- ],
- [
   "h1",
   "讓想法，<br><span class=\"hero-accent\">成為現實。</span>"
  ],
  [
   ".intro",
-  "我是高天駿，悉尼大學數據科學碩士在讀。<br>聚焦 AI 應用與 Agent 產品方向。"
+  "AI 應用 × Agent 產品 — 一個愛動手造東西的人"
  ],
  [
   ".hero-primary-cta",
-  "探索作品 <span aria-hidden=\"true\" class=\"action-arrow\">↗</span>"
- ],
- [
-  ".hero-secondary-cta",
-  "隨筆 <span aria-hidden=\"true\" class=\"action-arrow\">↗</span>"
+  "探索作品 <span aria-hidden=\"true\" class=\"action-circle\">→</span>"
  ],
  [
   ".replay-label",
