@@ -4,20 +4,8 @@
 body.is-intro-active {
   overflow: hidden;
 }
-body.is-intro-active .pet-stage {
+body.is-intro-active .scene-mini-twin {
   opacity: 0 !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
-}
-
-.pet-stage.is-just-landed .galaxy-pet .pet-actor {
-  animation: pet-land-squash 0.42s cubic-bezier(0.22, 1.35, 0.36, 1) both !important;
-}
-@keyframes pet-land-squash {
-  0%   { transform: scaleX(var(--facing, 1)) scale(1.18, 0.82); }
-  45%  { transform: scaleX(var(--facing, 1)) scale(0.92, 1.09); }
-  75%  { transform: scaleX(var(--facing, 1)) scale(1.03, 0.97); }
-  100% { transform: scaleX(var(--facing, 1)) scale(1, 1); }
 }
 
 .intro-stage {

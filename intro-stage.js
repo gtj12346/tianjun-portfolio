@@ -65,6 +65,15 @@
     }
     document.body.classList.remove('is-intro-active');
     document.documentElement.classList.add('is-hero-entered');
+    if (!immediate) {
+      const twin = document.querySelector('.scene-mini-twin');
+      if (twin) {
+        twin.classList.remove('is-popping');
+        void twin.offsetWidth;
+        twin.classList.add('is-popping');
+        setTimeout(() => twin.classList.remove('is-popping'), 500);
+      }
+    }
     window.dispatchEvent(new CustomEvent('galaxy:intro-complete', { detail: { immediate } }));
   }
 
@@ -154,16 +163,19 @@
     const T_SQUASH_END = 1570;
     const startTime = performance.now();
 
-    function getPetLanding() {
+    function getStageLanding() {
       const vw = document.documentElement.clientWidth;
       const vh = window.innerHeight;
-      if (typeof window.GalaxyPetTarget === 'function') {
-        const t = window.GalaxyPetTarget();
-        if (t && !t.tucked) return { x: t.x, y: t.y, w: t.w, h: t.h };
+      const twinImg = document.querySelector('.scene-mini-twin img');
+      if (twinImg) {
+        const r = twinImg.getBoundingClientRect();
+        if (r.width > 20 && r.height > 20) {
+          return { x: r.left, y: r.top, w: r.width, h: r.height };
+        }
       }
-      const w = vw <= 760 ? 80 : 104;
+      const w = vw <= 760 ? 102 : 144;
       const h = w * 1.5;
-      return { x: vw - w - 18, y: Math.max(10, vh - h - 14), w, h };
+      return { x: vw * 0.56 - w / 2, y: vh - h - 24, w, h };
     }
 
     function frame(now) {
@@ -239,9 +251,9 @@
         const waveRot = Math.sin(wp * Math.PI * 4) * 4;
         actor.style.transform = `translate3d(${cx.toFixed(1)}px, ${(cy - hopBob).toFixed(1)}px, 0) rotate(${waveRot.toFixed(2)}deg)`;
       } else if (elapsed < TOTAL) {
-        // Phase 4: Squash → Parabolic Leap into bottom-right companion spot!
+        // Phase 4: Squash → Parabolic Leap straight into his own spot beside the Sydney Polaroid!
         hiBubble.classList.remove('is-shown');
-        const landing = getPetLanding();
+        const landing = getStageLanding();
         const targetScale = landing.w / actorW;
 
         if (elapsed < T_SQUASH_END) {
@@ -257,12 +269,12 @@
 
           const curX = cx + (endX - cx) * moveT;
           const linearY = cy + (endY - cy) * moveT;
-          const arcLift = Math.sin(jp * Math.PI) * Math.min(200, vh * 0.25);
+          const arcLift = Math.sin(jp * Math.PI) * Math.min(170, vh * 0.22);
           const curY = linearY - arcLift;
 
           const curScale = 1 + (targetScale - 1) * moveT;
           const stretch = Math.sin(jp * Math.PI);
-          const rot = stretch * 14;
+          const rot = stretch * 10;
 
           actor.style.transform = `translate3d(${curX.toFixed(1)}px, ${curY.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg) scale(${(curScale * (1 - stretch * 0.08)).toFixed(3)}, ${(curScale * (1 + stretch * 0.12)).toFixed(3)})`;
           actor.style.opacity = jp > 0.9 ? String(clamp(1 - (jp - 0.9) / 0.1, 0, 1)) : '1';

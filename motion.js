@@ -197,11 +197,10 @@
 
       let lineIdx = 0;
       let hideTimer = 0;
-      miniTwin.addEventListener('click', event => {
-        event.stopPropagation();
+      const showNormalLine = customText => {
         const lines = t().normal;
-        bubble.textContent = lines[lineIdx % lines.length];
-        lineIdx += 1;
+        bubble.textContent = customText || lines[lineIdx % lines.length];
+        if (!customText) lineIdx += 1;
         bubble.classList.add('is-open');
         miniTwin.classList.remove('is-popping');
         void miniTwin.offsetWidth;
@@ -210,7 +209,25 @@
 
         clearTimeout(hideTimer);
         hideTimer = setTimeout(() => bubble.classList.remove('is-open'), 4200);
+      };
+
+      miniTwin.addEventListener('click', event => {
+        event.stopPropagation();
+        showNormalLine();
       });
+
+      // Clicking the Sydney Polaroid clinks glasses with Mini-Tianjun right beside it!
+      const heroPolaroid = document.querySelector('.hero-polaroid');
+      if (heroPolaroid) {
+        heroPolaroid.addEventListener('click', event => {
+          event.stopPropagation();
+          heroPolaroid.classList.remove('is-toasting');
+          void heroPolaroid.offsetWidth;
+          heroPolaroid.classList.add('is-toasting');
+          setTimeout(() => heroPolaroid.classList.remove('is-toasting'), 680);
+          showNormalLine(t().normal[1]);
+        });
+      }
     }
 
     // 2. Coding Tianjun on Hero left: click for rapid typing + quip
