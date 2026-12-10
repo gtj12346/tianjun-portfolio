@@ -1,0 +1,246 @@
+/* Galaxy Homepage Character Intro Stage — 1.8s Split-Door Pry & Parabolic Leap
+   Zero video weight (~28KB sprite reuse + crisp SVG South Park hands/cuffs). */
+
+body.is-intro-active {
+  overflow: hidden;
+}
+body.is-intro-active .pet-stage {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+.pet-stage.is-just-landed .galaxy-pet .pet-actor {
+  animation: pet-land-squash 0.42s cubic-bezier(0.22, 1.35, 0.36, 1) both !important;
+}
+@keyframes pet-land-squash {
+  0%   { transform: scaleX(var(--facing, 1)) scale(1.18, 0.82); }
+  45%  { transform: scaleX(var(--facing, 1)) scale(0.92, 1.09); }
+  75%  { transform: scaleX(var(--facing, 1)) scale(1.03, 0.97); }
+  100% { transform: scaleX(var(--facing, 1)) scale(1, 1); }
+}
+
+.intro-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  pointer-events: auto;
+  cursor: pointer;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.intro-stage.is-vaulting {
+  pointer-events: none;
+  cursor: default;
+}
+
+/* Split warm-paper webpage doors */
+.intro-door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.2%;
+  background: var(--paper);
+  will-change: transform;
+  display: flex;
+  align-items: center;
+  overflow: visible;
+}
+.intro-door-left {
+  left: 0;
+  justify-content: flex-end;
+  border-right: 1.5px solid rgb(23 23 22 / 0.14);
+  box-shadow: 12px 0 36px -18px rgb(23 23 22 / 0.22);
+}
+.intro-door-right {
+  right: 0;
+  justify-content: flex-start;
+  border-left: 1.5px solid rgb(23 23 22 / 0.14);
+  box-shadow: -12px 0 36px -18px rgb(23 23 22 / 0.22);
+}
+
+/* Subtle Bauhaus architectural grid on the closed doors */
+.intro-door::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgb(23 23 22 / 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+  pointer-events: none;
+}
+
+/* Top 5-color Bauhaus edge strip across both doors */
+.intro-door::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 6px;
+}
+.intro-door-left::after {
+  background: linear-gradient(90deg, var(--red) 0% 40%, #ef842f 40% 80%, var(--yellow) 80% 100%);
+}
+.intro-door-right::after {
+  background: linear-gradient(90deg, var(--yellow) 0% 20%, var(--green) 20% 60%, var(--blue) 60% 100%);
+}
+
+/* Split Galaxy wordmark across the seam */
+.intro-door-mark {
+  position: relative;
+  z-index: 1;
+  font: 800 clamp(32px, 5vw, 58px)/1 Arial, Helvetica, sans-serif;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  white-space: nowrap;
+  padding: 0 2px;
+  transition: opacity 0.22s ease;
+}
+.intro-door-left .intro-door-mark {
+  padding-right: 4px;
+}
+.intro-door-right .intro-door-mark {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding-left: 1px;
+}
+.intro-door-dot {
+  display: inline-block;
+  width: clamp(11px, 1.5vw, 17px);
+  height: clamp(11px, 1.5vw, 17px);
+  border-radius: 50%;
+  background: var(--red);
+  margin-bottom: 6px;
+}
+
+/* Chunky South Park cartoon hands gripping the left & right door edges */
+.intro-hand {
+  position: absolute;
+  top: 50%;
+  width: 74px;
+  height: 62px;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.intro-door-left .intro-hand-left {
+  right: -24px;
+  transform: translate3d(26px, -42%, 0) scale(0.75);
+}
+.intro-door-right .intro-hand-right {
+  left: -24px;
+  transform: translate3d(-26px, -42%, 0) scale(0.75);
+}
+.intro-hand svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 4px 8px rgb(23 23 22 / 0.16));
+}
+
+/* Center character peeking & straining, then leaping on a parabolic arc */
+.intro-actor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 156px;
+  height: 234px;
+  z-index: 3;
+  pointer-events: none;
+  transform-origin: 50% 85%;
+  will-change: transform, opacity;
+  opacity: 0;
+}
+.intro-actor-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.intro-actor-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 14px 22px rgb(23 23 22 / 0.18));
+}
+.intro-actor-excited {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  background-size: 400% 200%;
+  background-position: 0% 100%; /* row 2, col 1: joyful waving open-mouth pose! */
+  opacity: 0;
+  filter: drop-shadow(0 14px 22px rgb(23 23 22 / 0.18));
+}
+.intro-actor.is-excited .intro-actor-img {
+  opacity: 0;
+}
+.intro-actor.is-excited .intro-actor-excited {
+  opacity: 1;
+}
+
+/* Subtle comedic comic effort lines when prying the doors */
+.intro-effort {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: 240px;
+  height: 140px;
+  transform: translate(-50%, -95%);
+  z-index: 6;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.14s ease;
+}
+.intro-effort.is-visible {
+  opacity: 1;
+}
+.intro-effort svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Subtle skip hint at bottom */
+.intro-skip-hint {
+  position: fixed;
+  left: 50%;
+  bottom: 26px;
+  transform: translateX(-50%);
+  z-index: 7;
+  font: 11px/1 'Courier New', monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgb(23 23 22 / 0.45);
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+@media (max-width: 760px) {
+  .intro-actor {
+    width: 120px;
+    height: 180px;
+  }
+  .intro-hand {
+    width: 58px;
+    height: 48px;
+  }
+  .intro-door-left .intro-hand-left {
+    right: -18px;
+  }
+  .intro-door-right .intro-hand-right {
+    left: -18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-stage {
+    display: none !important;
+  }
+}

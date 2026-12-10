@@ -243,20 +243,40 @@ const translatedSections = [
   "聯絡"
  ],
  [
-  ".hero-copy .eyebrow",
+  ".hero-copy .eyebrow-text",
   "AI 應用 × Agent 產品"
  ],
  [
   "h1",
-  "讓想法，<br><span>成為現實。</span>"
+  "讓想法，<br><span class=\"hero-accent\">成為現實。</span>"
  ],
  [
   ".intro",
   "我是高天駿，悉尼大學數據科學碩士在讀。<br>聚焦 AI 應用與 Agent 產品方向。"
  ],
  [
-  ".hero-copy .button",
+  ".hero-primary-cta",
   "探索作品 <span aria-hidden=\"true\" class=\"action-arrow\">↗</span>"
+ ],
+ [
+  ".hero-secondary-cta",
+  "隨筆 <span aria-hidden=\"true\" class=\"action-arrow\">↗</span>"
+ ],
+ [
+  ".replay-label",
+  "重播開場"
+ ],
+ [
+  ".sticker-loc-text",
+  "悉尼 ⇄ 深圳"
+ ],
+ [
+  ".sticker-count-label",
+  "精選作品"
+ ],
+ [
+  ".sticker-human-text",
+  "從人的角度出發"
  ],
  [
   ".composition-caption > span",
@@ -368,4 +388,5 @@ function applyLanguage(next, persist = true) {
  if(persist){try{localStorage.setItem('tianjun-language',language);}catch{}}
 }
 document.querySelectorAll('[data-language]').forEach(button=>button.addEventListener('click',()=>applyLanguage(button.dataset.language)));
+document.querySelector('#replay-intro')?.addEventListener('click',()=>window.GalaxyIntro?.replay());
 applyLanguage(L.initial(),false);

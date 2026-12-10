@@ -97,10 +97,10 @@
      2. HERO ENTRANCE + FLOATING MORPHING HEADER + READING PROGRESS
      ======================================================================== */
   const header = document.querySelector('body > header');
-  const isHome = document.body.classList.contains('home-film');
+  const isHome = document.body.classList.contains('home-editorial');
   let headerSpacer = null;
 
-  if (header && !isHome) {
+  if (header) {
     headerSpacer = document.createElement('div');
     headerSpacer.className = 'header-float-spacer';
     headerSpacer.setAttribute('aria-hidden', 'true');
@@ -114,19 +114,62 @@
   document.body.append(progressTrack);
   const progressBar = progressTrack.querySelector('.scroll-progress-bar');
 
-  // Add subtle scroll cue to hero film on homepage
-  const heroSection = document.querySelector('.home-film .hero-film');
-  if (heroSection && !heroSection.querySelector('.hero-scroll-cue')) {
-    const cue = document.createElement('div');
-    cue.className = 'hero-scroll-cue';
-    cue.setAttribute('aria-hidden', 'true');
-    cue.innerHTML = '<span>SCROLL</span><i></i>';
-    heroSection.append(cue);
-  }
+  const heroSection = document.querySelector('.home-editorial .hero-editorial');
+  const heroStickers = [...document.querySelectorAll('.hero-sticker[data-parallax]')];
+  const bauhausEyes = [...document.querySelectorAll('.bauhaus-eye')];
 
   function triggerHeroEnter() {
+    if (document.body.classList.contains('is-intro-active')) return;
     requestAnimationFrame(() => {
-      document.documentElement.classList.add('is-hero-entered');
+      if (!document.body.classList.contains('is-intro-active')) {
+        document.documentElement.classList.add('is-hero-entered');
+      }
+    });
+  }
+
+  function initHeroPlayfulness() {
+    if (!heroSection || !finePointerQuery.matches || isReduced()) return;
+
+    heroSection.addEventListener('pointermove', event => {
+      if (event.pointerType !== 'mouse') return;
+      const rect = heroSection.getBoundingClientRect();
+      const nx = clamp(((event.clientX - rect.left) / Math.max(1, rect.width) - 0.5) * 2, -1, 1);
+      const ny = clamp(((event.clientY - rect.top) / Math.max(1, rect.height) - 0.5) * 2, -1, 1);
+
+      // Cursor-tracking Bauhaus eyes
+      for (const eye of bauhausEyes) {
+        const er = eye.getBoundingClientRect();
+        const dx = event.clientX - (er.left + er.width / 2);
+        const dy = event.clientY - (er.top + er.height / 2);
+        const angle = Math.atan2(dy, dx);
+        const dist = Math.min(5.5, Math.hypot(dx, dy) / 36);
+        const pupil = eye.querySelector('i');
+        if (pupil) {
+          pupil.style.setProperty('--eye-x', `${(Math.cos(angle) * dist).toFixed(2)}px`);
+          pupil.style.setProperty('--eye-y', `${(Math.sin(angle) * dist).toFixed(2)}px`);
+        }
+      }
+
+      // Subtle pointer parallax on orbiting Bauhaus stickers
+      for (const sticker of heroStickers) {
+        const strength = parseFloat(sticker.dataset.parallax || '12') * 0.55;
+        sticker.style.setProperty('--st-x', `${(nx * strength).toFixed(2)}px`);
+        sticker.style.setProperty('--st-y', `${(ny * strength).toFixed(2)}px`);
+      }
+    }, { passive: true });
+
+    heroSection.addEventListener('pointerleave', () => {
+      for (const eye of bauhausEyes) {
+        const pupil = eye.querySelector('i');
+        if (pupil) {
+          pupil.style.setProperty('--eye-x', '0px');
+          pupil.style.setProperty('--eye-y', '0px');
+        }
+      }
+      for (const sticker of heroStickers) {
+        sticker.style.setProperty('--st-x', '0px');
+        sticker.style.setProperty('--st-y', '0px');
+      }
     });
   }
 
@@ -387,21 +430,18 @@
 
     // Floating morphing header
     if (header) {
-      const heroHeight = heroSection ? heroSection.offsetHeight : 0;
-      const floatThreshold = isHome ? Math.max(220, heroHeight * 0.68) : 56;
+      const floatThreshold = 56;
       const shouldFloat = y > floatThreshold;
-      if (!isHome && headerSpacer && shouldFloat && !header.classList.contains('is-floating')) {
+      if (headerSpacer && shouldFloat && !header.classList.contains('is-floating')) {
         headerSpacer.style.height = `${header.offsetHeight}px`;
       }
       header.classList.toggle('is-floating', shouldFloat);
-      if (!isHome) {
-        document.body.classList.toggle('has-header-spacer', shouldFloat);
-      }
+      document.body.classList.toggle('has-header-spacer', shouldFloat);
     }
 
-    // Homepage Hero scroll framing
+    // Homepage Hero subtle scroll lift
     if (isHome && heroSection && !isReduced()) {
-      const heroH = Math.max(heroSection.offsetHeight, vh);
+      const heroH = Math.max(heroSection.offsetHeight, vh * 0.7);
       const heroP = clamp(y / (heroH * 0.85), 0, 1);
       document.documentElement.style.setProperty('--hero-p', heroP.toFixed(4));
     }
@@ -669,6 +709,7 @@
      ======================================================================== */
   initPageTransitions();
   triggerHeroEnter();
+  initHeroPlayfulness();
   setupJourneyPath();
   bindStackCards();
   annotateRevealTargets();

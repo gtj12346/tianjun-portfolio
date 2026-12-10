@@ -55,7 +55,7 @@
 
   function ambientArtCanLoad() {
     const elapsed = now() - petStarted;
-    if (document.readyState !== 'complete' || elapsed < 2000) return false;
+    if (document.readyState !== 'complete' || elapsed < 350) return false;
     if (!heroFilm || reducedMotion.matches || navigator.connection?.saveData || heroFilm.error) return true;
     const bounds = heroFilm.getBoundingClientRect();
     if (bounds.bottom <= 0 || bounds.top >= window.innerHeight) return true;
@@ -493,4 +493,25 @@
   else if(!path.includes('/projects/') && document.querySelector('.hero'))contextPending='welcome';
   contextAt=now()+1000;
   x=viewport().w-size().w-18;y=floor();setState('idle');draw();localize();renderTucked();brain();
+  window.GalaxyPetTarget = () => {
+    const dim = size();
+    return { x, y, w: dim.w, h: dim.h, tucked };
+  };
+  window.addEventListener('galaxy:intro-complete', event => {
+    if (tucked) return;
+    onFloor = true;
+    x = viewport().w - size().w - 18;
+    y = floor();
+    draw();
+    if (!event.detail?.immediate) {
+      stage.classList.remove('is-just-landed');
+      void stage.offsetWidth;
+      stage.classList.add('is-just-landed');
+      setTimeout(() => stage.classList.remove('is-just-landed'), 480);
+    }
+    if (!blocked() && !drag && !invited) {
+      contextPending = '';
+      say('welcome');
+    }
+  });
 })();
