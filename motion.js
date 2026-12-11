@@ -152,144 +152,100 @@
       document.body.classList.add('has-floating-nav-offset');
     }
 
-    initMobileNav(header.querySelector('.header-pill'), contactHref, isContactPage);
+    initFoldedLanguage(header.querySelector('.header-pill'));
+    initCompactMobileUsage(header.querySelector('.header-pill'));
   }
 
   /* ========================================================================
-     2A. SLIM MINDMARKET-STYLE 56px MOBILE NAVBAR + DRAWER (<= 760px, SITEWIDE)
+     2A. FOLDED LANGUAGE DROPDOWN (Desktop + Mobile, All 9 Pages!)
      ======================================================================== */
-  function initMobileNav(pill, contactHref, isContactPage) {
-    if (!pill || pill.querySelector('.mm-mobile-actions')) return;
+  function initFoldedLanguage(pill) {
+    if (!pill || pill.querySelector('.mm-lang-dropdown')) return;
+    const langGroup = pill.querySelector('.language-switch');
+    if (!langGroup) return;
 
-    const actions = document.createElement('div');
-    actions.className = 'mm-mobile-actions';
-    actions.innerHTML = `
-      <button type="button" class="mm-mob-lang" aria-label="Switch language">EN</button>
-      <a class="mm-mob-contact" href="${contactHref}">Contact</a>
-      <button type="button" class="mm-mob-burger" aria-expanded="false" aria-label="Menu"><i></i><i></i></button>
-    `;
+    const wrap = document.createElement('div');
+    wrap.className = 'mm-lang-dropdown';
 
-    const drawer = document.createElement('div');
-    drawer.className = 'mm-mobile-drawer';
-    drawer.hidden = true;
-    drawer.innerHTML = `
-      <div class="mm-mob-section">
-        <p class="mm-mob-heading"></p>
-        <div class="mm-mob-projects"></div>
-      </div>
-      <div class="mm-mob-pages"></div>
-      <div class="mm-mob-lang-bar" role="group" aria-label="Language">
-        <button type="button" data-mob-lang="en">EN</button>
-        <button type="button" data-mob-lang="zh-CN">简中</button>
-        <button type="button" data-mob-lang="zh">繁中</button>
-      </div>
-    `;
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'mm-lang-trigger';
+    trigger.setAttribute('aria-expanded', 'false');
+    trigger.setAttribute('aria-haspopup', 'true');
+    trigger.setAttribute('aria-label', 'Language / 语言');
+    trigger.innerHTML = `<svg class="mm-lang-globe" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><ellipse cx="8" cy="8" rx="2.9" ry="6.2"/><path d="M2 8h12M3.2 4.6h9.6M3.2 11.4h9.6"/></svg><span class="mm-lang-code">EN</span><svg class="mm-lang-chev" viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.25 6 7.75l3.5-3.5"/></svg>`;
 
-    pill.append(actions, drawer);
+    const menu = document.createElement('div');
+    menu.className = 'mm-lang-menu';
+    menu.hidden = true;
 
-    const langBtn = actions.querySelector('.mm-mob-lang');
-    const contactLink = actions.querySelector('.mm-mob-contact');
-    const burgerBtn = actions.querySelector('.mm-mob-burger');
-    const headingEl = drawer.querySelector('.mm-mob-heading');
-    const projectsHost = drawer.querySelector('.mm-mob-projects');
-    const pagesHost = drawer.querySelector('.mm-mob-pages');
-    const drawerLangBtns = [...drawer.querySelectorAll('[data-mob-lang]')];
+    langGroup.parentNode.insertBefore(wrap, langGroup);
+    langGroup.classList.add('mm-lang-inner');
+    menu.append(langGroup);
+    wrap.append(trigger, menu);
 
-    if (isContactPage) contactLink.setAttribute('aria-current', 'page');
-
-    const getLocaleCode = () => {
+    const codeSpan = trigger.querySelector('.mm-lang-code');
+    const syncLangLabel = () => {
       const l = document.documentElement.lang || 'en';
-      if (l === 'zh-Hans') return 'zh-CN';
-      if (l.startsWith('zh')) return 'zh';
-      return 'en';
+      const compact = window.innerWidth <= 760;
+      if (l === 'zh-Hans') codeSpan.textContent = compact ? '简' : '简中';
+      else if (l.startsWith('zh')) codeSpan.textContent = compact ? '繁' : '繁中';
+      else codeSpan.textContent = 'EN';
     };
-
-    const triggerRealLang = code => {
-      const realBtn = pill.querySelector(`.language-switch button[data-language="${code}"]`);
-      if (realBtn) realBtn.click();
-    };
-
-    langBtn.addEventListener('click', () => {
-      const order = ['en', 'zh-CN', 'zh'];
-      const cur = getLocaleCode();
-      const next = order[(order.indexOf(cur) + 1) % order.length];
-      triggerRealLang(next);
-    });
-
-    drawerLangBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        triggerRealLang(btn.dataset.mobLang);
-      });
-    });
-
-    const ACCENTS = {
-      attention: 'var(--red)',
-      flash: 'var(--yellow)',
-      deyan: 'var(--blue)',
-      raizz: 'var(--green)',
-      fretline: '#f18936'
-    };
-
-    function syncMobileMenu() {
-      const code = getLocaleCode();
-      langBtn.textContent = code === 'zh-CN' ? '简中' : code === 'zh' ? '繁中' : 'EN';
-      contactLink.textContent = code === 'zh-CN' ? '联络' : code === 'zh' ? '聯絡' : 'Contact';
-      headingEl.textContent = code === 'en' ? 'EXPLORE' : '探索作品';
-      drawerLangBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mobLang === code)));
-
-      // Mirror live localized links from desktop <nav> so all 9 pages stay 100% synced!
-      projectsHost.replaceChildren();
-      pill.querySelectorAll('.site-explore a[data-project-nav]').forEach(src => {
-        const a = document.createElement('a');
-        a.href = src.getAttribute('href');
-        a.style.setProperty('--dot-color', ACCENTS[src.dataset.projectNav] || 'var(--red)');
-        if (src.getAttribute('aria-current') === 'page') a.setAttribute('aria-current', 'page');
-        const dot = document.createElement('i');
-        dot.setAttribute('aria-hidden', 'true');
-        const span = document.createElement('span');
-        span.textContent = src.textContent;
-        a.append(dot, span);
-        a.addEventListener('click', () => setDrawer(false));
-        projectsHost.append(a);
-      });
-
-      pagesHost.replaceChildren();
-      pill.querySelectorAll('nav > a').forEach(src => {
-        const a = document.createElement('a');
-        a.href = src.getAttribute('href');
-        a.textContent = src.textContent;
-        if (src.getAttribute('aria-current') === 'page') a.setAttribute('aria-current', 'page');
-        a.addEventListener('click', () => setDrawer(false));
-        pagesHost.append(a);
-      });
-    }
 
     let open = false;
-    function setDrawer(next) {
+    const setOpen = next => {
       if (open === next) return;
       open = next;
-      burgerBtn.setAttribute('aria-expanded', String(open));
-      burgerBtn.classList.toggle('is-open', open);
-      drawer.hidden = !open;
-      if (open) syncMobileMenu();
-    }
+      wrap.classList.toggle('is-open', open);
+      trigger.setAttribute('aria-expanded', String(open));
+      menu.hidden = !open;
+    };
 
-    burgerBtn.addEventListener('click', event => {
-      event.stopPropagation();
-      setDrawer(!open);
+    trigger.addEventListener('click', e => {
+      e.stopPropagation();
+      setOpen(!open);
     });
-    document.addEventListener('click', event => {
-      if (open && !pill.contains(event.target)) setDrawer(false);
+    langGroup.querySelectorAll('button[data-language]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        setOpen(false);
+        requestAnimationFrame(syncLangLabel);
+      });
     });
-    document.addEventListener('keydown', event => {
-      if (open && event.key === 'Escape') {
-        setDrawer(false);
-        burgerBtn.focus();
+    document.addEventListener('click', e => {
+      if (open && !wrap.contains(e.target)) setOpen(false);
+    });
+    document.addEventListener('keydown', e => {
+      if (open && e.key === 'Escape') {
+        setOpen(false);
+        trigger.focus();
       }
     });
 
-    syncMobileMenu();
-    new MutationObserver(() => requestAnimationFrame(syncMobileMenu)).observe(document.documentElement, {
+    syncLangLabel();
+    window.addEventListener('resize', syncLangLabel, { passive: true });
+    new MutationObserver(() => requestAnimationFrame(syncLangLabel)).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['lang']
+    });
+  }
+
+  function initCompactMobileUsage(pill) {
+    if (!pill) return;
+    const usageLink = pill.querySelector('nav .usage-link');
+    if (!usageLink) return;
+    const sync = () => {
+      const mobile = window.innerWidth <= 760;
+      const l = document.documentElement.lang || 'en';
+      if (l.startsWith('zh')) {
+        usageLink.textContent = mobile ? 'AI 用量' : 'AI Token 用量';
+      } else {
+        usageLink.textContent = mobile ? 'AI Usage' : 'AI Token Usage';
+      }
+    };
+    sync();
+    window.addEventListener('resize', sync, { passive: true });
+    new MutationObserver(() => requestAnimationFrame(sync)).observe(document.documentElement, {
       attributes: true,
       attributeFilter: ['lang']
     });

@@ -212,8 +212,9 @@
   });
 })();
 
-// Shared continuous spring for language and time-range controls.
+// Shared continuous spring for non-header language (e.g. blog reader modal) and time-range controls.
 document.querySelectorAll('.language-switch, .range-switch').forEach(group => {
+  if (group.closest('header')) return;
   const buttons = [...group.querySelectorAll('button[data-language], button[data-range]')];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   let x = 0, velocity = 0, target = 0, width = 44, frame = 0, last = 0;
