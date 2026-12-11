@@ -153,7 +153,7 @@
     }
 
     initFoldedLanguage(header.querySelector('.header-pill'));
-    initCompactMobileUsage(header.querySelector('.header-pill'));
+    initMobileSubbarAutoHide();
   }
 
   /* ========================================================================
@@ -187,9 +187,8 @@
     const codeSpan = trigger.querySelector('.mm-lang-code');
     const syncLangLabel = () => {
       const l = document.documentElement.lang || 'en';
-      const compact = window.innerWidth <= 760;
-      if (l === 'zh-Hans') codeSpan.textContent = compact ? '简' : '简中';
-      else if (l.startsWith('zh')) codeSpan.textContent = compact ? '繁' : '繁中';
+      if (l === 'zh-Hans') codeSpan.textContent = '简中';
+      else if (l.startsWith('zh')) codeSpan.textContent = '繁中';
       else codeSpan.textContent = 'EN';
     };
 
@@ -202,8 +201,7 @@
       menu.hidden = !open;
     };
 
-    trigger.addEventListener('click', e => {
-      e.stopPropagation();
+    trigger.addEventListener('click', () => {
       setOpen(!open);
     });
     langGroup.querySelectorAll('button[data-language]').forEach(btn => {
@@ -223,32 +221,63 @@
     });
 
     syncLangLabel();
-    window.addEventListener('resize', syncLangLabel, { passive: true });
     new MutationObserver(() => requestAnimationFrame(syncLangLabel)).observe(document.documentElement, {
       attributes: true,
       attributeFilter: ['lang']
     });
   }
 
-  function initCompactMobileUsage(pill) {
-    if (!pill) return;
-    const usageLink = pill.querySelector('nav .usage-link');
-    if (!usageLink) return;
-    const sync = () => {
-      const mobile = window.innerWidth <= 760;
-      const l = document.documentElement.lang || 'en';
-      if (l.startsWith('zh')) {
-        usageLink.textContent = mobile ? 'AI 用量' : 'AI Token 用量';
-      } else {
-        usageLink.textContent = mobile ? 'AI Usage' : 'AI Token Usage';
+  /* ========================================================================
+     2B. MOBILE ROW-2 NAV SUBBAR AUTO-HIDE ON SCROLL DOWN / REVEAL ON SCROLL UP
+     ======================================================================== */
+  function initMobileSubbarAutoHide() {
+    if (!header) return;
+    let lastY = window.scrollY || 0;
+    let hidden = false;
+    let raf = 0;
+
+    const setHidden = next => {
+      if (hidden === next) return;
+      hidden = next;
+      header.classList.toggle('is-subbar-hidden', hidden);
+    };
+
+    const update = () => {
+      raf = 0;
+      const y = Math.max(0, window.scrollY || 0);
+      if (window.innerWidth > 760) {
+        setHidden(false);
+        lastY = y;
+        return;
+      }
+      const exploreOpen = !!header.querySelector('.site-explore[open], .site-explore.is-open');
+      const langOpen = !!header.querySelector('.mm-lang-dropdown.is-open');
+      if (y < 84 || exploreOpen || langOpen) {
+        setHidden(false);
+        lastY = y;
+        return;
+      }
+      const delta = y - lastY;
+      if (delta > 10) {
+        setHidden(true);
+        lastY = y;
+      } else if (delta < -8) {
+        setHidden(false);
+        lastY = y;
       }
     };
-    sync();
-    window.addEventListener('resize', sync, { passive: true });
-    new MutationObserver(() => requestAnimationFrame(sync)).observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['lang']
-    });
+
+    window.addEventListener('scroll', () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    }, { passive: true });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 760) setHidden(false);
+    }, { passive: true });
+
+    const explore = header.querySelector('.site-explore');
+    if (explore) {
+      explore.addEventListener('click', () => setHidden(false));
+    }
   }
 
   initSplitHeader();

@@ -2174,108 +2174,149 @@ html:lang(zh) .contact-page .contact-page-stage h1 {
 @media (max-width: 760px) {
   :root { --stack-base-top: 76px; }
 
-  body.has-floating-nav-offset { padding-top: 74px; }
+  body.has-floating-nav-offset { padding-top: 128px; }
   header.mm-split-header {
     top: 10px;
-    left: 8px;
-    right: 8px;
-    gap: 5px;
+    left: 10px;
+    right: 10px;
+    gap: 8px;
   }
 
-  /* Single-row slim split mobile header: [ Galaxy ● Explore⌄ Journal AI Usage EN⌄ ] [ Contact 😊 ] */
+  /* Two-tier thick MindMarket-style mobile navbar:
+     Row 1 (56px): [ Galaxy ●    🌐 EN ⌄ ]  [ Contact 😊 ]
+     Row 2 (46px): [ Explore ⌄    Journal    AI Token Usage ] (bold, airy, auto-tucks on scroll down) */
   .header-pill {
+    position: static;
     flex: 1;
     min-width: 0;
-    height: 48px;
-    padding: 0 5px 0 8px;
-    border-radius: 13px;
+    height: 56px;
+    padding: 0 10px 0 16px;
+    border-radius: 15px;
+    background: rgb(255 255 255 / 0.97);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 3px;
+    gap: 8px;
   }
   .header-pill .wordmark.brand-wordmark,
   html:lang(zh) .header-pill .wordmark.brand-wordmark {
-    font-size: 13.5px;
-    letter-spacing: -0.03em;
-    gap: 3px;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    gap: 5px;
     flex-shrink: 0;
   }
   .header-pill .logo-dot {
-    width: 6px;
-    height: 6px;
-    margin-bottom: 3px;
+    width: 9px;
+    height: 9px;
+    margin-bottom: 4px;
   }
+  .mm-lang-dropdown {
+    position: relative;
+    z-index: 20;
+  }
+  .mm-lang-trigger {
+    height: 34px;
+    padding: 0 11px;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .mm-lang-globe {
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+  }
+  .mm-lang-chev {
+    width: 10px;
+    height: 10px;
+  }
+  .mm-nav-cta {
+    height: 56px;
+    padding: 0 8px 0 15px;
+    border-radius: 15px;
+    gap: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    background: rgb(255 255 255 / 0.97);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  html:lang(zh) .mm-nav-cta {
+    font-size: 14.5px;
+    font-weight: 700;
+    padding: 0 8px 0 16px;
+    gap: 9px;
+  }
+  .mm-nav-cta .mm-badge-circle {
+    width: 32px;
+    height: 32px;
+  }
+
+  /* Row 2: Full-width detached bold nav bar spanning cleanly under Row 1 + Contact */
   header.mm-split-header .header-pill nav {
+    position: absolute;
+    top: calc(100% + 7px);
+    left: 0;
+    right: 0;
+    height: 46px;
+    padding: 0 10px;
+    border-radius: 14px;
+    background: rgb(255 255 255 / 0.97);
+    box-shadow:
+      0 12px 30px -16px rgb(23 23 22 / 0.18),
+      0 0 0 1px rgb(23 23 22 / 0.07);
     display: flex;
     flex-wrap: nowrap;
     align-items: center;
-    justify-content: flex-end;
-    gap: 2px;
+    justify-content: space-between;
+    gap: 6px;
     row-gap: 0;
-    font-size: 10.5px;
     min-width: 0;
+    z-index: 2;
+    pointer-events: auto;
+    transition: transform 0.34s var(--ease-expo), opacity 0.24s ease;
   }
-  html:lang(zh) header.mm-split-header .header-pill nav {
-    gap: 3px;
-    font-size: 11.5px;
-    letter-spacing: 0;
+  header.mm-split-header.is-scrolled .header-pill nav {
+    box-shadow:
+      0 16px 36px -16px rgb(23 23 22 / 0.24),
+      0 0 0 1px rgb(23 23 22 / 0.09);
+  }
+  header.mm-split-header.is-subbar-hidden .header-pill nav {
+    opacity: 0;
+    transform: translate3d(0, -14px, 0) scale(0.985);
+    pointer-events: none;
   }
   .header-pill nav > a,
   .header-pill .site-explore summary {
-    padding: 4px 3px;
-    font-size: 10.5px;
-    gap: 2px;
+    padding: 7px 12px;
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    gap: 5px;
     white-space: nowrap;
+    border-radius: 999px;
   }
   html:lang(zh) .header-pill nav > a,
   html:lang(zh) .header-pill .site-explore summary {
-    padding: 4px 5px;
-    font-size: 11.5px;
-    gap: 3px;
-  }
-  .header-pill .explore-chevron {
-    width: 8px;
-    height: 8px;
-  }
-  .mm-lang-trigger {
-    height: 26px;
-    padding: 0 6px;
-    gap: 2px;
-    font-size: 10px;
-  }
-  html:lang(zh) .mm-lang-trigger {
-    height: 27px;
-    padding: 0 7px;
-    font-size: 11px;
-  }
-  .mm-lang-chev {
-    width: 8px;
-    height: 8px;
-  }
-  .mm-lang-globe {
-    display: none;
-  }
-  .mm-nav-cta {
-    height: 48px;
-    padding: 0 5px 0 7px;
-    border-radius: 13px;
-    gap: 4px;
-    font-size: 11px;
-  }
-  html:lang(zh) .mm-nav-cta {
-    font-size: 12px;
-    padding: 0 6px 0 9px;
+    padding: 7px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
     gap: 5px;
   }
-  .mm-nav-cta .mm-badge-circle {
-    width: 22px;
-    height: 22px;
+  .header-pill .explore-chevron {
+    width: 11px;
+    height: 11px;
   }
 
-  /* Full-width Explore dropdown under the slim mobile header pill */
+  /* Full-width Explore dropdown anchored flush below Row 2 */
   .header-pill .site-explore.mm-mega-explore .explore-menu.mm-mega-panel {
     top: calc(100% + 8px);
+    left: 0;
+    right: 0;
     grid-template-columns: 1fr;
     gap: 0;
     padding: 10px 12px;
@@ -2304,41 +2345,41 @@ html:lang(zh) .contact-page .contact-page-stage h1 {
   }
   .home-editorial .hero-yellow-stage,
   html:lang(zh) .home-editorial .hero-yellow-stage {
-    padding: clamp(96px, 14.5svh, 138px) 6% 0;
+    padding: clamp(134px, 18.2svh, 168px) 6% 0;
   }
   .hero-sky-deco { display: block; }
   .sky-cloud-left {
     display: block;
-    top: 47%;
+    top: 50%;
     left: -8px;
-    width: 124px;
+    width: 122px;
     opacity: 0.94;
   }
   .sky-cloud-right {
     display: block;
-    top: 52%;
+    top: 55%;
     right: -12px;
-    width: 122px;
+    width: 120px;
     opacity: 0.92;
   }
   .sky-sq-1 {
     display: block;
-    top: 48%;
+    top: 51%;
     right: 11%;
-    width: 54px;
+    width: 52px;
   }
   .sky-sq-2 {
     display: block;
-    top: 57%;
+    top: 59%;
     left: 10%;
-    width: 48px;
+    width: 46px;
   }
-  .sky-spark-1 { top: 12.5%; left: 9%; width: 18px; }
-  .sky-spark-2 { top: 14%; right: 10%; width: 16px; }
+  .sky-spark-1 { top: 16.5%; left: 8%; width: 18px; }
+  .sky-spark-2 { top: 17.5%; right: 9%; width: 16px; }
   .sky-dot { display: block; }
-  .sky-dot-1 { top: 45%; right: 24%; width: 10px; height: 10px; }
-  .sky-dot-2 { top: 53%; left: 32%; width: 9px; height: 9px; }
-  .sky-dot-3 { top: 58%; right: 32%; width: 9px; height: 9px; }
+  .sky-dot-1 { top: 48%; right: 24%; width: 10px; height: 10px; }
+  .sky-dot-2 { top: 55%; left: 32%; width: 9px; height: 9px; }
+  .sky-dot-3 { top: 60%; right: 32%; width: 9px; height: 9px; }
   .hero-stage-hills {
     height: 262px;
   }
@@ -2597,16 +2638,16 @@ html:lang(zh) .contact-page .contact-page-stage h1 {
 }
 
 @media (max-width: 375px) {
-  header.mm-split-header { left: 6px; right: 6px; gap: 4px; }
-  .header-pill { padding: 0 4px 0 7px; gap: 2px; }
+  header.mm-split-header { left: 8px; right: 8px; gap: 6px; }
+  .header-pill { padding: 0 8px 0 13px; }
   .header-pill .wordmark.brand-wordmark,
-  html:lang(zh) .header-pill .wordmark.brand-wordmark { font-size: 12.5px; }
-  header.mm-split-header .header-pill nav { gap: 1px; font-size: 10px; }
+  html:lang(zh) .header-pill .wordmark.brand-wordmark { font-size: 18px; }
+  .mm-lang-trigger { height: 32px; padding: 0 9px; font-size: 11.5px; }
+  .mm-nav-cta { padding: 0 7px 0 12px; gap: 7px; font-size: 13px; }
+  .mm-nav-cta .mm-badge-circle { width: 30px; height: 30px; }
+  header.mm-split-header .header-pill nav { padding: 0 6px; }
   .header-pill nav > a,
-  .header-pill .site-explore summary { padding: 4px 2.5px; font-size: 10px; }
-  .mm-lang-trigger { padding: 0 5px; font-size: 9.5px; }
-  .mm-nav-cta { padding: 0 4px 0 6px; gap: 3px; font-size: 10px; }
-  .mm-nav-cta .mm-badge-circle { width: 20px; height: 20px; }
+  .header-pill .site-explore summary { padding: 7px 8px; font-size: 13px; }
 }
 
 /* ==========================================================================
