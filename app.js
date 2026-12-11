@@ -9,7 +9,7 @@ composition?.addEventListener('click', () => {
   composition.dataset.remix = String(compositionIndex);
   if(compositionStatus) compositionStatus.textContent = language !== "en" ? ui(`構圖 ${compositionIndex + 1} / 3`) : `Composition ${compositionIndex + 1} of 3`;
 });
-document.querySelector('#copy-email').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('gaotianjun319@gmail.com');document.querySelector('#copy-status').textContent=language !== 'en' ? ui('電郵地址已複製。') : 'Email copied.';}catch{document.querySelector('#copy-status').textContent=language !== 'en' ? ui('可選取上方電郵地址複製，或點擊開啟郵件應用程式。') : 'Select the email address above to copy it, or click it to open your email app.';}});
+document.querySelector('#copy-email')?.addEventListener('click',async()=>{const st=document.querySelector('#copy-status');try{await navigator.clipboard.writeText('gaotianjun319@gmail.com');if(st)st.textContent=language !== 'en' ? ui('電郵地址已複製。') : 'Email copied.';}catch{if(st)st.textContent=language !== 'en' ? ui('可選取上方電郵地址複製，或點擊開啟郵件應用程式。') : 'Select the email address above to copy it, or click it to open your email app.';}});
 const projects=[
  {tab:'Research platform',short:'Research,\nwith attention.',title:'A clearer view of human attention.',category:'PRODUCT OWNER · FEB—JUN 2026',description:'A client-commissioned survey platform connecting experiment setup, A/B testing, and webcam-calibrated attention tracking in one researcher workflow.',stat:'6 languages',statLabel:'One experiment. A wider range of participants.',color:'var(--red)',ink:'var(--ink)',steps:['Design','Calibrate','Understand'],footer:'EXPERIMENTS / ATTENTION / PRIVACY',meta:'Sydney · Product Owner · Client-commissioned, live product',challenge:'Researchers needed a coherent journey from creating an experiment to collecting usable behavioural and attention data.',contribution:['Owned experiment setup, content configuration, A/B assignment, publication, participation, analysis, and export.','Designed random assignment and six-language delivery, with separate preview and live data and clear participation states.','Translated webcam calibration, click, and gaze data into attention-confidence and calibration-quality metrics. Set a no-video-storage privacy boundary.','Coordinated a team of eight across front-end, back-end, and tracking modules, and contributed to the Next.js/React calibration experience.'],outcome:'Defined completion, required-response, and low-quality-session rules so exported data could be used directly in research analysis.',result:'Research-ready data'},
  {tab:'Flash Man',short:'Real tasks.\nIntelligent agents.',title:'From a simple request to a real delivery.',category:'PRODUCT LEAD · MAR—SEP 2025',description:'A Sydney errand product, built from zero. An AI agent translated natural-language orders into coordinated tasks, with clear boundaries for exceptions and human decisions.',stat:'88–92%',statLabel:'On-time rate across approximately 60–100 trial orders.',color:'var(--yellow)',ink:'var(--ink)',steps:['Intent','Tools','Fulfilment'],footer:'AGENTS / ORCHESTRATION / OPERATIONS',meta:'Sydney · Product Lead · Local errand app',challenge:'Everyday errands contain messy details: substitutions, changed addresses, delays, and incomplete instructions. An agent needed to work within real fulfilment rules.',contribution:['Designed an intent parsing, task decomposition, tool calling, and state update workflow for natural-language ordering and dispatch.','Used the order state machine to define context, task boundaries, and execution rules.','Designed exception detection, failure recovery, and duplicate-execution safeguards.','Required manual confirmation for low-confidence, high-risk, and irreversible actions, and iterated using real orders and exception cases.'],outcome:'Approximately 60–100 trial orders achieved an 88–92% on-time rate, 5–8% cancellation rate, and a complaint rate below 4%. These are pilot results.',result:'60–100 trial orders'},
@@ -354,34 +354,6 @@ const translatedSections = [
  ],
 
  [
-  "#guestbook .eyebrow",
-  "03 — 留言板 & 社交名片"
- ],
- [
-  "#guestbook h2",
-  "留下一句話，<br>或來這裡找我。"
- ],
- [
-  ".guestbook-deck",
-  "不用登入，隨便留個想法、推一首好聽的歌，或者去 Instagram 和 LinkedIn 找我聊聊。"
- ],
- [
-  "#guestbook-write-btn .mm-pill-text",
-  "留個言"
- ],
- [
-  "#contact > .eyebrow",
-  "04 — 聊聊想法"
- ],
- [
-  "#contact h2",
-  "好的開始，<br>來自一次<span>對話。</span>"
- ],
- [
-  "#copy-email",
-  "複製電郵"
- ],
- [
   "footer > p",
   "從人的角度出發。"
  ],
@@ -413,7 +385,8 @@ function applyLanguage(next, persist = true) {
  document.querySelectorAll('[data-language]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.language===language)));
  if(language==='zh-CN') document.querySelector('.photo-label').textContent='别拘着了，';
  document.querySelector('.about-photo img').alt=language==='zh-CN'?'夜晚在悉尼歌剧院旁的高天骏':chinese?'夜晚在悉尼歌劇院旁的高天駿':'Tianjun by the Sydney Opera House at night';
- document.querySelector('#copy-status').textContent='';
+ const copySt = document.querySelector('#copy-status');
+ if(copySt) copySt.textContent='';
  if(compositionStatus) compositionStatus.textContent='';
  composition?.setAttribute('aria-label',chinese?ui('切換幾何構圖'):'Remix the geometric composition');
  document.querySelector('#close-case').textContent=chinese?ui('關閉 ✕'):'Close ✕';

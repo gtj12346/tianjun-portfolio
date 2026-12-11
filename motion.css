@@ -469,6 +469,9 @@ html:lang(zh) .mm-nav-cta {
 .mm-nav-cta:active {
   transform: scale(0.97);
 }
+.mm-nav-cta[aria-current="page"] {
+  background: #f2efe6;
+}
 .mm-nav-cta:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 3px;
@@ -1365,7 +1368,7 @@ html:lang(zh) .hero-replay-btn { font-family: inherit; }
 .paper-sheet #about {
   background: rgb(238 237 232 / 0.84);
   border-radius: 36px;
-  margin: 0 2.5%;
+  margin: 0 2.5% 56px;
 }
 
 /* ==========================================================================
@@ -1717,24 +1720,60 @@ html:lang(zh) .project-stack-card .visual-title {
 .award-line:hover .award-mark b { transform: translate(4px, 3px) rotate(6deg); }
 
 /* ==========================================================================
-   8B. GUESTBOOK & MINDMARKET SOCIAL PILL CARDS (03 — GUESTBOOK & SOCIALS)
+   8B. DEDICATED CONTACT PAGE & MINDMARKET SOCIAL PILL CARDS (/contact/)
    ========================================================================== */
-.guestbook {
-  scroll-margin-top: 96px;
+.contact-page-main {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: clamp(28px, 4.5vh, 52px) 4.5% clamp(68px, 10vh, 110px);
 }
-.mm-social-row {
+.contact-page .contact-page-stage {
+  margin: 0;
+  padding: clamp(56px, 8.5vh, 104px) clamp(32px, 5vw, 76px);
+}
+.contact-page .contact-page-stage h1 {
+  font-family: var(--display-font);
+  font-size: clamp(46px, 6.2vw, 88px);
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+  font-weight: 800;
+  color: var(--paper);
+  margin: 0;
+}
+html:lang(zh) .contact-page .contact-page-stage h1 {
+  font-size: clamp(40px, 5.4vw, 74px);
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+.contact-page .contact-page-stage h1 span {
+  color: var(--yellow);
+}
+.contact-page-deck {
+  max-width: 560px;
+  margin: 24px 0 0;
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.65;
+  color: rgb(248 247 243 / 0.78);
+}
+.contact-social-section {
+  margin-top: clamp(36px, 5vh, 56px);
+}
+.contact-social-eyebrow {
+  margin: 0 0 18px;
+  color: #66665f;
+}
+.contact-social-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  margin: 0 0 36px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
 }
 .mm-pill-card {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 18px;
-  min-height: 82px;
-  padding: 14px 18px 14px 28px;
+  min-height: 88px;
+  padding: 16px 20px 16px 28px;
   border-radius: 18px;
   border: 0;
   background: #fff;
@@ -1747,20 +1786,24 @@ html:lang(zh) .project-stack-card .visual-title {
     transform 0.36s var(--ease-spring),
     box-shadow 0.28s ease;
 }
+.mm-pill-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
 .mm-pill-card .mm-pill-text {
-  font: 500 22px/1.15 var(--display-font);
+  font: 600 22px/1.15 var(--display-font);
   letter-spacing: -0.025em;
   color: var(--ink);
 }
-html:lang(zh) .mm-pill-card .mm-pill-text {
-  font-family: inherit;
-  font-size: 20px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+.mm-pill-sub {
+  font: 500 13px/1.2 'Courier New', monospace;
+  color: #6d6d66;
 }
 .mm-pill-card .mm-badge-circle {
-  width: 50px;
-  height: 50px;
+  width: 52px;
+  height: 52px;
 }
 .mm-pill-card:hover {
   transform: translateY(-4px);
@@ -1770,230 +1813,6 @@ html:lang(zh) .mm-pill-card .mm-pill-text {
 }
 .mm-pill-card:active {
   transform: scale(0.985);
-}
-
-.guestbook-board {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  gap: 24px;
-  align-items: start;
-}
-.guestbook-composer {
-  position: relative;
-  padding: 26px;
-  border-radius: 22px;
-  background: #fff;
-  box-shadow:
-    0 14px 36px -22px rgb(23 23 22 / 0.18),
-    0 0 0 1px rgb(23 23 22 / 0.07);
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  transition: box-shadow 0.35s ease;
-}
-.guestbook-composer.is-highlighted {
-  box-shadow:
-    0 0 0 3px var(--yellow),
-    0 20px 44px -20px rgb(23 23 22 / 0.22);
-}
-.gb-honey {
-  position: absolute;
-  left: -9999px;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-  pointer-events: none;
-}
-.gb-mood-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.gb-mood-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 8px 13px;
-  border-radius: 999px;
-  border: 1px solid rgb(23 23 22 / 0.1);
-  background: var(--paper);
-  color: #4f4f49;
-  font: 600 13px/1 var(--display-font);
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.25s var(--ease-spring);
-}
-html:lang(zh) .gb-mood-btn { font-family: inherit; }
-.gb-mood-btn i {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-.gb-mood-btn:hover {
-  transform: translateY(-1px);
-  color: var(--ink);
-  border-color: rgb(23 23 22 / 0.28);
-}
-.gb-mood-btn.is-active {
-  background: var(--ink);
-  color: #fff;
-  border-color: var(--ink);
-}
-.gb-fields {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-.guestbook-composer input[type="text"],
-.guestbook-composer textarea {
-  width: 100%;
-  padding: 12px 14px;
-  border-radius: 12px;
-  border: 1.5px solid rgb(23 23 22 / 0.1);
-  background: var(--paper);
-  color: var(--ink);
-  font: 500 14px/1.55 inherit;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
-}
-.guestbook-composer textarea {
-  resize: vertical;
-  min-height: 92px;
-}
-.guestbook-composer input[type="text"]:focus,
-.guestbook-composer textarea:focus {
-  outline: none;
-  background: #fff;
-  border-color: var(--ink);
-}
-.gb-composer-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  margin-top: 2px;
-}
-#gb-status {
-  font-size: 13px;
-  line-height: 1.45;
-  color: #555550;
-}
-.gb-mailto-fallback {
-  color: var(--blue);
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.gb-submit-btn {
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  padding: 8px 8px 8px 20px;
-  border-radius: 999px;
-  border: 0;
-  background: var(--ink);
-  color: #fff;
-  font: 700 14px/1 var(--display-font);
-  transition: background-color 0.2s ease, transform 0.35s var(--ease-spring);
-}
-html:lang(zh) .gb-submit-btn { font-family: inherit; }
-.gb-submit-btn .action-circle {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: var(--yellow);
-  color: var(--ink);
-  display: grid;
-  place-items: center;
-  font: 700 15px/1 Arial, sans-serif;
-  transition: transform 0.32s var(--ease-spring), background-color 0.2s ease;
-}
-.gb-submit-btn:hover {
-  background: #2b2b29;
-}
-.gb-submit-btn:hover .action-circle {
-  transform: translateX(3px);
-  background: var(--green);
-  color: #fff;
-}
-.gb-submit-btn:disabled {
-  opacity: 0.6;
-}
-
-.guestbook-wall {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-.gb-note-card {
-  position: relative;
-  padding: 20px 22px;
-  border-radius: 20px;
-  background: #fff;
-  box-shadow:
-    0 12px 30px -20px rgb(23 23 22 / 0.16),
-    0 0 0 1px rgb(23 23 22 / 0.06);
-  animation: gb-card-in 0.42s var(--ease-spring) both;
-}
-.gb-note-card.is-pinned {
-  background: #fff;
-  box-shadow:
-    inset 4px 0 0 var(--gb-accent, var(--yellow)),
-    0 14px 32px -20px rgb(23 23 22 / 0.18),
-    0 0 0 1px rgb(23 23 22 / 0.07);
-}
-@keyframes gb-card-in {
-  from { opacity: 0; transform: translateY(12px) scale(0.98); }
-  to   { opacity: 1; transform: translateY(0) scale(1); }
-}
-.gb-note-head {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-.gb-note-avatar {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: var(--gb-accent, var(--yellow));
-  display: grid;
-  place-items: center;
-  font-size: 17px;
-  flex-shrink: 0;
-}
-.gb-note-meta {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-.gb-note-meta strong {
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--ink);
-}
-.gb-note-meta span {
-  font: 11px/1 'Courier New', monospace;
-  color: #777770;
-}
-.gb-note-badge {
-  margin-left: auto;
-  padding: 5px 10px;
-  border-radius: 999px;
-  background: #f2efe6;
-  color: var(--ink);
-  font: 700 10px/1 'Courier New', monospace;
-  letter-spacing: 0.06em;
-  white-space: nowrap;
-}
-html:lang(zh) .gb-note-badge { font-family: inherit; font-size: 11px; letter-spacing: 0.02em; }
-.gb-note-body {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.68;
-  color: #32322e;
-  white-space: pre-wrap;
-  word-break: break-word;
 }
 
 .footer-socials {
@@ -2106,8 +1925,6 @@ html:lang(zh) .gb-note-badge { font-family: inherit; font-size: 11px; letter-spa
   .sticker-eye, .sticker-remix.composition { display: none; }
   .header-pill { padding: 0 16px; gap: 12px; }
   .mm-nav-cta { padding: 0 10px 0 16px; gap: 10px; font-size: 14px; }
-  .mm-social-row { grid-template-columns: 1fr; }
-  .guestbook-board { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 760px) {
@@ -2119,14 +1936,30 @@ html:lang(zh) .gb-note-badge { font-family: inherit; font-size: 11px; letter-spa
     left: 10px;
     right: 10px;
   }
-  .mm-nav-cta { display: none; }
-  .mm-pill-card { min-height: 70px; padding: 12px 14px 12px 20px; border-radius: 16px; }
-  .mm-pill-card .mm-pill-text { font-size: 18px; }
-  .mm-pill-card .mm-badge-circle { width: 44px; height: 44px; }
-  .guestbook-composer { padding: 18px; border-radius: 18px; }
-  .gb-fields { grid-template-columns: 1fr; }
-  .gb-composer-foot { flex-direction: column; align-items: stretch; }
-  .gb-submit-btn { justify-content: space-between; }
+  .mm-nav-cta {
+    position: fixed;
+    right: 14px;
+    bottom: 16px;
+    height: 50px;
+    padding: 0 8px 0 18px;
+    border-radius: 999px;
+    gap: 10px;
+    font-size: 14px;
+    box-shadow:
+      0 14px 34px -10px rgb(23 23 22 / 0.28),
+      0 0 0 1px rgb(23 23 22 / 0.08);
+  }
+  .mm-nav-cta .mm-badge-circle { width: 36px; height: 36px; }
+  .mm-nav-cta[aria-current="page"] { display: none; }
+  .contact-social-grid { grid-template-columns: 1fr; }
+  .contact-page .contact-page-stage {
+    border-radius: 26px;
+    padding: 44px 24px 48px;
+  }
+  .contact-page .contact-page-stage h1 { font-size: clamp(36px, 10vw, 54px); }
+  .mm-pill-card { min-height: 76px; padding: 14px 16px 14px 22px; border-radius: 16px; }
+  .mm-pill-card .mm-pill-text { font-size: 19px; }
+  .mm-pill-card .mm-badge-circle { width: 46px; height: 46px; }
   .header-pill {
     flex: 1 1 100%;
     height: auto;
@@ -2284,7 +2117,7 @@ html:lang(zh) .gb-note-badge { font-family: inherit; font-size: 11px; letter-spa
   /* Generous breathing room between #about and dark #contact on mobile! */
   .paper-sheet #about {
     border-radius: 24px;
-    margin: 0 3.5%;
+    margin: 0 3.5% 44px;
     padding: 52px 6% 58px !important;
   }
   .paper-sheet #about .about-grid > div {
