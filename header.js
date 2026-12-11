@@ -11,12 +11,12 @@
 
   const projectLinks = [...panel.querySelectorAll('[data-project-nav]')];
   const PREVIEWS = {
-    default: { img: 'assets/photos/tianjun-sydney-small.jpg', pos: '50% 24%', accent: 'var(--yellow)' },
-    attention: { img: 'assets/previews/cs14.jpg', pos: '50% 0%', accent: 'var(--red)' },
-    flash: { img: 'assets/previews/flash-man.jpg', pos: '50% 0%', accent: 'var(--yellow)' },
-    deyan: { vector: true, accent: 'var(--blue)' },
-    raizz: { img: 'assets/previews/raizz.jpg', pos: '50% 0%', accent: 'var(--green)' },
-    fretline: { img: 'assets/previews/fretline.jpg', pos: '50% 0%', accent: '#f18936' }
+    default: { slug: 'explore', pos: '50% 50%', accent: 'var(--yellow)' },
+    attention: { slug: 'attention', pos: '50% 50%', accent: 'var(--red)' },
+    flash: { slug: 'flash', pos: '50% 50%', accent: 'var(--yellow)' },
+    deyan: { slug: 'gis', pos: '50% 50%', accent: 'var(--blue)' },
+    raizz: { slug: 'raizz', pos: '50% 50%', accent: 'var(--green)' },
+    fretline: { slug: 'fretline', pos: '50% 50%', accent: '#f18936' }
   };
 
   // Upgrade native <summary> with crisp centered chevron SVG (MindMarket pill style)
@@ -38,10 +38,10 @@
   previewCard.href = '/tianjun-portfolio/#work';
   previewCard.innerHTML = `
     <div class="mm-mega-media">
-      <img class="mm-mega-img" alt="" decoding="async">
-      <div class="mm-mega-gis" hidden aria-hidden="true">
-        <svg viewBox="0 0 360 240"><g fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.4"><path d="M-10 190 Q80 120 160 150 T370 88"/><path d="M-10 158 Q90 82 180 118 T370 50"/><path d="M-10 220 Q110 162 200 186 T370 142"/><circle cx="180" cy="120" r="92" stroke-dasharray="5 6"/><circle cx="180" cy="120" r="56"/><circle cx="180" cy="120" r="22"/></g><line x1="180" y1="12" x2="180" y2="228" stroke="rgba(255,255,255,0.2)"/><line x1="24" y1="120" x2="336" y2="120" stroke="rgba(255,255,255,0.2)"/><circle cx="180" cy="120" r="8" fill="#f6cb38"/><circle cx="116" cy="92" r="5.5" fill="#ed4332"/><circle cx="248" cy="144" r="5.5" fill="#32986a"/></svg>
-      </div>
+      <picture>
+        <source class="mm-mega-source" type="image/avif">
+        <img class="mm-mega-img" alt="" decoding="async">
+      </picture>
     </div>
     <div class="mm-mega-caption">
       <span class="mm-mega-title">Explore</span>
@@ -57,15 +57,10 @@
     linksCol.append(link);
   });
 
-  const viewAllLink = document.createElement('a');
-  viewAllLink.className = 'mm-mega-all';
-  viewAllLink.href = '/tianjun-portfolio/#work';
-  linksCol.append(viewAllLink);
-
   panel.replaceChildren(previewCard, linksCol);
 
+  const previewSource = previewCard.querySelector('.mm-mega-source');
   const previewImg = previewCard.querySelector('.mm-mega-img');
-  const previewGis = previewCard.querySelector('.mm-mega-gis');
   const previewTitle = previewCard.querySelector('.mm-mega-title');
   let activeKey = 'default';
   let mediaHydrated = false;
@@ -93,22 +88,15 @@
     if (!mediaHydrated && !forceLoad) return;
     mediaHydrated = true;
 
-    if (spec.vector) {
-      previewImg.hidden = true;
-      previewGis.hidden = false;
-      previewCard.classList.add('is-vector');
-    } else {
-      previewGis.hidden = true;
-      previewImg.hidden = false;
-      previewCard.classList.remove('is-vector');
-      const nextSrc = asset(spec.img);
-      if (previewImg.dataset.src !== nextSrc) {
-        previewImg.dataset.src = nextSrc;
-        previewImg.classList.add('is-swapping');
-        previewImg.src = nextSrc;
-        previewImg.style.objectPosition = spec.pos || '50% 0%';
-        requestAnimationFrame(() => previewImg.classList.remove('is-swapping'));
-      }
+    const nextAvif = asset(`assets/menu/${spec.slug}.avif`);
+    const nextJpg = asset(`assets/menu/${spec.slug}.jpg`);
+    if (previewImg.dataset.slug !== spec.slug) {
+      previewImg.dataset.slug = spec.slug;
+      previewImg.classList.add('is-swapping');
+      previewSource.srcset = nextAvif;
+      previewImg.src = nextJpg;
+      previewImg.style.objectPosition = spec.pos || '50% 50%';
+      requestAnimationFrame(() => previewImg.classList.remove('is-swapping'));
     }
   }
 
@@ -120,7 +108,6 @@
   function language() {
     const { english, locale } = getLocale();
     labelText.textContent = english ? 'Explore' : '探索';
-    viewAllLink.textContent = localizedText('View all projects', '查看全部作品');
     projectLinks.forEach(link => {
       const names = {
         attention: english ? 'Attention research platform' : '社交媒體實驗與注意力分析平台',
@@ -208,9 +195,6 @@
     link.addEventListener('focus', activate);
     link.addEventListener('click', () => setOpen(false));
   });
-  viewAllLink.addEventListener('pointerenter', () => setPreview('default', true));
-  viewAllLink.addEventListener('focus', () => setPreview('default', true));
-  viewAllLink.addEventListener('click', () => setOpen(false));
   previewCard.addEventListener('click', () => setOpen(false));
 
   document.addEventListener('click', event => {
