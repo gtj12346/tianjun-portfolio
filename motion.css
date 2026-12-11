@@ -1371,6 +1371,9 @@ html:lang(zh) .opener-pill-cta { font-family: inherit; }
   background: var(--green);
   color: #fff;
 }
+.opener-contact-cta {
+  display: none;
+}
 
 .hero-replay-btn {
   display: inline-flex;
@@ -1984,6 +1987,10 @@ html:lang(zh) .contact-page .contact-page-stage h1 {
 .footer-socials a:hover {
   color: var(--blue);
 }
+.footer-socials .footer-contact-link {
+  font-weight: 700;
+  color: var(--ink);
+}
 
 /* Bold Dark-Ink Rounded Contact Stage (MindMarket-style strong chapter contrast!) */
 .contact-stage {
@@ -2270,31 +2277,38 @@ html:lang(zh) .contact-page .contact-page-stage h1 {
     height: 9px;
   }
 
-  /* Detached floating Contact side orb (not occupying top bar width!) */
+  /* Zero floating overlay on mobile: Contact lives cleanly inside homepage opener actions & sitewide footer */
   .mm-nav-cta,
   html:lang(zh) .mm-nav-cta {
-    position: fixed;
-    right: 12px;
-    bottom: 26%;
-    width: 54px;
-    height: 54px;
-    padding: 4px;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    gap: 0;
+    display: none !important;
+  }
+  .opener-pill-cta {
+    padding: 8px 8px 8px 18px;
+    gap: 12px;
+  }
+  .opener-contact-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 8px 8px 18px;
+    border-radius: 14px;
     background: #fff;
-    box-shadow:
-      0 14px 30px -10px rgb(23 23 22 / 0.3),
-      0 0 0 1px rgb(23 23 22 / 0.08);
-    z-index: 36;
+    color: var(--ink);
+    border: 1px solid rgb(23 23 22 / 0.1);
+    box-shadow: 0 8px 24px -12px rgb(23 23 22 / 0.18);
+    font: 700 14px/1 var(--display-font);
+    transition: transform 0.35s var(--ease-spring), border-color 0.2s ease;
   }
-  .mm-nav-cta .mm-nav-cta-label {
-    display: none;
+  html:lang(zh) .opener-contact-cta {
+    font-family: inherit;
+    letter-spacing: 0.02em;
   }
-  .mm-nav-cta .mm-badge-circle {
-    width: 46px;
-    height: 46px;
+  .opener-contact-cta:active {
+    transform: scale(0.97);
+  }
+  .opener-contact-cta .mm-badge-circle {
+    width: 34px;
+    height: 34px;
   }
 
   /* Full-width Explore dropdown anchored flush below the 58px header pill */
@@ -2632,8 +2646,6 @@ html:lang(zh) .contact-page .contact-page-stage h1 {
   html:lang(zh) .header-pill nav > a,
   html:lang(zh) .header-pill .site-explore summary { padding: 6px 6px; font-size: 13.5px; }
   .mm-lang-trigger { height: 32px; padding: 0 8px; font-size: 11px; }
-  .mm-nav-cta, html:lang(zh) .mm-nav-cta { right: 10px; width: 50px; height: 50px; }
-  .mm-nav-cta .mm-badge-circle { width: 42px; height: 42px; }
 }
 
 /* ==========================================================================

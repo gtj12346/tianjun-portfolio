@@ -136,10 +136,28 @@
     else navCta.removeAttribute('aria-current');
 
     const ctaLabel = navCta.querySelector('.mm-nav-cta-label');
+    const openerContactLabel = document.querySelector('.opener-contact-label');
+
+    // Sitewide footer Contact entry (clean 0-overlay mobile & desktop access right alongside Instagram · LinkedIn)
+    let footerContactLink = document.querySelector('.footer-socials .footer-contact-link');
+    const footerSocials = document.querySelector('footer .footer-socials');
+    if (footerSocials && !footerContactLink && !isContactPage) {
+      footerContactLink = document.createElement('a');
+      footerContactLink.className = 'footer-contact-link';
+      footerContactLink.href = contactHref;
+      footerContactLink.textContent = 'Contact';
+      const sep = document.createElement('span');
+      sep.setAttribute('aria-hidden', 'true');
+      sep.textContent = '·';
+      footerSocials.prepend(footerContactLink, sep);
+    }
+
     const syncNavCta = () => {
       const l = document.documentElement.lang || 'en';
       const txt = l === 'zh-Hans' ? '联络' : l.startsWith('zh') ? '聯絡' : 'Contact';
       if (ctaLabel) ctaLabel.textContent = txt;
+      if (openerContactLabel) openerContactLabel.textContent = txt;
+      if (footerContactLink) footerContactLink.textContent = txt;
       navCta.setAttribute('aria-label', txt);
     };
     syncNavCta();
