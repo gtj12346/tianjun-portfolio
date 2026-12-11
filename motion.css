@@ -2174,145 +2174,130 @@ html:lang(zh) .contact-page .contact-page-stage h1 {
 @media (max-width: 760px) {
   :root { --stack-base-top: 76px; }
 
-  body.has-floating-nav-offset { padding-top: 128px; }
+  body.has-floating-nav-offset { padding-top: 84px; }
   header.mm-split-header {
     top: 10px;
     left: 10px;
     right: 10px;
-    gap: 8px;
+    gap: 0;
   }
 
-  /* Two-tier thick MindMarket-style mobile navbar:
-     Row 1 (56px): [ Galaxy ●    🌐 EN ⌄ ]  [ Contact 😊 ]
-     Row 2 (46px): [ Explore ⌄    Journal    AI Token Usage ] (bold, airy, auto-tucks on scroll down) */
+  /* Full-width single-row thick 58px mobile header:
+     [ Galaxy ●    Explore ⌄    Journal    AI Usage    EN ⌄ ]
+     + floating cobalt-blue Contact smiling-face orb docked on right side edge! */
   .header-pill {
-    position: static;
-    flex: 1;
-    min-width: 0;
-    height: 56px;
-    padding: 0 10px 0 16px;
-    border-radius: 15px;
-    background: rgb(255 255 255 / 0.97);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-  }
-  .header-pill .wordmark.brand-wordmark,
-  html:lang(zh) .header-pill .wordmark.brand-wordmark {
-    font-size: 20px;
-    font-weight: 800;
-    letter-spacing: -0.025em;
-    gap: 5px;
-    flex-shrink: 0;
-  }
-  .header-pill .logo-dot {
-    width: 9px;
-    height: 9px;
-    margin-bottom: 4px;
-  }
-  .mm-lang-dropdown {
     position: relative;
-    z-index: 20;
-  }
-  .mm-lang-trigger {
-    height: 34px;
-    padding: 0 11px;
-    gap: 5px;
-    font-size: 12px;
-    font-weight: 700;
-  }
-  .mm-lang-globe {
-    display: inline-block;
-    width: 13px;
-    height: 13px;
-  }
-  .mm-lang-chev {
-    width: 10px;
-    height: 10px;
-  }
-  .mm-nav-cta {
-    height: 56px;
-    padding: 0 8px 0 15px;
-    border-radius: 15px;
-    gap: 9px;
-    font-size: 14px;
-    font-weight: 700;
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    height: 58px;
+    padding: 0 10px 0 14px;
+    border-radius: 16px;
     background: rgb(255 255 255 / 0.97);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-  html:lang(zh) .mm-nav-cta {
-    font-size: 14.5px;
-    font-weight: 700;
-    padding: 0 8px 0 16px;
-    gap: 9px;
-  }
-  .mm-nav-cta .mm-badge-circle {
-    width: 32px;
-    height: 32px;
-  }
-
-  /* Row 2: Full-width detached bold nav bar spanning cleanly under Row 1 + Contact */
-  header.mm-split-header .header-pill nav {
-    position: absolute;
-    top: calc(100% + 7px);
-    left: 0;
-    right: 0;
-    height: 46px;
-    padding: 0 10px;
-    border-radius: 14px;
-    background: rgb(255 255 255 / 0.97);
-    box-shadow:
-      0 12px 30px -16px rgb(23 23 22 / 0.18),
-      0 0 0 1px rgb(23 23 22 / 0.07);
     display: flex;
-    flex-wrap: nowrap;
     align-items: center;
     justify-content: space-between;
     gap: 6px;
-    row-gap: 0;
+  }
+  .header-pill .wordmark.brand-wordmark,
+  html:lang(zh) .header-pill .wordmark.brand-wordmark {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .header-pill .logo-dot {
+    width: 7.5px;
+    height: 7.5px;
+    margin-bottom: 3.5px;
+  }
+  header.mm-split-header .header-pill nav {
+    flex: 1;
     min-width: 0;
-    z-index: 2;
-    pointer-events: auto;
-    transition: transform 0.34s var(--ease-expo), opacity 0.24s ease;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-evenly;
+    gap: 4px;
+    row-gap: 0;
+    font-size: 13.5px;
   }
-  header.mm-split-header.is-scrolled .header-pill nav {
-    box-shadow:
-      0 16px 36px -16px rgb(23 23 22 / 0.24),
-      0 0 0 1px rgb(23 23 22 / 0.09);
-  }
-  header.mm-split-header.is-subbar-hidden .header-pill nav {
-    opacity: 0;
-    transform: translate3d(0, -14px, 0) scale(0.985);
-    pointer-events: none;
+  html:lang(zh) header.mm-split-header .header-pill nav {
+    gap: 6px;
+    font-size: 14px;
+    letter-spacing: 0.015em;
   }
   .header-pill nav > a,
   .header-pill .site-explore summary {
-    padding: 7px 12px;
+    padding: 7px 6px;
     font-size: 13.5px;
     font-weight: 700;
-    letter-spacing: -0.01em;
-    gap: 5px;
+    letter-spacing: -0.015em;
+    gap: 4px;
     white-space: nowrap;
     border-radius: 999px;
   }
   html:lang(zh) .header-pill nav > a,
   html:lang(zh) .header-pill .site-explore summary {
-    padding: 7px 14px;
+    padding: 7px 8px;
     font-size: 14px;
     font-weight: 700;
-    letter-spacing: 0.02em;
-    gap: 5px;
+    letter-spacing: 0.015em;
+    gap: 4px;
   }
   .header-pill .explore-chevron {
-    width: 11px;
-    height: 11px;
+    width: 10px;
+    height: 10px;
+  }
+  .mm-lang-dropdown {
+    position: relative;
+    flex-shrink: 0;
+    z-index: 20;
+  }
+  .mm-lang-trigger {
+    height: 34px;
+    padding: 0 9px;
+    gap: 3px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .mm-lang-globe {
+    display: none;
+  }
+  .mm-lang-chev {
+    width: 9px;
+    height: 9px;
   }
 
-  /* Full-width Explore dropdown anchored flush below Row 2 */
+  /* Detached floating Contact side orb (not occupying top bar width!) */
+  .mm-nav-cta,
+  html:lang(zh) .mm-nav-cta {
+    position: fixed;
+    right: 12px;
+    bottom: 26%;
+    width: 54px;
+    height: 54px;
+    padding: 4px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    gap: 0;
+    background: #fff;
+    box-shadow:
+      0 14px 30px -10px rgb(23 23 22 / 0.3),
+      0 0 0 1px rgb(23 23 22 / 0.08);
+    z-index: 36;
+  }
+  .mm-nav-cta .mm-nav-cta-label {
+    display: none;
+  }
+  .mm-nav-cta .mm-badge-circle {
+    width: 46px;
+    height: 46px;
+  }
+
+  /* Full-width Explore dropdown anchored flush below the 58px header pill */
   .header-pill .site-explore.mm-mega-explore .explore-menu.mm-mega-panel {
     top: calc(100% + 8px);
     left: 0;
@@ -2345,41 +2330,41 @@ html:lang(zh) .contact-page .contact-page-stage h1 {
   }
   .home-editorial .hero-yellow-stage,
   html:lang(zh) .home-editorial .hero-yellow-stage {
-    padding: clamp(134px, 18.2svh, 168px) 6% 0;
+    padding: clamp(104px, 15.2svh, 146px) 6% 0;
   }
   .hero-sky-deco { display: block; }
   .sky-cloud-left {
     display: block;
-    top: 50%;
+    top: 47%;
     left: -8px;
     width: 122px;
     opacity: 0.94;
   }
   .sky-cloud-right {
     display: block;
-    top: 55%;
+    top: 52%;
     right: -12px;
     width: 120px;
     opacity: 0.92;
   }
   .sky-sq-1 {
     display: block;
-    top: 51%;
+    top: 48%;
     right: 11%;
     width: 52px;
   }
   .sky-sq-2 {
     display: block;
-    top: 59%;
+    top: 57%;
     left: 10%;
     width: 46px;
   }
-  .sky-spark-1 { top: 16.5%; left: 8%; width: 18px; }
-  .sky-spark-2 { top: 17.5%; right: 9%; width: 16px; }
+  .sky-spark-1 { top: 13.5%; left: 8%; width: 18px; }
+  .sky-spark-2 { top: 14.5%; right: 9%; width: 16px; }
   .sky-dot { display: block; }
-  .sky-dot-1 { top: 48%; right: 24%; width: 10px; height: 10px; }
-  .sky-dot-2 { top: 55%; left: 32%; width: 9px; height: 9px; }
-  .sky-dot-3 { top: 60%; right: 32%; width: 9px; height: 9px; }
+  .sky-dot-1 { top: 45%; right: 24%; width: 10px; height: 10px; }
+  .sky-dot-2 { top: 53%; left: 32%; width: 9px; height: 9px; }
+  .sky-dot-3 { top: 58%; right: 32%; width: 9px; height: 9px; }
   .hero-stage-hills {
     height: 262px;
   }
@@ -2638,16 +2623,17 @@ html:lang(zh) .contact-page .contact-page-stage h1 {
 }
 
 @media (max-width: 375px) {
-  header.mm-split-header { left: 8px; right: 8px; gap: 6px; }
-  .header-pill { padding: 0 8px 0 13px; }
+  header.mm-split-header { left: 8px; right: 8px; }
+  .header-pill { padding: 0 8px 0 12px; gap: 4px; }
   .header-pill .wordmark.brand-wordmark,
-  html:lang(zh) .header-pill .wordmark.brand-wordmark { font-size: 18px; }
-  .mm-lang-trigger { height: 32px; padding: 0 9px; font-size: 11.5px; }
-  .mm-nav-cta { padding: 0 7px 0 12px; gap: 7px; font-size: 13px; }
-  .mm-nav-cta .mm-badge-circle { width: 30px; height: 30px; }
-  header.mm-split-header .header-pill nav { padding: 0 6px; }
+  html:lang(zh) .header-pill .wordmark.brand-wordmark { font-size: 15.5px; }
   .header-pill nav > a,
-  .header-pill .site-explore summary { padding: 7px 8px; font-size: 13px; }
+  .header-pill .site-explore summary { padding: 6px 4px; font-size: 12.5px; }
+  html:lang(zh) .header-pill nav > a,
+  html:lang(zh) .header-pill .site-explore summary { padding: 6px 6px; font-size: 13.5px; }
+  .mm-lang-trigger { height: 32px; padding: 0 8px; font-size: 11px; }
+  .mm-nav-cta, html:lang(zh) .mm-nav-cta { right: 10px; width: 50px; height: 50px; }
+  .mm-nav-cta .mm-badge-circle { width: 42px; height: 42px; }
 }
 
 /* ==========================================================================
