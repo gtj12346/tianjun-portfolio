@@ -144,6 +144,7 @@ header.mm-split-header {
 }
 
 .header-pill {
+  position: relative;
   flex: 1;
   min-width: 0;
   height: 64px;
@@ -180,8 +181,247 @@ html:lang(zh) .header-pill .wordmark.brand-wordmark {
 }
 .header-pill nav {
   justify-self: end;
+  gap: 4px;
   font-size: 14px;
   font-weight: 500;
+}
+html:lang(zh) .header-pill nav {
+  gap: 4px;
+  letter-spacing: 0.02em;
+}
+.header-pill nav > a,
+.header-pill .site-explore summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  color: var(--ink);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.header-pill nav > a:after {
+  display: none;
+}
+.header-pill nav > a:hover,
+.header-pill nav > a:focus-visible,
+.header-pill nav > a[aria-current="page"],
+.header-pill .site-explore summary:hover,
+.header-pill .site-explore summary:focus-visible,
+.header-pill .site-explore summary[aria-expanded="true"],
+.header-pill .site-explore.is-open summary {
+  background: #f2efe6;
+  color: var(--ink);
+}
+.header-pill .site-explore summary:after {
+  display: none !important;
+}
+.explore-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 12px;
+  color: rgb(23 23 22 / 0.72);
+  transition: transform 0.26s var(--ease-expo);
+}
+.header-pill .site-explore summary[aria-expanded="true"] .explore-chevron,
+.header-pill .site-explore.is-open .explore-chevron {
+  transform: rotate(180deg);
+}
+
+/* MindMarket Full-Width Detached 2-Column Mega Menu (100% aligned with .header-pill!) */
+.header-pill .site-explore.mm-mega-explore {
+  position: static;
+}
+.header-pill .site-explore:not([open]) .explore-menu {
+  display: none !important;
+}
+.header-pill .site-explore.mm-mega-explore .explore-menu.mm-mega-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  right: 0;
+  width: auto;
+  max-width: none;
+  display: grid;
+  grid-template-columns: minmax(260px, 34%) 1fr;
+  align-items: start;
+  gap: clamp(28px, 4vw, 56px);
+  padding: 20px 26px 20px 20px;
+  border-radius: 18px;
+  background: #fff;
+  border: 0;
+  box-shadow:
+    0 26px 64px -22px rgb(23 23 22 / 0.24),
+    0 0 0 1px rgb(23 23 22 / 0.07);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  transform-origin: top center;
+  z-index: 40;
+}
+/* Invisible hover bridge spanning the 10px seam between header pill and mega menu */
+.header-pill .site-explore.mm-mega-explore .explore-menu.mm-mega-panel:before {
+  content: '';
+  position: absolute;
+  top: -16px;
+  left: 0;
+  right: 0;
+  height: 18px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.mm-mega-preview {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3.1;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #171716;
+  padding: 0 !important;
+  box-shadow: none !important;
+  isolation: isolate;
+}
+.mm-mega-preview:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(18 18 17 / 0.72) 0%, rgb(18 18 17 / 0.14) 46%, transparent 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+.mm-mega-media {
+  position: absolute;
+  inset: 0;
+}
+.mm-mega-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 24%;
+  transition: transform 0.55s var(--ease-expo), opacity 0.22s ease;
+}
+.mm-mega-img.is-swapping {
+  opacity: 0.35;
+}
+.mm-mega-preview:hover .mm-mega-img {
+  transform: scale(1.045);
+}
+.mm-mega-gis {
+  position: absolute;
+  inset: 0;
+  background: #132559;
+  display: grid;
+  place-items: center;
+}
+.mm-mega-gis[hidden] {
+  display: none;
+}
+.mm-mega-gis svg {
+  width: 100%;
+  height: 100%;
+}
+.mm-mega-caption {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 14px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.mm-mega-title {
+  color: #fff;
+  font: 700 17px/1.25 var(--display-font);
+  letter-spacing: -0.02em;
+  text-shadow: 0 1px 10px rgb(0 0 0 / 0.35);
+}
+html:lang(zh) .mm-mega-title {
+  font-family: inherit;
+  font-size: 16px;
+}
+.mm-mega-arrow {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  font: 700 15px/1 Arial, sans-serif;
+  flex-shrink: 0;
+  transition: transform 0.35s var(--ease-spring), background-color 0.2s ease;
+}
+.mm-mega-preview:hover .mm-mega-arrow {
+  transform: translateX(3px) scale(1.06);
+  background: var(--yellow);
+}
+.mm-mega-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 8px 0;
+}
+.header-pill .mm-mega-panel .mm-mega-links a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  margin-left: -14px;
+  border-radius: 12px;
+  font: 500 17px/1.4 var(--display-font);
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  background: transparent;
+  box-shadow: none;
+  transition: background-color 0.18s ease, transform 0.26s var(--ease-spring), color 0.18s ease;
+}
+html:lang(zh) .header-pill .mm-mega-panel .mm-mega-links a {
+  font-family: inherit;
+  font-size: 16px;
+  letter-spacing: 0.01em;
+}
+.header-pill .mm-mega-panel .mm-mega-links a[data-project-nav]:before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--project-accent, var(--red));
+  opacity: 0.38;
+  transform: scale(0.85);
+  flex-shrink: 0;
+  transition: opacity 0.18s ease, transform 0.26s var(--ease-spring);
+}
+.header-pill .mm-mega-panel .mm-mega-links a:hover,
+.header-pill .mm-mega-panel .mm-mega-links a:focus-visible,
+.header-pill .mm-mega-panel .mm-mega-links a[aria-current="page"] {
+  background: #f2efe6;
+  color: var(--ink);
+  transform: translateX(4px);
+}
+.header-pill .mm-mega-panel .mm-mega-links a[data-project-nav]:hover:before,
+.header-pill .mm-mega-panel .mm-mega-links a[data-project-nav]:focus-visible:before,
+.header-pill .mm-mega-panel .mm-mega-links a[data-project-nav][aria-current="page"]:before {
+  opacity: 1;
+  transform: scale(1.18);
+}
+.header-pill .mm-mega-panel .mm-mega-links a.mm-mega-all {
+  margin-top: 8px;
+  color: #5d5d56;
+  font-size: 15px;
+  font-weight: 600;
+}
+.header-pill .mm-mega-panel .mm-mega-links a.mm-mega-all:hover {
+  color: var(--ink);
 }
 
 /* Detached Right CTA Pill: "呼叫小高 [Avatar]" (MindMarket Get a quote style!) */
@@ -1621,7 +1861,38 @@ html:lang(zh) .project-stack-card .visual-title {
     grid-row: 2;
     justify-self: stretch;
     justify-content: space-between;
+    gap: 4px;
     font-size: 13px;
+  }
+  .header-pill nav > a,
+  .header-pill .site-explore summary {
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+  .header-pill .site-explore.mm-mega-explore .explore-menu.mm-mega-panel {
+    top: calc(100% + 8px);
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 10px 12px;
+    border-radius: 16px;
+  }
+  .mm-mega-preview {
+    display: none !important;
+  }
+  .mm-mega-links {
+    width: 100%;
+    padding: 2px 0;
+    gap: 2px;
+  }
+  .header-pill .mm-mega-panel .mm-mega-links a {
+    width: 100%;
+    margin-left: 0;
+    padding: 11px 12px;
+    font-size: 15px;
+  }
+  .header-pill .mm-mega-panel .mm-mega-links a:hover,
+  .header-pill .mm-mega-panel .mm-mega-links a[aria-current="page"] {
+    transform: none;
   }
 
   /* Rich, balanced mobile Hero with zero awkward empty yellow void + clickable Guitar Tianjun! */
