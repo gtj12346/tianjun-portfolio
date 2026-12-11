@@ -508,6 +508,12 @@ html:lang(zh) .mm-nav-cta {
   transform: scale(1.09) rotate(-7deg);
 }
 
+/* Mobile-only MindMarket slim navbar controls (hidden on desktop) */
+.mm-mobile-actions,
+.mm-mobile-drawer {
+  display: none;
+}
+
 /* ==========================================================================
    3. EXACT MINDMARKET 1 -> 2 -> 3 STICKY HERO CURTAIN + FOREGROUND CAST
    ========================================================================== */
@@ -2032,145 +2038,253 @@ html:lang(zh) .contact-page .contact-page-stage h1 {
 }
 
 @media (max-width: 760px) {
-  :root { --stack-base-top: 96px; }
+  :root { --stack-base-top: 84px; }
 
-  body.has-floating-nav-offset { padding-top: 116px; }
+  body.has-floating-nav-offset { padding-top: 82px; }
   header.mm-split-header {
     top: 10px;
-    left: 10px;
-    right: 10px;
+    left: 12px;
+    right: 12px;
   }
   .mm-nav-cta {
-    position: fixed;
-    right: 14px;
-    bottom: 16px;
-    height: 48px;
-    padding: 0 7px 0 16px;
-    border-radius: 999px;
-    gap: 10px;
-    font-size: 14px;
-    z-index: 38;
-    box-shadow:
-      0 14px 34px -10px rgb(23 23 22 / 0.28),
-      0 0 0 1px rgb(23 23 22 / 0.08);
+    display: none !important;
   }
-  .mm-nav-cta .mm-badge-circle { width: 35px; height: 35px; }
-  .mm-nav-cta[aria-current="page"] { display: none; }
 
+  /* Slim 56px single-row MindMarket mobile header bar! */
   .header-pill {
     flex: 1 1 100%;
-    height: auto;
-    padding: 10px 14px 9px;
-    border-radius: 16px;
-    grid-template-columns: 1fr auto;
-    gap: 8px 10px;
-  }
-  .header-pill nav {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    justify-self: stretch;
+    height: 56px;
+    padding: 0 9px 0 16px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
     justify-content: space-between;
-    gap: 4px;
-    padding-top: 7px;
-    border-top: 1px solid rgb(23 23 22 / 0.06);
-    font-size: 13px;
+    gap: 10px;
   }
-  .header-pill nav > a,
-  .header-pill .site-explore summary {
-    padding: 6px 10px;
-    font-size: 13px;
+  .header-pill .wordmark.brand-wordmark,
+  html:lang(zh) .header-pill .wordmark.brand-wordmark {
+    font-size: 21px;
   }
-  .header-pill .site-explore.mm-mega-explore .explore-menu.mm-mega-panel {
-    top: calc(100% + 8px);
-    grid-template-columns: 1fr;
-    gap: 0;
-    padding: 10px 12px;
-    border-radius: 16px;
+  .header-pill nav,
+  .header-pill .language-switch {
+    display: none !important;
   }
-  .mm-mega-preview { display: none !important; }
-  .mm-mega-links {
-    width: 100%;
-    padding: 2px 0;
-    gap: 2px;
+  .mm-mobile-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
   }
-  .header-pill .mm-mega-panel .mm-mega-links a {
-    width: 100%;
-    margin-left: 0;
-    padding: 11px 12px;
-    font-size: 15px;
+  .mm-mob-lang {
+    height: 36px;
+    padding: 0 11px;
+    border-radius: 10px;
+    border: 1px solid rgb(23 23 22 / 0.1);
+    background: transparent;
+    color: var(--ink);
+    font: 700 12px/1 var(--display-font);
+    letter-spacing: 0.01em;
+    transition: background-color 0.18s ease, transform 0.2s ease;
   }
-  .header-pill .mm-mega-panel .mm-mega-links a:hover,
-  .header-pill .mm-mega-panel .mm-mega-links a[aria-current="page"] {
-    transform: none;
+  .mm-mob-lang:active {
+    background: #f2efe6;
+    transform: scale(0.95);
+  }
+  .mm-mob-contact {
+    height: 36px;
+    padding: 0 13px;
+    border-radius: 10px;
+    background: #f2efe6;
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    font: 600 13px/1 var(--display-font);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+  html:lang(zh) .mm-mob-contact {
+    font-family: inherit;
+    font-weight: 600;
+  }
+  .mm-mob-contact[aria-current="page"] {
+    background: var(--yellow);
+  }
+  .mm-mob-contact:active {
+    transform: scale(0.96);
+  }
+  .mm-mob-burger {
+    position: relative;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 0;
+    background: var(--green);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 0;
+    transition: transform 0.25s var(--ease-spring), background-color 0.2s ease;
+  }
+  .mm-mob-burger i {
+    display: block;
+    width: 15px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--ink);
+    transition: transform 0.26s var(--ease-expo);
+  }
+  .mm-mob-burger.is-open {
+    background: var(--ink);
+  }
+  .mm-mob-burger.is-open i {
+    background: #fff;
+  }
+  .mm-mob-burger.is-open i:first-child {
+    transform: translateY(3.5px) rotate(45deg);
+  }
+  .mm-mob-burger.is-open i:last-child {
+    transform: translateY(-3.5px) rotate(-45deg);
   }
 
-  /* Balanced, clean mobile Hero with zero awkward empty yellow void & zero bubble clipping */
+  /* Detached full-width MindMarket white mobile menu drawer */
+  .mm-mobile-drawer {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    right: 0;
+    padding: 16px;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow:
+      0 24px 54px -18px rgb(23 23 22 / 0.26),
+      0 0 0 1px rgb(23 23 22 / 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    z-index: 42;
+    animation: mm-drawer-in 0.24s var(--ease-expo) both;
+  }
+  .mm-mobile-drawer[hidden] {
+    display: none !important;
+  }
+  @keyframes mm-drawer-in {
+    from { opacity: 0; transform: translateY(-8px) scale(0.985); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .mm-mob-heading {
+    margin: 0 0 6px 8px;
+    font: 700 10px/1 'Courier New', monospace;
+    letter-spacing: 0.12em;
+    color: #777770;
+  }
+  html:lang(zh) .mm-mob-heading {
+    font-family: inherit;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+  }
+  .mm-mob-projects,
+  .mm-mob-pages {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .mm-mob-projects a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 10px;
+    border-radius: 11px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .mm-mob-projects a i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--dot-color, var(--red));
+    flex-shrink: 0;
+  }
+  .mm-mob-projects a[aria-current="page"],
+  .mm-mob-pages a[aria-current="page"] {
+    background: #f2efe6;
+    font-weight: 700;
+  }
+  .mm-mob-pages {
+    padding-top: 10px;
+    border-top: 1px solid rgb(23 23 22 / 0.08);
+  }
+  .mm-mob-pages a {
+    display: block;
+    padding: 10px 10px;
+    border-radius: 11px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .mm-mob-lang-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    padding-top: 10px;
+    border-top: 1px solid rgb(23 23 22 / 0.08);
+  }
+  .mm-mob-lang-bar button {
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid rgb(23 23 22 / 0.1);
+    background: var(--paper);
+    color: #555550;
+    font: 700 13px/1 inherit;
+  }
+  .mm-mob-lang-bar button[aria-pressed="true"] {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+  }
+
+  /* Exact MindMarket clean 100svh mobile first screen: calm yellow sky + centered headline + bottom cast; scroll reveals warm paper sheet OVER characters with 0 overlap! */
   .hero-curtain-wrap {
-    --hero-stage-h: clamp(540px, 88svh, 700px);
+    --hero-stage-h: 100svh;
   }
   .home-editorial .hero-yellow-stage,
   html:lang(zh) .home-editorial .hero-yellow-stage {
-    padding: 122px 6% 0;
+    padding: clamp(132px, 21svh, 190px) 7% 0;
   }
-  .sky-cloud-left {
-    display: block;
-    top: 39%;
-    left: -12px;
-    width: 118px;
-    opacity: 0.88;
-  }
-  .sky-cloud-right {
-    display: block;
-    top: 44%;
-    right: -14px;
-    width: 114px;
-    opacity: 0.85;
-  }
-  .sky-sq-1 {
-    display: block;
-    top: 37%;
-    right: 14%;
-    width: 52px;
-  }
-  .sky-sq-2 {
-    display: block;
-    top: 48%;
-    left: 12%;
-    width: 48px;
-  }
-  .sky-dot { display: block; }
-  .sky-dot-1 { top: 34%; right: 26%; width: 10px; height: 10px; }
-  .sky-dot-2 { top: 43%; left: 26%; width: 9px; height: 9px; }
+  .hero-sky-deco { display: none; }
 
-  .home-editorial .hero-copy h1 { font-size: clamp(44px, 12.2vw, 64px); }
-  html:lang(zh) .home-editorial .hero-copy h1 { font-size: clamp(42px, 11.4vw, 60px); }
+  .home-editorial .hero-copy h1 { font-size: clamp(44px, 12.6vw, 64px); }
+  html:lang(zh) .home-editorial .hero-copy h1 { font-size: clamp(42px, 11.6vw, 60px); }
   .home-editorial .hero-copy .intro,
   html:lang(zh) .home-editorial .hero-copy .intro {
-    font-size: 14px;
-    margin-top: 12px;
+    font-size: 15px;
+    margin-top: 16px;
   }
 
   .hero-foreground-scene {
-    padding: 0 3% 20px;
+    padding: 0 3% max(14px, env(safe-area-inset-bottom));
+    z-index: 2;
+  }
+  .paper-sheet-opener {
+    z-index: 4;
   }
   .scene-cast {
     grid-template-columns: 1.38fr 0.82fr;
     align-items: end;
     justify-items: center;
     gap: 6px;
-    transform: translate3d(0, calc(var(--hero-p, 0) * -24px), 0);
+    transform: translate3d(0, calc(var(--hero-p, 0) * -20px), 0);
   }
   .scene-coding { display: none; }
   .scene-singing { display: flex; }
-  .scene-singing .scene-tag {
-    font-size: 9px;
-    padding: 4px 8px;
-    margin-bottom: 4px;
-  }
-  .scene-singing .scene-sprite { width: 100px; }
+  .scene-singing .scene-tag { display: none; }
+  .scene-singing .scene-sprite { width: 104px; }
   .scene-notes {
-    top: 14px;
-    right: 4%;
+    top: -4px;
+    right: 6%;
     font-size: 15px;
   }
   .hero-polaroid.sticker-photo {
@@ -2231,9 +2345,13 @@ html:lang(zh) .contact-page .contact-page-stage h1 {
 
   .paper-sheet-intro { padding: 0 5.5% 14px; }
   .paper-sheet .hero-bottom {
+    flex-wrap: wrap;
     padding: 14px 0 6px;
     font-size: 10px;
-    gap: 10px;
+    gap: 6px 14px;
+  }
+  .paper-sheet .hero-bottom > span:nth-child(2) {
+    white-space: nowrap;
   }
 
   /* Clean non-overlapping Selected Work cards on mobile */
@@ -2366,10 +2484,10 @@ html:lang(zh) .contact-page .contact-page-stage h1 {
     transform: rotate(0deg);
   }
 
-  /* Mobile Footer: clean 2-row rhythm + breathing room above floating Contact pill */
+  /* Clean mobile Footer (no floating bottom-right button anymore!) */
   footer {
     margin: 0 5.5%;
-    padding: 26px 0 86px;
+    padding: 26px 0 36px;
     gap: 14px 18px;
     flex-wrap: wrap;
     align-items: center;

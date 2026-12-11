@@ -151,6 +151,148 @@
     if (!isHome) {
       document.body.classList.add('has-floating-nav-offset');
     }
+
+    initMobileNav(header.querySelector('.header-pill'), contactHref, isContactPage);
+  }
+
+  /* ========================================================================
+     2A. SLIM MINDMARKET-STYLE 56px MOBILE NAVBAR + DRAWER (<= 760px, SITEWIDE)
+     ======================================================================== */
+  function initMobileNav(pill, contactHref, isContactPage) {
+    if (!pill || pill.querySelector('.mm-mobile-actions')) return;
+
+    const actions = document.createElement('div');
+    actions.className = 'mm-mobile-actions';
+    actions.innerHTML = `
+      <button type="button" class="mm-mob-lang" aria-label="Switch language">EN</button>
+      <a class="mm-mob-contact" href="${contactHref}">Contact</a>
+      <button type="button" class="mm-mob-burger" aria-expanded="false" aria-label="Menu"><i></i><i></i></button>
+    `;
+
+    const drawer = document.createElement('div');
+    drawer.className = 'mm-mobile-drawer';
+    drawer.hidden = true;
+    drawer.innerHTML = `
+      <div class="mm-mob-section">
+        <p class="mm-mob-heading"></p>
+        <div class="mm-mob-projects"></div>
+      </div>
+      <div class="mm-mob-pages"></div>
+      <div class="mm-mob-lang-bar" role="group" aria-label="Language">
+        <button type="button" data-mob-lang="en">EN</button>
+        <button type="button" data-mob-lang="zh-CN">简中</button>
+        <button type="button" data-mob-lang="zh">繁中</button>
+      </div>
+    `;
+
+    pill.append(actions, drawer);
+
+    const langBtn = actions.querySelector('.mm-mob-lang');
+    const contactLink = actions.querySelector('.mm-mob-contact');
+    const burgerBtn = actions.querySelector('.mm-mob-burger');
+    const headingEl = drawer.querySelector('.mm-mob-heading');
+    const projectsHost = drawer.querySelector('.mm-mob-projects');
+    const pagesHost = drawer.querySelector('.mm-mob-pages');
+    const drawerLangBtns = [...drawer.querySelectorAll('[data-mob-lang]')];
+
+    if (isContactPage) contactLink.setAttribute('aria-current', 'page');
+
+    const getLocaleCode = () => {
+      const l = document.documentElement.lang || 'en';
+      if (l === 'zh-Hans') return 'zh-CN';
+      if (l.startsWith('zh')) return 'zh';
+      return 'en';
+    };
+
+    const triggerRealLang = code => {
+      const realBtn = pill.querySelector(`.language-switch button[data-language="${code}"]`);
+      if (realBtn) realBtn.click();
+    };
+
+    langBtn.addEventListener('click', () => {
+      const order = ['en', 'zh-CN', 'zh'];
+      const cur = getLocaleCode();
+      const next = order[(order.indexOf(cur) + 1) % order.length];
+      triggerRealLang(next);
+    });
+
+    drawerLangBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        triggerRealLang(btn.dataset.mobLang);
+      });
+    });
+
+    const ACCENTS = {
+      attention: 'var(--red)',
+      flash: 'var(--yellow)',
+      deyan: 'var(--blue)',
+      raizz: 'var(--green)',
+      fretline: '#f18936'
+    };
+
+    function syncMobileMenu() {
+      const code = getLocaleCode();
+      langBtn.textContent = code === 'zh-CN' ? '简中' : code === 'zh' ? '繁中' : 'EN';
+      contactLink.textContent = code === 'zh-CN' ? '联络' : code === 'zh' ? '聯絡' : 'Contact';
+      headingEl.textContent = code === 'en' ? 'EXPLORE' : '探索作品';
+      drawerLangBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mobLang === code)));
+
+      // Mirror live localized links from desktop <nav> so all 9 pages stay 100% synced!
+      projectsHost.replaceChildren();
+      pill.querySelectorAll('.site-explore a[data-project-nav]').forEach(src => {
+        const a = document.createElement('a');
+        a.href = src.getAttribute('href');
+        a.style.setProperty('--dot-color', ACCENTS[src.dataset.projectNav] || 'var(--red)');
+        if (src.getAttribute('aria-current') === 'page') a.setAttribute('aria-current', 'page');
+        const dot = document.createElement('i');
+        dot.setAttribute('aria-hidden', 'true');
+        const span = document.createElement('span');
+        span.textContent = src.textContent;
+        a.append(dot, span);
+        a.addEventListener('click', () => setDrawer(false));
+        projectsHost.append(a);
+      });
+
+      pagesHost.replaceChildren();
+      pill.querySelectorAll('nav > a').forEach(src => {
+        const a = document.createElement('a');
+        a.href = src.getAttribute('href');
+        a.textContent = src.textContent;
+        if (src.getAttribute('aria-current') === 'page') a.setAttribute('aria-current', 'page');
+        a.addEventListener('click', () => setDrawer(false));
+        pagesHost.append(a);
+      });
+    }
+
+    let open = false;
+    function setDrawer(next) {
+      if (open === next) return;
+      open = next;
+      burgerBtn.setAttribute('aria-expanded', String(open));
+      burgerBtn.classList.toggle('is-open', open);
+      drawer.hidden = !open;
+      if (open) syncMobileMenu();
+    }
+
+    burgerBtn.addEventListener('click', event => {
+      event.stopPropagation();
+      setDrawer(!open);
+    });
+    document.addEventListener('click', event => {
+      if (open && !pill.contains(event.target)) setDrawer(false);
+    });
+    document.addEventListener('keydown', event => {
+      if (open && event.key === 'Escape') {
+        setDrawer(false);
+        burgerBtn.focus();
+      }
+    });
+
+    syncMobileMenu();
+    new MutationObserver(() => requestAnimationFrame(syncMobileMenu)).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['lang']
+    });
   }
 
   initSplitHeader();
