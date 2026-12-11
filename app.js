@@ -354,8 +354,24 @@ const translatedSections = [
  ],
 
  [
+  "#guestbook .eyebrow",
+  "03 — 留言板 & 社交名片"
+ ],
+ [
+  "#guestbook h2",
+  "留下一句話，<br>或來這裡找我。"
+ ],
+ [
+  ".guestbook-deck",
+  "不用登入，隨便留個想法、推一首好聽的歌，或者去 Instagram 和 LinkedIn 找我聊聊。"
+ ],
+ [
+  "#guestbook-write-btn .mm-pill-text",
+  "留個言"
+ ],
+ [
   "#contact > .eyebrow",
-  "03 — 聊聊想法"
+  "04 — 聊聊想法"
  ],
  [
   "#contact h2",

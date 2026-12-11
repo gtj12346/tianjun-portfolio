@@ -104,17 +104,52 @@
     return new URL(relPath, script ? script.src : location.href).href;
   }
 
-  function initSplitHeader() {
-    if (!header || header.classList.contains('mm-split-header')) return;
-    header.classList.add('mm-split-header');
+  const NAV_FACE_SVG = '<svg viewBox="0 0 48 48"><path d="M-2 17 C2 2, 20 -1, 24 9 C28 -1, 46 2, 50 17 C41 15, 31 14, 24 10 C17 14, 7 15, -2 17 Z" fill="#1e1e1d"/><path d="M15.5 22.5 Q18.5 18.8 21.5 22.5 M26.5 22.5 Q29.5 18.8 32.5 22.5" fill="none" stroke="#1e1e1d" stroke-width="2.4" stroke-linecap="round"/><path d="M14.5 29.2 C14.5 25.2, 33.5 25.2, 33.5 29.2 C33.5 36.2, 14.5 36.2, 14.5 29.2 Z" fill="#1e1e1d"/><path d="M16.4 28.5 C19.2 26.8, 28.8 26.8, 31.6 28.5 L31.2 30.4 L16.8 30.4 Z" fill="#ffffff"/><ellipse cx="24" cy="34.4" rx="5.2" ry="2.2" fill="#ed4332"/></svg>';
 
-    // Wrap existing brand + nav + language switch inside one clean crisp white floating card
-    const pill = document.createElement('div');
-    pill.className = 'header-pill';
-    while (header.firstChild) {
-      pill.append(header.firstChild);
+  function initSplitHeader() {
+    if (!header) return;
+    if (!header.classList.contains('mm-split-header')) {
+      header.classList.add('mm-split-header');
+      const pill = document.createElement('div');
+      pill.className = 'header-pill';
+      while (header.firstChild) {
+        pill.append(header.firstChild);
+      }
+      header.append(pill);
     }
-    header.append(pill);
+
+    // Detached MindMarket-style right CTA pill ("Say hi / 留个言" + flat blue face badge) across ALL pages!
+    let navCta = header.querySelector('.mm-nav-cta');
+    if (!navCta) {
+      navCta = document.createElement('a');
+      navCta.className = 'mm-nav-cta';
+      navCta.href = isHome ? '#guestbook' : `${CONFIG.basePath}#guestbook`;
+      navCta.innerHTML = `<span class="mm-nav-cta-label">Say hi</span><span class="mm-badge-circle mm-badge-face" aria-hidden="true">${NAV_FACE_SVG}</span>`;
+      header.append(navCta);
+    }
+
+    const ctaLabel = navCta.querySelector('.mm-nav-cta-label');
+    const syncNavCta = () => {
+      const l = document.documentElement.lang || 'en';
+      const txt = l === 'zh-Hans' ? '留个言' : l.startsWith('zh') ? '留個言' : 'Say hi';
+      if (ctaLabel) ctaLabel.textContent = txt;
+      navCta.setAttribute('aria-label', txt);
+    };
+    syncNavCta();
+    new MutationObserver(syncNavCta).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['lang']
+    });
+
+    if (isHome) {
+      navCta.addEventListener('click', event => {
+        const gb = document.querySelector('#guestbook');
+        if (!gb) return;
+        event.preventDefault();
+        gb.scrollIntoView({ behavior: isReduced() ? 'auto' : 'smooth', block: 'start' });
+        window.dispatchEvent(new CustomEvent('galaxy:focus-guestbook'));
+      });
+    }
 
     if (!isHome) {
       document.body.classList.add('has-floating-nav-offset');
@@ -514,7 +549,8 @@
     const yWorkEnd = getRelY('#work .project-footnote', 0.5) ?? yWork + 950;
     const yAbout = getRelY('#about .about-opening', 0.35) ?? yWorkEnd + 280;
     const yAboutEnd = getRelY('#about', 0.92) ?? yAbout + 520;
-    const yContact = getRelY('#contact', 0.25) ?? Math.min(height - 160, yAboutEnd + 220);
+    const yGuestbook = getRelY('#guestbook', 0.25) ?? yAboutEnd + 160;
+    const yContact = getRelY('#contact', 0.25) ?? Math.min(height - 160, yGuestbook + 260);
 
     let d = '';
     let milestones = [];
@@ -526,6 +562,7 @@
         { x, y: yStart, color: 'var(--red)', shape: 'circle', r: 6 },
         { x, y: yWork, color: 'var(--yellow)', shape: 'square', r: 6 },
         { x, y: yAbout, color: 'var(--blue)', shape: 'circle', r: 6 },
+        { x, y: yGuestbook, color: '#f18936', shape: 'circle', r: 6 },
         { x, y: yContact, color: 'var(--green)', shape: 'circle', r: 6 }
       ];
     } else {
@@ -539,7 +576,8 @@
         `L ${rightX} ${yWorkEnd - 80}`,
         `C ${rightX} ${yWorkEnd + 110}, ${leftX} ${yWorkEnd + 40}, ${leftX} ${yAbout}`,
         `L ${leftX} ${yAboutEnd - 70}`,
-        `C ${leftX} ${yAboutEnd + 120}, ${midX} ${yContact - 100}, ${midX} ${yContact}`
+        `C ${leftX} ${yAboutEnd + 90}, ${rightX} ${yGuestbook - 80}, ${rightX} ${yGuestbook}`,
+        `C ${rightX} ${yGuestbook + 140}, ${midX} ${yContact - 100}, ${midX} ${yContact}`
       ].join(' ');
 
       milestones = [
@@ -547,6 +585,7 @@
         { x: rightX, y: yWork, color: 'var(--yellow)', shape: 'square', r: 10 },
         { x: rightX, y: yWorkEnd - 80, color: '#f18936', shape: 'circle', r: 9 },
         { x: leftX, y: yAbout, color: 'var(--blue)', shape: 'ring', r: 11 },
+        { x: rightX, y: yGuestbook, color: '#f18936', shape: 'square', r: 9 },
         { x: midX, y: yContact, color: 'var(--green)', shape: 'circle', r: 11 }
       ];
     }
@@ -854,6 +893,9 @@
       '.about-copy > *',
       '.about-photo',
       '.about-grid > div',
+      '.guestbook-heading > *',
+      '.mm-social-row',
+      '.guestbook-board',
       '.contact > *',
       '.journal-intro > *',
       '.journal-toolbar',
@@ -1007,11 +1049,300 @@
   }
 
   /* ========================================================================
+     8B. GUESTBOOK WALL (Zero-Login Instant Post + Email Relay + Lazy JSON)
+     ======================================================================== */
+  function initGuestbook() {
+    const section = document.querySelector('#guestbook');
+    const form = document.querySelector('#guestbook-form');
+    const wall = document.querySelector('#guestbook-wall');
+    if (!section || !form || !wall) return;
+
+    const LOCAL_KEY = 'galaxy-guestbook-local-v1';
+    const MOOD_COLORS = { hi: '#f6cb38', drink: '#ed4332', idea: '#2456df', music: '#32986a' };
+    const COPY = {
+      en: {
+        namePh: 'Your name (optional)',
+        contactPh: 'Instagram / email (optional)',
+        msgPh: 'Write something nice, ask a question, or recommend a track…',
+        submit: 'Post note',
+        sending: 'Sending…',
+        anon: 'A curious visitor',
+        justPosted: 'JUST POSTED',
+        emptyErr: 'Write a short message first!',
+        sentOk: 'Posted on your wall & sent straight to Tianjun\'s inbox ✉️',
+        sentLocal: 'Saved on your wall! Network blocked relay — ',
+        mailtoLabel: 'send via email ↗',
+        moods: { hi: 'Say hi 👋', drink: 'Grab a drink 🍺', idea: 'Cool idea 💡', music: 'Song rec 🎸' }
+      },
+      'zh-Hans': {
+        namePh: '你的昵称（选填）',
+        contactPh: '你的 Ins / 邮箱（选填）',
+        msgPh: '写点什么都可以，打个招呼、问个问题，或者推一首好听的歌…',
+        submit: '发送留言',
+        sending: '发送中…',
+        anon: '路过的朋友',
+        justPosted: '刚刚贴上墙',
+        emptyErr: '先写一句留言再发送吧！',
+        sentOk: '已贴上留言墙，并同步发送到天骏邮箱啦 ✉️',
+        sentLocal: '已贴在你的留言墙！当前网络未直连邮局 — ',
+        mailtoLabel: '点此用邮件发送 ↗',
+        moods: { hi: '打招呼 👋', drink: '来一杯 🍺', idea: '聊点子 💡', music: '推首歌 🎸' }
+      },
+      'zh-Hant': {
+        namePh: '你的暱稱（選填）',
+        contactPh: '你的 Ins / 電郵（選填）',
+        msgPh: '寫點什麼都可以，打個招呼、問個問題，或者推一首好聽的歌…',
+        submit: '發送留言',
+        sending: '發送中…',
+        anon: '路過的朋友',
+        justPosted: '剛剛貼上牆',
+        emptyErr: '先寫一句留言再發送吧！',
+        sentOk: '已貼上留言牆，並同步發送到天駿信箱啦 ✉️',
+        sentLocal: '已貼在你的留言牆！當前網路未直連郵局 — ',
+        mailtoLabel: '點此用電郵發送 ↗',
+        moods: { hi: '打招呼 👋', drink: '來一杯 🍺', idea: '聊點子 💡', music: '推首歌 🎸' }
+      }
+    };
+
+    const getLangKey = () => {
+      const l = document.documentElement.lang || 'en';
+      if (l === 'zh-Hans') return 'zh-Hans';
+      if (l.startsWith('zh')) return 'zh-Hant';
+      return 'en';
+    };
+    const t = () => COPY[getLangKey()] || COPY.en;
+    const pickLocalized = val => {
+      if (typeof val === 'string') return val;
+      if (!val || typeof val !== 'object') return '';
+      const l = getLangKey();
+      return val[l === 'zh-Hans' ? 'zh-CN' : l === 'zh-Hant' ? 'zh' : 'en'] || val.en || '';
+    };
+
+    const nameInput = form.querySelector('#gb-name');
+    const contactInput = form.querySelector('#gb-contact');
+    const msgInput = form.querySelector('#gb-message');
+    const statusEl = form.querySelector('#gb-status');
+    const submitBtn = form.querySelector('#gb-submit');
+    const submitLabel = form.querySelector('.gb-submit-label');
+    const moodBtns = [...form.querySelectorAll('.gb-mood-btn')];
+    const writeBtn = document.querySelector('#guestbook-write-btn');
+
+    let activeMood = 'hi';
+    let remoteNotes = [];
+    let loaded = false;
+
+    function readLocalNotes() {
+      try {
+        const raw = localStorage.getItem(LOCAL_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+    function saveLocalNotes(list) {
+      try {
+        localStorage.setItem(LOCAL_KEY, JSON.stringify(list.slice(0, 12)));
+      } catch {}
+    }
+
+    function syncCopy() {
+      const c = t();
+      nameInput.placeholder = c.namePh;
+      contactInput.placeholder = c.contactPh;
+      msgInput.placeholder = c.msgPh;
+      submitLabel.textContent = c.submit;
+      moodBtns.forEach(btn => {
+        const span = btn.querySelector('[data-gb-mood]');
+        if (span && c.moods[btn.dataset.mood]) span.textContent = c.moods[btn.dataset.mood];
+      });
+      if (loaded) renderWall();
+    }
+
+    function renderWall() {
+      const c = t();
+      const locals = readLocalNotes();
+      const all = [...locals, ...remoteNotes];
+      wall.replaceChildren();
+      for (const note of all) {
+        const card = document.createElement('article');
+        card.className = `gb-note-card${note.pinned ? ' is-pinned' : ''}${note.local ? ' is-local' : ''}`;
+        const accent = note.color || MOOD_COLORS[note.mood] || '#f6cb38';
+        card.style.setProperty('--gb-accent', accent);
+
+        const head = document.createElement('div');
+        head.className = 'gb-note-head';
+
+        const dot = document.createElement('span');
+        dot.className = 'gb-note-avatar';
+        dot.setAttribute('aria-hidden', 'true');
+        const moodEmoji = note.mood === 'drink' ? '🍺' : note.mood === 'idea' ? '💡' : note.mood === 'music' ? '🎸' : '👋';
+        dot.textContent = moodEmoji;
+
+        const meta = document.createElement('div');
+        meta.className = 'gb-note-meta';
+        const authorEl = document.createElement('strong');
+        authorEl.textContent = pickLocalized(note.author) || c.anon;
+        const dateEl = document.createElement('span');
+        dateEl.textContent = note.date || '';
+        meta.append(authorEl, dateEl);
+
+        head.append(dot, meta);
+        const tagText = note.local ? c.justPosted : pickLocalized(note.tag);
+        if (tagText) {
+          const badge = document.createElement('span');
+          badge.className = 'gb-note-badge';
+          badge.textContent = tagText;
+          head.append(badge);
+        }
+
+        const body = document.createElement('p');
+        body.className = 'gb-note-body';
+        body.textContent = pickLocalized(note.message);
+
+        card.append(head, body);
+        wall.append(card);
+      }
+    }
+
+    function loadNotes() {
+      if (loaded) return;
+      loaded = true;
+      renderWall();
+      fetch(motionAssetUrl('assets/data/guestbook.json'), { cache: 'no-cache' })
+        .then(r => (r.ok ? r.json() : []))
+        .then(data => {
+          if (Array.isArray(data)) {
+            remoteNotes = data;
+            renderWall();
+            rebuildJourneyPath();
+          }
+        })
+        .catch(() => {});
+    }
+
+    moodBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeMood = btn.dataset.mood || 'hi';
+        moodBtns.forEach(b => {
+          const on = b === btn;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-pressed', String(on));
+        });
+      });
+    });
+
+    function focusComposer() {
+      loadNotes();
+      form.classList.remove('is-highlighted');
+      void form.offsetWidth;
+      form.classList.add('is-highlighted');
+      setTimeout(() => form.classList.remove('is-highlighted'), 900);
+      msgInput.focus({ preventScroll: true });
+    }
+
+    writeBtn?.addEventListener('click', () => {
+      form.scrollIntoView({ behavior: isReduced() ? 'auto' : 'smooth', block: 'center' });
+      focusComposer();
+    });
+    window.addEventListener('galaxy:focus-guestbook', focusComposer);
+
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      const c = t();
+      if (form.querySelector('.gb-honey')?.value) return;
+
+      const message = msgInput.value.trim();
+      if (!message) {
+        statusEl.textContent = c.emptyErr;
+        msgInput.focus();
+        return;
+      }
+
+      const author = nameInput.value.trim() || c.anon;
+      const contact = contactInput.value.trim();
+      const today = new Date().toISOString().slice(0, 10);
+      const entry = {
+        id: `local-${Date.now()}`,
+        local: true,
+        mood: activeMood,
+        color: MOOD_COLORS[activeMood] || '#f6cb38',
+        date: today,
+        author,
+        message
+      };
+
+      const locals = [entry, ...readLocalNotes()];
+      saveLocalNotes(locals);
+      loadNotes();
+      renderWall();
+      rebuildJourneyPath();
+
+      submitBtn.disabled = true;
+      submitLabel.textContent = c.sending;
+      statusEl.textContent = '';
+
+      try {
+        const res = await fetch('https://formsubmit.co/ajax/gaotianjun319@gmail.com', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            _subject: `[Galaxy Guestbook] New note from ${author}`,
+            _template: 'table',
+            name: author,
+            mood: activeMood,
+            contact: contact || '(none)',
+            message
+          })
+        });
+        if (!res.ok) throw new Error('relay');
+        statusEl.textContent = c.sentOk;
+      } catch {
+        statusEl.textContent = '';
+        statusEl.append(document.createTextNode(c.sentLocal));
+        const mailLink = document.createElement('a');
+        mailLink.className = 'gb-mailto-fallback';
+        mailLink.href = `mailto:gaotianjun319@gmail.com?subject=${encodeURIComponent(`[Galaxy Guestbook] Note from ${author}`)}&body=${encodeURIComponent(`${message}\n\n— ${author}${contact ? ` (${contact})` : ''}`)}`;
+        mailLink.textContent = c.mailtoLabel;
+        statusEl.append(mailLink);
+      } finally {
+        msgInput.value = '';
+        submitBtn.disabled = false;
+        submitLabel.textContent = t().submit;
+      }
+    });
+
+    syncCopy();
+    new MutationObserver(syncCopy).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['lang']
+    });
+
+    // Lazy-load guestbook JSON only when user scrolls near #guestbook (0 KB on initial open!)
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(entries => {
+        if (entries.some(e => e.isIntersecting)) {
+          loadNotes();
+          io.disconnect();
+        }
+      }, { rootMargin: '280px 0px' });
+      io.observe(section);
+    } else {
+      loadNotes();
+    }
+
+    if (location.hash === '#guestbook') {
+      loadNotes();
+    }
+  }
+
+  /* ========================================================================
      BOOT & EVENT HOOKS
      ======================================================================== */
   initPageTransitions();
   triggerHeroEnter();
   initHeroPlayfulness();
+  initGuestbook();
   setupJourneyPath();
   bindStackCards();
   annotateRevealTargets();

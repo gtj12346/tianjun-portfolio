@@ -165,8 +165,8 @@ header.mm-split-header {
   transition: box-shadow 0.3s ease, background-color 0.3s ease;
 }
 header.mm-split-header.is-scrolled .header-pill,
-header.mm-split-header.is-scrolled .call-tianjun-btn {
-  background: rgb(255 255 255 / 0.92);
+header.mm-split-header.is-scrolled .mm-nav-cta {
+  background: rgb(255 255 255 / 0.94);
   box-shadow:
     0 16px 38px -16px rgb(23 23 22 / 0.24),
     0 0 0 1px rgb(23 23 22 / 0.09);
@@ -428,110 +428,81 @@ html:lang(zh) .header-pill .mm-mega-panel .mm-mega-links a {
   color: var(--ink);
 }
 
-/* Detached Right CTA Pill: "呼叫小高 [Avatar]" (MindMarket Get a quote style!) */
-.call-tianjun-btn {
+/* Detached Right CTA Pill: MindMarket "Get a quote [Face]" Exact Aesthetic! */
+.mm-nav-cta {
   flex-shrink: 0;
   height: 64px;
-  padding: 0 12px 0 22px;
+  padding: 0 12px 0 24px;
   border-radius: 15px;
-  border: 0;
   background: rgb(255 255 255 / 0.96);
   color: var(--ink);
   display: inline-flex;
   align-items: center;
-  gap: 13px;
-  font: 700 14px/1 var(--display-font);
-  letter-spacing: -0.01em;
+  gap: 16px;
+  font: 600 15px/1 var(--display-font);
+  letter-spacing: -0.015em;
   box-shadow:
     0 12px 32px -16px rgb(23 23 22 / 0.18),
     0 0 0 1px rgb(23 23 22 / 0.07);
   -webkit-backdrop-filter: blur(18px) saturate(1.15);
   backdrop-filter: blur(18px) saturate(1.15);
   pointer-events: auto;
-  cursor: pointer;
+  white-space: nowrap;
   transition:
     transform 0.36s var(--ease-spring),
-    background-color 0.25s ease,
-    box-shadow 0.3s ease;
+    background-color 0.22s ease,
+    box-shadow 0.28s ease;
 }
-html:lang(zh) .call-tianjun-btn {
+html:lang(zh) .mm-nav-cta {
   font-family: inherit;
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.03em;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
 }
-.call-tianjun-btn:hover {
-  transform: translateY(-2px) scale(1.025);
+.mm-nav-cta:hover {
+  transform: translateY(-2px);
   background: #fff;
   box-shadow:
-    0 18px 36px -14px rgb(23 23 22 / 0.26),
-    0 0 0 1.5px var(--ink);
+    0 18px 38px -16px rgb(23 23 22 / 0.24),
+    0 0 0 1px rgb(23 23 22 / 0.12);
 }
-.call-tianjun-btn:active {
+.mm-nav-cta:active {
   transform: scale(0.97);
 }
-.call-tianjun-btn:focus-visible {
+.mm-nav-cta:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 3px;
 }
-.call-tianjun-btn.is-catching {
-  animation: call-btn-catch 0.5s var(--ease-spring) both;
-}
-@keyframes call-btn-catch {
-  0%   { transform: scale(1); }
-  32%  { transform: scale(1.1, 0.88) rotate(-2deg); background: var(--yellow); }
-  68%  { transform: scale(0.96, 1.05) rotate(1deg); }
-  100% { transform: scale(1); }
-}
 
-.call-tianjun-avatar {
+/* Shared MindMarket Flat High-Saturation Circular Badges (Zero external image requests!) */
+.mm-badge-circle {
   position: relative;
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
-  background: var(--blue);
-  border: 2px solid var(--ink);
   overflow: hidden;
-  display: block;
-  flex-shrink: 0;
-  transition: transform 0.38s var(--ease-spring), background-color 0.25s ease;
-}
-.call-tianjun-btn:hover .call-tianjun-avatar {
-  transform: scale(1.09) rotate(-6deg);
-}
-/* Exact full-head framing inside 44x44 circle (companion.webp is 360x540, head occupies y=2%..49%) */
-.call-tianjun-avatar img {
-  position: absolute;
-  left: 50%;
-  top: 2px;
-  width: 118%;
-  height: auto;
-  max-width: none;
-  transform: translateX(-50%);
-  transition: opacity 0.22s ease, transform 0.35s var(--ease-spring);
-}
-.call-avatar-empty {
-  position: absolute;
-  inset: 0;
   display: grid;
   place-items: center;
-  font: 700 17px/1 Arial, sans-serif;
-  color: var(--ink);
-  opacity: 0;
-  transform: scale(0.6);
-  transition: opacity 0.22s ease, transform 0.32s var(--ease-spring);
+  flex-shrink: 0;
+  transition: transform 0.38s var(--ease-spring);
 }
-.call-tianjun-btn.is-pet-out .call-tianjun-avatar {
-  background: var(--yellow);
-  border-style: dashed;
+.mm-badge-face {
+  background: #2b83ff;
 }
-.call-tianjun-btn.is-pet-out .call-tianjun-avatar img {
-  opacity: 0;
-  transform: translateX(-50%) translateY(-18%) scale(0.6);
+.mm-badge-face svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
-.call-tianjun-btn.is-pet-out .call-avatar-empty {
-  opacity: 1;
-  transform: scale(1);
+.mm-badge-ig {
+  background: var(--red);
+}
+.mm-badge-li {
+  background: var(--blue);
+}
+.mm-nav-cta:hover .mm-badge-circle,
+.mm-pill-card:hover .mm-badge-circle {
+  transform: scale(1.09) rotate(-7deg);
 }
 
 /* ==========================================================================
@@ -1745,6 +1716,300 @@ html:lang(zh) .project-stack-card .visual-title {
 .award-line:hover .award-mark i { transform: translate(-4px, -4px) scale(1.08); }
 .award-line:hover .award-mark b { transform: translate(4px, 3px) rotate(6deg); }
 
+/* ==========================================================================
+   8B. GUESTBOOK & MINDMARKET SOCIAL PILL CARDS (03 — GUESTBOOK & SOCIALS)
+   ========================================================================== */
+.guestbook {
+  scroll-margin-top: 96px;
+}
+.mm-social-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0 0 36px;
+}
+.mm-pill-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 82px;
+  padding: 14px 18px 14px 28px;
+  border-radius: 18px;
+  border: 0;
+  background: #fff;
+  color: var(--ink);
+  text-align: left;
+  box-shadow:
+    0 12px 30px -18px rgb(23 23 22 / 0.16),
+    0 0 0 1px rgb(23 23 22 / 0.06);
+  transition:
+    transform 0.36s var(--ease-spring),
+    box-shadow 0.28s ease;
+}
+.mm-pill-card .mm-pill-text {
+  font: 500 22px/1.15 var(--display-font);
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+html:lang(zh) .mm-pill-card .mm-pill-text {
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.mm-pill-card .mm-badge-circle {
+  width: 50px;
+  height: 50px;
+}
+.mm-pill-card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 22px 42px -20px rgb(23 23 22 / 0.22),
+    0 0 0 1px rgb(23 23 22 / 0.12);
+}
+.mm-pill-card:active {
+  transform: scale(0.985);
+}
+
+.guestbook-board {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.guestbook-composer {
+  position: relative;
+  padding: 26px;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow:
+    0 14px 36px -22px rgb(23 23 22 / 0.18),
+    0 0 0 1px rgb(23 23 22 / 0.07);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: box-shadow 0.35s ease;
+}
+.guestbook-composer.is-highlighted {
+  box-shadow:
+    0 0 0 3px var(--yellow),
+    0 20px 44px -20px rgb(23 23 22 / 0.22);
+}
+.gb-honey {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.gb-mood-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.gb-mood-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  border: 1px solid rgb(23 23 22 / 0.1);
+  background: var(--paper);
+  color: #4f4f49;
+  font: 600 13px/1 var(--display-font);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.25s var(--ease-spring);
+}
+html:lang(zh) .gb-mood-btn { font-family: inherit; }
+.gb-mood-btn i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.gb-mood-btn:hover {
+  transform: translateY(-1px);
+  color: var(--ink);
+  border-color: rgb(23 23 22 / 0.28);
+}
+.gb-mood-btn.is-active {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+.gb-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.guestbook-composer input[type="text"],
+.guestbook-composer textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1.5px solid rgb(23 23 22 / 0.1);
+  background: var(--paper);
+  color: var(--ink);
+  font: 500 14px/1.55 inherit;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.guestbook-composer textarea {
+  resize: vertical;
+  min-height: 92px;
+}
+.guestbook-composer input[type="text"]:focus,
+.guestbook-composer textarea:focus {
+  outline: none;
+  background: #fff;
+  border-color: var(--ink);
+}
+.gb-composer-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 2px;
+}
+#gb-status {
+  font-size: 13px;
+  line-height: 1.45;
+  color: #555550;
+}
+.gb-mailto-fallback {
+  color: var(--blue);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.gb-submit-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 8px 8px 20px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--ink);
+  color: #fff;
+  font: 700 14px/1 var(--display-font);
+  transition: background-color 0.2s ease, transform 0.35s var(--ease-spring);
+}
+html:lang(zh) .gb-submit-btn { font-family: inherit; }
+.gb-submit-btn .action-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--yellow);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  font: 700 15px/1 Arial, sans-serif;
+  transition: transform 0.32s var(--ease-spring), background-color 0.2s ease;
+}
+.gb-submit-btn:hover {
+  background: #2b2b29;
+}
+.gb-submit-btn:hover .action-circle {
+  transform: translateX(3px);
+  background: var(--green);
+  color: #fff;
+}
+.gb-submit-btn:disabled {
+  opacity: 0.6;
+}
+
+.guestbook-wall {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.gb-note-card {
+  position: relative;
+  padding: 20px 22px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow:
+    0 12px 30px -20px rgb(23 23 22 / 0.16),
+    0 0 0 1px rgb(23 23 22 / 0.06);
+  animation: gb-card-in 0.42s var(--ease-spring) both;
+}
+.gb-note-card.is-pinned {
+  background: #fff;
+  box-shadow:
+    inset 4px 0 0 var(--gb-accent, var(--yellow)),
+    0 14px 32px -20px rgb(23 23 22 / 0.18),
+    0 0 0 1px rgb(23 23 22 / 0.07);
+}
+@keyframes gb-card-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.gb-note-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.gb-note-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--gb-accent, var(--yellow));
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  flex-shrink: 0;
+}
+.gb-note-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.gb-note-meta strong {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.gb-note-meta span {
+  font: 11px/1 'Courier New', monospace;
+  color: #777770;
+}
+.gb-note-badge {
+  margin-left: auto;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #f2efe6;
+  color: var(--ink);
+  font: 700 10px/1 'Courier New', monospace;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+html:lang(zh) .gb-note-badge { font-family: inherit; font-size: 11px; letter-spacing: 0.02em; }
+.gb-note-body {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.68;
+  color: #32322e;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.footer-socials {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.footer-socials a {
+  transition: color 0.2s ease;
+}
+.footer-socials a:hover {
+  color: var(--blue);
+}
+
 /* Bold Dark-Ink Rounded Contact Stage (MindMarket-style strong chapter contrast!) */
 .contact-stage {
   background: var(--ink);
@@ -1839,8 +2104,10 @@ html:lang(zh) .project-stack-card .visual-title {
    ========================================================================== */
 @media (max-width: 1120px) {
   .sticker-eye, .sticker-remix.composition { display: none; }
-  .header-pill { padding: 0 18px; gap: 14px; }
-  .call-tianjun-btn { padding: 0 10px 0 16px; gap: 10px; }
+  .header-pill { padding: 0 16px; gap: 12px; }
+  .mm-nav-cta { padding: 0 10px 0 16px; gap: 10px; font-size: 14px; }
+  .mm-social-row { grid-template-columns: 1fr; }
+  .guestbook-board { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 760px) {
@@ -1852,6 +2119,14 @@ html:lang(zh) .project-stack-card .visual-title {
     left: 10px;
     right: 10px;
   }
+  .mm-nav-cta { display: none; }
+  .mm-pill-card { min-height: 70px; padding: 12px 14px 12px 20px; border-radius: 16px; }
+  .mm-pill-card .mm-pill-text { font-size: 18px; }
+  .mm-pill-card .mm-badge-circle { width: 44px; height: 44px; }
+  .guestbook-composer { padding: 18px; border-radius: 18px; }
+  .gb-fields { grid-template-columns: 1fr; }
+  .gb-composer-foot { flex-direction: column; align-items: stretch; }
+  .gb-submit-btn { justify-content: space-between; }
   .header-pill {
     flex: 1 1 100%;
     height: auto;
