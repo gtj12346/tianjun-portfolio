@@ -16,7 +16,7 @@
   --ease-spring: cubic-bezier(0.22, 1.28, 0.36, 1);
   --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
   --display-font: 'Plus Jakarta Sans', Arial, Helvetica, sans-serif;
-  --stack-base-top: 162px;
+  --stack-base-top: 96px;
 }
 
 html {
@@ -1376,80 +1376,6 @@ html:lang(zh) .hero-replay-btn { font-family: inherit; }
    ========================================================================== */
 .work-stack-shell { position: relative; }
 
-.stack-nav-wrap {
-  position: sticky;
-  top: 94px;
-  z-index: 22;
-  margin-bottom: 34px;
-  display: flex;
-  justify-content: flex-start;
-  pointer-events: none;
-}
-
-.stack-nav {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  padding: 5px;
-  border-radius: 999px;
-  background: rgb(255 255 255 / 0.92);
-  border: 1px solid rgb(23 23 22 / 0.12);
-  box-shadow: 0 12px 30px -16px rgb(23 23 22 / 0.22);
-  -webkit-backdrop-filter: blur(18px) saturate(1.15);
-  backdrop-filter: blur(18px) saturate(1.15);
-  pointer-events: auto;
-  max-width: 100%;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-.stack-nav::-webkit-scrollbar { display: none; }
-
-.stack-nav-pill {
-  position: absolute;
-  top: 5px;
-  bottom: 5px;
-  left: 0;
-  width: var(--pill-w, 120px);
-  transform: translate3d(var(--pill-x, 5px), 0, 0);
-  border-radius: 999px;
-  background: var(--ink);
-  transition: transform 0.45s var(--ease-spring), width 0.4s var(--ease-expo);
-  z-index: 0;
-  pointer-events: none;
-}
-
-.stack-nav button {
-  position: relative;
-  z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  border: 0;
-  background: transparent;
-  padding: 10px 16px;
-  border-radius: 999px;
-  font-size: 13px;
-  line-height: 1.25;
-  white-space: nowrap;
-  color: #555550;
-  transition: color 0.25s ease;
-}
-.stack-nav button .nav-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--tab-accent, var(--red));
-  flex-shrink: 0;
-  transition: transform 0.35s var(--ease-spring);
-}
-.stack-nav button .nav-num { font: 11px/1 monospace; opacity: 0.6; }
-.stack-nav button .nav-label { font-weight: 600; }
-.stack-nav button:hover { color: var(--ink); }
-.stack-nav button:hover .nav-dot { transform: scale(1.35); }
-.stack-nav button[aria-current="true"] { color: var(--paper); }
-.stack-nav button[aria-current="true"] .nav-num { opacity: 0.78; }
-
 .work-stack-list {
   display: flex;
   flex-direction: column;
@@ -2106,9 +2032,9 @@ html:lang(zh) .contact-page .contact-page-stage h1 {
 }
 
 @media (max-width: 760px) {
-  :root { --stack-base-top: 158px; }
+  :root { --stack-base-top: 96px; }
 
-  body.has-floating-nav-offset { padding-top: 124px; }
+  body.has-floating-nav-offset { padding-top: 116px; }
   header.mm-split-header {
     top: 10px;
     left: 10px;
@@ -2118,65 +2044,26 @@ html:lang(zh) .contact-page .contact-page-stage h1 {
     position: fixed;
     right: 14px;
     bottom: 16px;
-    height: 50px;
-    padding: 0 8px 0 18px;
+    height: 48px;
+    padding: 0 7px 0 16px;
     border-radius: 999px;
     gap: 10px;
     font-size: 14px;
+    z-index: 38;
     box-shadow:
       0 14px 34px -10px rgb(23 23 22 / 0.28),
       0 0 0 1px rgb(23 23 22 / 0.08);
   }
-  .mm-nav-cta .mm-badge-circle { width: 36px; height: 36px; }
+  .mm-nav-cta .mm-badge-circle { width: 35px; height: 35px; }
   .mm-nav-cta[aria-current="page"] { display: none; }
-  .contact-social-grid { grid-template-columns: 1fr; }
-  .contact-page .contact-page-stage {
-    grid-template-columns: 1fr;
-    border-radius: 26px;
-    padding: 40px 24px 44px;
-    gap: 28px;
-  }
-  .contact-pigeon-card {
-    max-width: 240px;
-    justify-self: center;
-    transform: rotate(0deg);
-  }
-  .usage-page .usage-intro {
-    grid-template-columns: 1fr;
-    gap: 26px;
-  }
-  .usage-art.usage-art-illustrated {
-    display: block;
-    max-width: 215px;
-    transform: rotate(0deg);
-  }
-  .journal-art.journal-art-illustrated {
-    position: relative;
-    right: auto;
-    bottom: auto;
-    width: 100%;
-    max-width: 220px;
-    transform: rotate(0deg);
-  }
-  .fretline-intro.fretline-intro-illustrated {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
-  .fretline-art-frame {
-    max-width: 300px;
-    transform: rotate(0deg);
-  }
-  .contact-page .contact-page-stage h1 { font-size: clamp(36px, 10vw, 54px); }
-  .mm-pill-card { min-height: 76px; padding: 14px 16px 14px 22px; border-radius: 16px; }
-  .mm-pill-card .mm-pill-text { font-size: 19px; }
-  .mm-pill-card .mm-badge-circle { width: 46px; height: 46px; }
+
   .header-pill {
     flex: 1 1 100%;
     height: auto;
-    padding: 12px 14px;
+    padding: 10px 14px 9px;
     border-radius: 16px;
     grid-template-columns: 1fr auto;
-    gap: 10px 12px;
+    gap: 8px 10px;
   }
   .header-pill nav {
     grid-column: 1 / -1;
@@ -2184,6 +2071,8 @@ html:lang(zh) .contact-page .contact-page-stage h1 {
     justify-self: stretch;
     justify-content: space-between;
     gap: 4px;
+    padding-top: 7px;
+    border-top: 1px solid rgb(23 23 22 / 0.06);
     font-size: 13px;
   }
   .header-pill nav > a,
@@ -2198,9 +2087,7 @@ html:lang(zh) .contact-page .contact-page-stage h1 {
     padding: 10px 12px;
     border-radius: 16px;
   }
-  .mm-mega-preview {
-    display: none !important;
-  }
+  .mm-mega-preview { display: none !important; }
   .mm-mega-links {
     width: 100%;
     padding: 2px 0;
@@ -2217,61 +2104,61 @@ html:lang(zh) .contact-page .contact-page-stage h1 {
     transform: none;
   }
 
-  /* Rich, balanced mobile Hero with zero awkward empty yellow void + clickable Guitar Tianjun! */
+  /* Balanced, clean mobile Hero with zero awkward empty yellow void & zero bubble clipping */
   .hero-curtain-wrap {
-    --hero-stage-h: clamp(560px, 92svh, 740px);
+    --hero-stage-h: clamp(540px, 88svh, 700px);
   }
   .home-editorial .hero-yellow-stage,
   html:lang(zh) .home-editorial .hero-yellow-stage {
-    padding: 132px 6% 0;
+    padding: 122px 6% 0;
   }
   .sky-cloud-left {
     display: block;
-    top: 38%;
-    left: -18px;
-    width: 112px;
-    opacity: 0.85;
+    top: 39%;
+    left: -12px;
+    width: 118px;
+    opacity: 0.88;
   }
   .sky-cloud-right {
     display: block;
     top: 44%;
-    right: -16px;
-    width: 122px;
+    right: -14px;
+    width: 114px;
     opacity: 0.85;
   }
   .sky-sq-1 {
     display: block;
     top: 37%;
     right: 14%;
-    width: 56px;
+    width: 52px;
   }
   .sky-sq-2 {
     display: block;
-    top: 47%;
+    top: 48%;
     left: 12%;
-    width: 52px;
+    width: 48px;
   }
   .sky-dot { display: block; }
   .sky-dot-1 { top: 34%; right: 26%; width: 10px; height: 10px; }
   .sky-dot-2 { top: 43%; left: 26%; width: 9px; height: 9px; }
 
-  .home-editorial .hero-copy h1 { font-size: clamp(46px, 13vw, 68px); }
-  html:lang(zh) .home-editorial .hero-copy h1 { font-size: clamp(44px, 12vw, 64px); }
+  .home-editorial .hero-copy h1 { font-size: clamp(44px, 12.2vw, 64px); }
+  html:lang(zh) .home-editorial .hero-copy h1 { font-size: clamp(42px, 11.4vw, 60px); }
   .home-editorial .hero-copy .intro,
   html:lang(zh) .home-editorial .hero-copy .intro {
     font-size: 14px;
-    margin-top: 14px;
+    margin-top: 12px;
   }
 
   .hero-foreground-scene {
-    padding: 0 3% 26px;
+    padding: 0 3% 20px;
   }
   .scene-cast {
-    grid-template-columns: 1.35fr 0.85fr;
+    grid-template-columns: 1.38fr 0.82fr;
     align-items: end;
     justify-items: center;
-    gap: 4px;
-    transform: translate3d(0, calc(var(--hero-p, 0) * -28px), 0);
+    gap: 6px;
+    transform: translate3d(0, calc(var(--hero-p, 0) * -24px), 0);
   }
   .scene-coding { display: none; }
   .scene-singing { display: flex; }
@@ -2280,13 +2167,11 @@ html:lang(zh) .contact-page .contact-page-stage h1 {
     padding: 4px 8px;
     margin-bottom: 4px;
   }
-  .scene-singing .scene-sprite {
-    width: 108px;
-  }
+  .scene-singing .scene-sprite { width: 100px; }
   .scene-notes {
-    top: 16px;
-    right: 6%;
-    font-size: 16px;
+    top: 14px;
+    right: 4%;
+    font-size: 15px;
   }
   .hero-polaroid.sticker-photo {
     padding: 6px 6px 8px;
@@ -2294,75 +2179,211 @@ html:lang(zh) .contact-page .contact-page-stage h1 {
     box-shadow: 4px 4px 0 var(--ink);
   }
   .sticker-photo-frame {
-    width: 92px;
-    height: 118px;
+    width: 86px;
+    height: 110px;
   }
   .sticker-photo-tag {
     font-size: 9px;
     padding: 4px 8px;
   }
-  .scene-mini-twin img {
-    width: 102px;
-  }
+  .scene-mini-twin img { width: 96px; }
   .scene-twin-badge {
     font-size: 9px;
     padding: 4px 7px;
-    right: -8px;
+    right: -6px;
   }
   .scene-bubble {
-    min-width: 150px;
+    min-width: 148px;
     max-width: 205px;
     font-size: 12px;
     padding: 9px 11px;
   }
+  /* Keep Guitar Tianjun's bubble cleanly inside right viewport edge on narrow phones */
+  .scene-singing .scene-bubble {
+    left: auto;
+    right: 0;
+    transform: translate(0, 8px) scale(0.88);
+  }
+  .scene-singing .scene-bubble.is-open {
+    transform: translate(0, 0) scale(1);
+  }
+  .scene-singing .scene-bubble::after {
+    left: auto;
+    right: 34px;
+    transform: rotate(45deg);
+  }
 
+  /* Crisp rising warm-paper intro sheet without excessive blank vertical void */
   .paper-sheet-opener {
-    border-radius: 28px 28px 0 0;
-    min-height: 74svh;
+    border-radius: 26px 26px 0 0;
+    min-height: auto;
   }
   .paper-sheet-opener-inner {
-    padding: 58px 6% 240px;
+    padding: 46px 5.5% 52px;
+  }
+  .opener-copy .sheet-lead,
+  html:lang(zh) .opener-copy .sheet-lead {
+    font-size: 18px;
+    line-height: 1.62;
+    margin-bottom: 24px;
+  }
+  .opener-hill-base { height: 80px; }
+
+  .paper-sheet-intro { padding: 0 5.5% 14px; }
+  .paper-sheet .hero-bottom {
+    padding: 14px 0 6px;
+    font-size: 10px;
+    gap: 10px;
   }
 
-  /* Generous breathing room between #about and dark #contact on mobile! */
+  /* Clean non-overlapping Selected Work cards on mobile */
+  .section { padding: 48px 5.5%; }
+  .section-heading {
+    margin-bottom: 26px;
+    gap: 14px;
+  }
+  .work-stack-list {
+    gap: 22px;
+    padding-bottom: 8px;
+  }
+  .project-stack-card {
+    position: static;
+    top: auto;
+    z-index: auto;
+  }
+  .stack-card-inner,
+  html:lang(zh) .stack-card-inner {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    border-radius: 20px;
+    transform: none !important;
+  }
+  .stack-card-inner::after { display: none; }
+  .project-stack-card .project-visual {
+    padding: 20px;
+    gap: 14px;
+  }
+  .project-stack-card .visual-title,
+  html:lang(zh) .project-stack-card .visual-title {
+    font-size: clamp(25px, 7.2vw, 34px);
+    line-height: 1.18;
+  }
+  .card-preview-window img,
+  .card-preview-gis .gis-radar-stage {
+    height: 165px;
+  }
+  .project-stack-card .project-info {
+    padding: 22px 20px 24px;
+  }
+  .project-stack-card .project-info h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+  }
+  .project-stack-card .project-stat,
+  html:lang(zh) .project-stack-card .project-stat {
+    font-size: 40px;
+    margin-top: 8px;
+  }
+
+  /* Clean mobile About card */
   .paper-sheet #about {
     border-radius: 24px;
-    margin: 0 3.5% 44px;
-    padding: 52px 6% 58px !important;
+    margin: 0 4% 36px;
+    padding: 40px 20px 44px !important;
+  }
+  .paper-sheet #about .about-opening {
+    gap: 24px;
+  }
+  .paper-sheet #about .about-photo {
+    max-width: 260px;
+    margin: 0 auto;
+    transform: none !important;
+  }
+  .paper-sheet #about .about-grid {
+    gap: 32px;
   }
   .paper-sheet #about .about-grid > div {
     transform: none !important;
   }
-  .contact-stage {
-    border-radius: 26px;
-    margin: 44px 4.5% 40px;
-    padding: 46px 26px 50px;
+  .journey-ribbon-wide {
+    stroke-width: 12;
+    opacity: 0.72;
   }
+
+  /* Clean mobile Subpages (/contact/, /blog/, /ai-usage/, /projects/fretline/) */
+  .contact-page-main {
+    padding: 18px 4.5% 48px;
+  }
+  .contact-social-grid { grid-template-columns: 1fr; gap: 12px; }
+  .contact-page .contact-page-stage {
+    grid-template-columns: 1fr;
+    border-radius: 24px;
+    padding: 36px 22px 40px;
+    gap: 26px;
+  }
+  .contact-page .contact-page-stage h1 { font-size: clamp(34px, 9.6vw, 50px); }
+  .contact-page-deck { font-size: 15px; margin-top: 16px; }
   .contact-stage .contact-actions {
     flex-direction: column;
     align-items: flex-start;
-    gap: 18px;
-    margin: 28px 0 14px;
+    gap: 16px;
+    margin: 24px 0 12px;
   }
-  .contact-stage .email {
-    font-size: clamp(19px, 5.4vw, 26px);
+  .contact-stage .email { font-size: clamp(18px, 5.2vw, 24px); }
+  .contact-stage button#copy-email { padding: 11px 20px; font-size: 13px; }
+  .contact-pigeon-card {
+    max-width: 224px;
+    justify-self: center;
+    transform: rotate(0deg);
   }
-  .contact-stage button#copy-email {
-    padding: 12px 22px;
-    font-size: 13px;
+  .mm-pill-card { min-height: 72px; padding: 12px 16px 12px 20px; border-radius: 16px; }
+  .mm-pill-card .mm-pill-text { font-size: 18px; }
+  .mm-pill-card .mm-badge-circle { width: 44px; height: 44px; }
+
+  .usage-page .usage-intro {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .usage-art.usage-art-illustrated {
+    display: block;
+    max-width: 210px;
+    transform: rotate(0deg);
+  }
+  .journal-art.journal-art-illustrated {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: 100%;
+    max-width: 215px;
+    transform: rotate(0deg);
+  }
+  .fretline-intro.fretline-intro-illustrated {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .fretline-art-frame {
+    max-width: 300px;
+    transform: rotate(0deg);
   }
 
-  .stack-nav-wrap { top: 112px; margin-bottom: 20px; }
-  .work-stack-list { gap: 28px; }
-  .project-stack-card { top: calc(var(--stack-base-top) + var(--card-i, 0) * 10px); }
-  .stack-card-inner, html:lang(zh) .stack-card-inner {
-    grid-template-columns: 1fr;
-    min-height: auto;
-    border-radius: 20px;
+  /* Mobile Footer: clean 2-row rhythm + breathing room above floating Contact pill */
+  footer {
+    margin: 0 5.5%;
+    padding: 26px 0 86px;
+    gap: 14px 18px;
+    flex-wrap: wrap;
+    align-items: center;
   }
-  .project-stack-card .project-visual { padding: 24px; }
-  .project-stack-card .project-info { padding: 24px; }
-  .journey-ribbon-wide { stroke-width: 28; }
+  footer .footer-socials {
+    margin-left: auto;
+  }
+  footer > span {
+    margin-left: 0;
+  }
+  footer > a:last-child {
+    width: auto;
+    margin-left: auto;
+  }
 }
 
 /* ==========================================================================

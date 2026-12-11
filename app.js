@@ -215,14 +215,9 @@ function renderProjects() {
   if (!host) return;
   let shell = host.querySelector('.work-stack-shell');
   if (!shell) {
-    host.innerHTML = `<div class="work-stack-shell"><div class="stack-nav-wrap"><div class="stack-nav" role="navigation" aria-label="Selected projects"><span class="stack-nav-pill" aria-hidden="true"></span>${projects.map((p, i) => `<button type="button" data-stack-target="${i}" style="--tab-accent:${p.color}" aria-current="${i === 0 ? 'true' : 'false'}"><i class="nav-dot" aria-hidden="true"></i><span class="nav-num">${projectNumber(i)}</span><span class="nav-label">${p.tab}</span></button>`).join('')}</div></div><div class="work-stack-list">${projects.map((_, i) => `<div class="stack-card-slot" id="project-card-${i}"><article class="project-stack-card" data-card-index="${i}" style="--card-i:${i}"></article></div>`).join('')}</div></div><p class="project-footnote">DIFFERENT PROBLEMS. THE SAME CURIOSITY.</p>`;
+    host.innerHTML = `<div class="work-stack-shell"><div class="work-stack-list">${projects.map((_, i) => `<div class="stack-card-slot" id="project-card-${i}"><article class="project-stack-card" data-card-index="${i}" style="--card-i:${i}"></article></div>`).join('')}</div></div><p class="project-footnote">DIFFERENT PROBLEMS. THE SAME CURIOSITY.</p>`;
     shell = host.querySelector('.work-stack-shell');
   }
-
-  shell.querySelectorAll('.stack-nav button[data-stack-target]').forEach((btn, i) => {
-    const label = btn.querySelector('.nav-label');
-    if (label) label.textContent = ui(localizedProject(i).tab);
-  });
 
   shell.querySelectorAll('.project-stack-card').forEach((card, i) => {
     card.innerHTML = buildProjectCardHTML(i);
@@ -392,7 +387,6 @@ function applyLanguage(next, persist = true) {
  document.querySelector('#close-case').textContent=chinese?ui('關閉 ✕'):'Close ✕';
  document.querySelector('nav').setAttribute('aria-label',chinese?ui('主要導覽'):'Main navigation');
  document.querySelector('header .wordmark').setAttribute('aria-label',chinese?ui('Galaxy 首頁'):'Galaxy home');
- document.querySelector('.stack-nav')?.setAttribute('aria-label',chinese?ui('精選作品'):'Selected projects');
  document.querySelectorAll('.brand-wordmark').forEach(el=>el.lang='en');
  renderProjects();
  if(dialog.open) openCase();

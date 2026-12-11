@@ -1,6 +1,6 @@
 (() => {
   const CONFIG = {
-    lerp: 0.12,
+    lerp: 0.26,
     heroMinScale: 0.945,
     cardScaleStep: 0.042,
     magneticStrength: 0.22,
@@ -498,12 +498,68 @@
   const journey = {
     layer: null,
     svg: null,
+    ribbonPath: null,
     activePath: null,
     accentPath: null,
     totalLength: 0,
+    samples: [],
     nodes: [],
-    mainEl: null
+    mainEl: null,
+    yStart: 0,
+    yEnd: 0
   };
+
+  function lengthForY(targetY) {
+    const s = journey.samples;
+    if (!s.length || targetY <= s[0].y) return 0;
+    const last = s[s.length - 1];
+    if (targetY >= last.y) return journey.totalLength;
+    let lo = 0;
+    let hi = s.length - 1;
+    while (lo + 1 < hi) {
+      const mid = (lo + hi) >> 1;
+      if (s[mid].y <= targetY) lo = mid;
+      else hi = mid;
+    }
+    const a = s[lo];
+    const b = s[hi];
+    const span = b.y - a.y;
+    const t = span > 0.001 ? clamp((targetY - a.y) / span, 0, 1) : 1;
+    return a.len + (b.len - a.len) * t;
+  }
+
+  function updateJourneyAtScroll(y) {
+    if (!isHome || !journey.activePath || journey.totalLength <= 0 || isReduced()) return;
+    const vh = window.innerHeight || 800;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+    const mainTop = journey.mainEl.getBoundingClientRect().top + window.scrollY;
+
+    // Eye-level probe mid-page + smooth tail reach so the line ALWAYS reaches 100% at page bottom!
+    const scrollRatio = clamp(y / maxScroll, 0, 1);
+    const tailT = clamp((scrollRatio - 0.65) / 0.34, 0, 1);
+    const tailEase = tailT * tailT * (3 - 2 * tailT);
+    const eyeY = (y - mainTop) + vh * 0.62;
+    const maxReachY = Math.max(eyeY, journey.yEnd + 2);
+    const targetY = eyeY + (maxReachY - eyeY) * tailEase;
+
+    const drawnLen = clamp(lengthForY(targetY), 0, journey.totalLength);
+    const offset = journey.totalLength - drawnLen;
+
+    if (journey.ribbonPath) {
+      journey.ribbonPath.style.strokeDashoffset = offset.toFixed(2);
+    }
+    journey.activePath.style.strokeDashoffset = offset.toFixed(2);
+
+    const comet = Math.min(180, journey.totalLength * 0.1);
+    const ratio = drawnLen / journey.totalLength;
+    const accentOffset = comet - ratio * (journey.totalLength + comet);
+    journey.accentPath.style.strokeDashoffset = accentOffset.toFixed(2);
+    journey.accentPath.style.opacity = ratio > 0.01 && ratio < 0.99 ? '0.9' : '0';
+
+    for (const node of journey.nodes) {
+      node.el.classList.toggle('is-lit', drawnLen >= node.len - 10);
+    }
+  }
 
   function setupJourneyPath() {
     if (!isHome) return;
@@ -551,13 +607,13 @@
     let milestones = [];
 
     if (mobile) {
-      const x = 18;
+      const x = 10;
       d = `M ${x} ${yStart} L ${x} ${yEnd}`;
       milestones = [
-        { x, y: yStart, color: 'var(--red)', shape: 'circle', r: 6 },
-        { x, y: yWork, color: 'var(--yellow)', shape: 'square', r: 6 },
-        { x, y: yAbout, color: 'var(--blue)', shape: 'circle', r: 6 },
-        { x, y: yEnd, color: 'var(--green)', shape: 'circle', r: 6 }
+        { x, y: yStart, color: 'var(--red)', shape: 'circle', r: 5 },
+        { x, y: yWork, color: 'var(--yellow)', shape: 'square', r: 5 },
+        { x, y: yAbout, color: 'var(--blue)', shape: 'circle', r: 5 },
+        { x, y: yEnd, color: 'var(--green)', shape: 'circle', r: 5 }
       ];
     } else {
       const rightX = width - Math.max(48, width * 0.055);
@@ -607,7 +663,7 @@
 
     svg.append(ribbon, ghost, active, accent);
 
-    const nodeEntries = milestones.map(m => {
+    const nodeEls = milestones.map(m => {
       let el;
       if (m.shape === 'square') {
         el = document.createElementNS(ns, 'rect');
@@ -638,8 +694,7 @@
       }
       el.setAttribute('class', 'journey-node');
       svg.append(el);
-      const ratio = clamp((m.y - yStart) / Math.max(1, yEnd - yStart), 0, 1);
-      return { el, y: m.y, ratio };
+      return { el, x: m.x, y: m.y };
     });
 
     journey.layer.replaceChildren(svg);
@@ -647,41 +702,65 @@
     journey.ribbonPath = ribbon;
     journey.activePath = active;
     journey.accentPath = accent;
-    journey.nodes = nodeEntries;
     journey.yStart = yStart;
     journey.yEnd = yEnd;
 
     const len = active.getTotalLength();
     journey.totalLength = len;
 
+    // Precompute exact monotonic Y -> arc-length lookup table so horizontal sweeps NEVER lag behind!
+    const samples = [];
+    const STEPS = 160;
+    let maxSeenY = -Infinity;
+    for (let i = 0; i <= STEPS; i++) {
+      const l = (i / STEPS) * len;
+      const pt = active.getPointAtLength(l);
+      const sy = Math.max(maxSeenY, pt.y);
+      maxSeenY = sy;
+      samples.push({ y: sy, len: l });
+    }
+    journey.samples = samples;
+
+    // Compute exact arc-length position of each milestone node along the path
+    journey.nodes = nodeEls.map((n, idx) => {
+      if (idx === 0) return { el: n.el, len: 0 };
+      if (idx === nodeEls.length - 1) return { el: n.el, len };
+      let bestLen = lengthForY(n.y);
+      let bestDist = Infinity;
+      for (let i = 0; i <= STEPS; i++) {
+        const l = (i / STEPS) * len;
+        const pt = active.getPointAtLength(l);
+        const dist = Math.hypot(pt.x - n.x, pt.y - n.y);
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestLen = l;
+        }
+      }
+      return { el: n.el, len: bestLen };
+    });
+
     if (isReduced()) {
       ribbon.style.strokeDasharray = 'none';
       active.style.strokeDasharray = 'none';
       active.style.strokeDashoffset = '0';
       accent.style.display = 'none';
-      nodeEntries.forEach(n => n.el.classList.add('is-lit'));
+      journey.nodes.forEach(n => n.el.classList.add('is-lit'));
     } else {
       ribbon.style.strokeDasharray = `${len}`;
-      ribbon.style.strokeDashoffset = `${len}`;
       active.style.strokeDasharray = `${len}`;
-      active.style.strokeDashoffset = `${len}`;
       const comet = Math.min(180, len * 0.1);
       accent.style.strokeDasharray = `${comet} ${len}`;
-      accent.style.strokeDashoffset = `${comet}`;
+      updateJourneyAtScroll(smoothScrollY);
     }
   }
 
   /* ========================================================================
-     4. SELECTED WORK: 5-CARD SCROLL STACK + 01–05 FLOATING INDEX PILL
+     4. SELECTED WORK: 5-CARD SCROLL STACK (Desktop Sticky Depth Scaling)
      ======================================================================== */
   const stackState = {
     slots: [],
     cards: [],
-    inners: [],
-    nav: null,
-    pill: null,
-    buttons: [],
-    activeIndex: 0
+    inners: []
   };
 
   function bindStackCards() {
@@ -690,56 +769,6 @@
     stackState.slots = [...shell.querySelectorAll('.stack-card-slot')];
     stackState.cards = [...shell.querySelectorAll('.project-stack-card')];
     stackState.inners = [...shell.querySelectorAll('.stack-card-inner')];
-    stackState.nav = shell.querySelector('.stack-nav');
-    stackState.pill = shell.querySelector('.stack-nav-pill');
-    stackState.buttons = [...shell.querySelectorAll('.stack-nav button[data-stack-target]')];
-
-    stackState.buttons.forEach((btn, idx) => {
-      if (btn.dataset.stackBound) return;
-      btn.dataset.stackBound = '1';
-      btn.addEventListener('click', () => {
-        const slot = stackState.slots[idx];
-        const card = stackState.cards[idx];
-        if (!slot || !card) return;
-        const stickyTop = parseFloat(getComputedStyle(card).top) || 160;
-        const targetY = Math.max(0, slot.getBoundingClientRect().top + window.scrollY - stickyTop + 6);
-        window.scrollTo({
-          top: targetY,
-          behavior: isReduced() ? 'auto' : 'smooth'
-        });
-        setActiveStackTab(idx, true);
-      });
-    });
-
-    positionStackPill(stackState.activeIndex);
-  }
-
-  function positionStackPill(index) {
-    if (!stackState.nav || !stackState.pill || !stackState.buttons[index]) return;
-    const btn = stackState.buttons[index];
-    stackState.nav.style.setProperty('--pill-x', `${btn.offsetLeft}px`);
-    stackState.nav.style.setProperty('--pill-w', `${btn.offsetWidth}px`);
-  }
-
-  function setActiveStackTab(index, scrollNavIntoView = false) {
-    if (!stackState.buttons.length) return;
-    const clamped = clamp(index, 0, stackState.buttons.length - 1);
-    const changed = clamped !== stackState.activeIndex;
-    stackState.activeIndex = clamped;
-
-    stackState.buttons.forEach((btn, i) => {
-      btn.setAttribute('aria-current', i === clamped ? 'true' : 'false');
-    });
-    positionStackPill(clamped);
-
-    if ((changed || scrollNavIntoView) && stackState.nav && stackState.buttons[clamped]) {
-      const btn = stackState.buttons[clamped];
-      const nav = stackState.nav;
-      if (nav.scrollWidth > nav.clientWidth + 4) {
-        const targetLeft = btn.offsetLeft - (nav.clientWidth - btn.offsetWidth) / 2;
-        nav.scrollTo({ left: Math.max(0, targetLeft), behavior: isReduced() ? 'auto' : 'smooth' });
-      }
-    }
   }
 
   /* ========================================================================
@@ -776,52 +805,22 @@
       }
     }
 
-    // Homepage Bauhaus Wide Ribbon & SVG Path Scrubbing
-    if (isHome && journey.activePath && journey.totalLength > 0 && !isReduced()) {
-      const mainTop = journey.mainEl.getBoundingClientRect().top + window.scrollY;
-      const probeY = (y - mainTop) + vh * 0.62;
-      const pathProgress = clamp(
-        (probeY - journey.yStart) / Math.max(1, journey.yEnd - journey.yStart),
-        0,
-        1
-      );
-      const offset = journey.totalLength * (1 - pathProgress);
-      if (journey.ribbonPath) {
-        journey.ribbonPath.style.strokeDashoffset = offset.toFixed(2);
-      }
-      journey.activePath.style.strokeDashoffset = offset.toFixed(2);
+    // Homepage Bauhaus Wide Ribbon & SVG Path Scrubbing (Exact Y -> Arc-Length Sync!)
+    updateJourneyAtScroll(y);
 
-      const comet = Math.min(180, journey.totalLength * 0.1);
-      const accentOffset = comet - pathProgress * (journey.totalLength + comet);
-      journey.accentPath.style.strokeDashoffset = accentOffset.toFixed(2);
-      journey.accentPath.style.opacity = pathProgress > 0.01 && pathProgress < 0.99 ? '0.9' : '0';
-
-      for (const node of journey.nodes) {
-        node.el.classList.toggle('is-lit', pathProgress >= node.ratio - 0.03);
-      }
-    }
-
-    // Selected Work 5-Card Stack depth & active tab sync
-    if (stackState.slots.length) {
+    // Selected Work 5-Card Stack depth (Desktop only — mobile uses clean natural flow)
+    if (stackState.slots.length && window.innerWidth > 760) {
       const deltaY = y - window.scrollY;
       const count = stackState.slots.length;
-      let currentActive = 0;
-
-      // Read natural slot viewport positions adjusted by damped delta
       const slotTops = stackState.slots.map(slot => slot.getBoundingClientRect().top - deltaY);
-      const stickyTops = stackState.cards.map(card => parseFloat(getComputedStyle(card).top) || 158);
+      const stickyTops = stackState.cards.map(card => parseFloat(getComputedStyle(card).top) || 96);
 
       for (let i = 0; i < count; i++) {
-        if (slotTops[i] <= stickyTops[i] + vh * 0.24) {
-          currentActive = i;
-        }
         if (isReduced()) continue;
-
         let depth = 0;
         for (let j = i + 1; j < count; j++) {
           const nextTop = slotTops[j];
           const cardH = Math.max(320, stackState.inners[i]?.offsetHeight || 480);
-          // Smoothly ramp from 0 → 1 as card j rises across card i
           const cover = clamp((stickyTops[i] + cardH * 0.85 - nextTop) / (cardH * 0.72), 0, 1);
           depth += cover;
         }
@@ -829,10 +828,6 @@
         if (inner) {
           inner.style.setProperty('--stack-depth', Math.min(depth, 2.4).toFixed(4));
         }
-      }
-
-      if (currentActive !== stackState.activeIndex) {
-        setActiveStackTab(currentActive, false);
       }
     }
 
@@ -848,7 +843,7 @@
   }
 
   function tickScroll() {
-    if (isReduced()) {
+    if (isReduced() || !finePointerQuery.matches) {
       smoothScrollY = targetScrollY;
       updateScrollVisuals(smoothScrollY);
       rafId = 0;
@@ -1053,7 +1048,6 @@
 
   window.addEventListener('scroll', requestScrollTick, { passive: true });
   window.addEventListener('resize', () => {
-    positionStackPill(stackState.activeIndex);
     requestScrollTick();
   }, { passive: true });
 
@@ -1068,7 +1062,6 @@
 
   new MutationObserver(() => {
     requestAnimationFrame(() => {
-      positionStackPill(stackState.activeIndex);
       rebuildJourneyPath();
       requestScrollTick();
     });
