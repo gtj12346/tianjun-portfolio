@@ -100,7 +100,7 @@
   const isHome = document.body.classList.contains('home-editorial');
 
   function motionAssetUrl(relPath) {
-    const script = document.querySelector('script[src*="motion.js"]');
+    const script = document.querySelector('script[src*="motion.js"], script[src*="home.min.js"]');
     return new URL(relPath, script ? script.src : location.href).href;
   }
 
@@ -186,6 +186,22 @@
 
     const t = () => COPY[getLangKey()] || COPY.en;
 
+    // Lazy-load 4-frame interactive sprite sheets ONLY on hover/click (0 KB on initial page open!)
+    function preloadSheet(el, avifRel, webpRel) {
+      if (!el || el.dataset.sheetLoading) return;
+      el.dataset.sheetLoading = '1';
+      const tryLoad = (url, fallback) => {
+        const img = new Image();
+        img.onload = () => {
+          el.style.backgroundImage = `url('${url}')`;
+          el.classList.add('has-sheet');
+        };
+        img.onerror = () => { if (fallback) fallback(); };
+        img.src = url;
+      };
+      tryLoad(motionAssetUrl(avifRel), () => tryLoad(motionAssetUrl(webpRel)));
+    }
+
     // 1. Normal Mini-Tianjun in Hero center: click to pop witty lines + bounce!
     const miniTwin = document.querySelector('.scene-mini-twin');
     if (miniTwin) {
@@ -233,6 +249,10 @@
     // 2. Coding Tianjun on Hero left: click for rapid typing + quip
     const codingItem = document.querySelector('.scene-coding');
     if (codingItem) {
+      const codingSprite = codingItem.querySelector('.sprite-coding');
+      const loadCodingSheet = () => preloadSheet(codingSprite, 'assets/pet/coding-sheet.avif', 'assets/pet/coding.webp');
+      codingItem.addEventListener('pointerenter', loadCodingSheet, { once: true });
+
       const bubble = document.createElement('div');
       bubble.className = 'scene-bubble';
       bubble.setAttribute('role', 'status');
@@ -241,6 +261,7 @@
       let timer = 0;
       codingItem.style.cursor = 'pointer';
       codingItem.addEventListener('click', () => {
+        loadCodingSheet();
         bubble.textContent = t().coding;
         bubble.classList.add('is-open');
         codingItem.classList.add('is-typing-fast');
@@ -256,6 +277,8 @@
     const singingItem = document.querySelector('.scene-singing');
     if (singingItem) {
       const spriteEl = singingItem.querySelector('.sprite-singing');
+      const loadSingingSheet = () => preloadSheet(spriteEl, 'assets/pet/singing-sheet.avif', 'assets/pet/singing.webp');
+      singingItem.addEventListener('pointerenter', loadSingingSheet, { once: true });
       singingItem.style.cursor = 'pointer';
 
       const askBubble = document.createElement('div');
@@ -301,8 +324,10 @@
       function tickSing() {
         clearTimeout(animTimer);
         if (!playing || !spriteEl) return;
-        const idx = seq[Math.floor(audio.currentTime / 0.22) % seq.length];
-        spriteEl.style.backgroundPosition = frames[idx];
+        if (spriteEl.classList.contains('has-sheet')) {
+          const idx = seq[Math.floor(audio.currentTime / 0.22) % seq.length];
+          spriteEl.style.backgroundPosition = frames[idx];
+        }
         animTimer = setTimeout(tickSing, 110);
       }
 
@@ -313,11 +338,14 @@
         audio.currentTime = 0;
         singingItem.classList.remove('is-playing');
         controls.hidden = true;
-        if (spriteEl) spriteEl.style.backgroundPosition = '100% 0%';
+        if (spriteEl) {
+          spriteEl.style.backgroundPosition = spriteEl.classList.contains('has-sheet') ? '100% 0%' : 'center bottom';
+        }
         syncLabels();
       }
 
       function startSing() {
+        loadSingingSheet();
         askBubble.classList.remove('is-open');
         controls.hidden = false;
         singingItem.classList.add('is-playing');
@@ -350,6 +378,7 @@
       btnStop.addEventListener('click', e => { e.stopPropagation(); stopSing(); });
 
       singingItem.addEventListener('click', () => {
+        loadSingingSheet();
         if (!controls.hidden) {
           if (audio.paused) startSing();
           else audio.pause();
@@ -382,11 +411,7 @@
 
   function triggerHeroEnter() {
     if (document.body.classList.contains('is-intro-active')) return;
-    requestAnimationFrame(() => {
-      if (!document.body.classList.contains('is-intro-active')) {
-        document.documentElement.classList.add('is-hero-entered');
-      }
-    });
+    document.documentElement.classList.add('is-hero-entered');
   }
 
   function initHeroPlayfulness() {

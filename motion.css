@@ -400,13 +400,13 @@ html:lang(zh) .home-editorial .hero-yellow-stage {
 .hero-sticker {
   position: absolute;
   pointer-events: auto;
-  opacity: 0;
-  transform: translate3d(var(--st-x, 0px), calc(var(--st-y, 0px) + 18px), 0) rotate(var(--st-rot, 0deg)) scale(0.84);
-  transition: opacity 0.65s var(--ease-expo), transform 0.78s var(--ease-spring), box-shadow 0.3s ease;
-}
-.motion-ready.is-hero-entered .hero-sticker {
   opacity: 1;
   transform: translate3d(var(--st-x, 0px), var(--st-y, 0px), 0) rotate(var(--st-rot, 0deg)) scale(1);
+  transition: opacity 0.65s var(--ease-expo), transform 0.78s var(--ease-spring), box-shadow 0.3s ease;
+}
+.motion-ready:not(.is-hero-entered) .hero-sticker {
+  opacity: 0;
+  transform: translate3d(var(--st-x, 0px), calc(var(--st-y, 0px) + 18px), 0) rotate(var(--st-rot, 0deg)) scale(0.84);
 }
 .motion-ready.is-hero-entered .hero-sticker:hover {
   transform: translate3d(var(--st-x, 0px), calc(var(--st-y, 0px) - 6px), 0) rotate(0deg) scale(1.08);
@@ -571,14 +571,14 @@ html:lang(zh) .home-editorial .hero-copy .intro {
   flex-direction: column;
   align-items: center;
   pointer-events: auto;
-  opacity: 0;
-  transform: translate3d(0, calc(var(--scene-py, 0px) + 30px), 0) scale(0.92);
+  opacity: 1;
+  transform: translate3d(0, var(--scene-py, 0px), 0) scale(1);
   transition: opacity 0.72s var(--ease-expo), transform 0.84s var(--ease-spring);
   will-change: transform;
 }
-.motion-ready.is-hero-entered .scene-item {
-  opacity: 1;
-  transform: translate3d(0, var(--scene-py, 0px), 0) scale(1);
+.motion-ready:not(.is-hero-entered) .scene-item {
+  opacity: 0;
+  transform: translate3d(0, calc(var(--scene-py, 0px) + 30px), 0) scale(0.92);
 }
 /* As the left editorial paragraph rises in Screenshot 2, smoothly tuck the far-left coder so text stays 100% readable! */
 .motion-ready.is-hero-entered .scene-coding {
@@ -593,16 +593,26 @@ html:lang(zh) .home-editorial .hero-copy .intro {
   width: clamp(138px, 13.5vw, 192px);
   aspect-ratio: 2/3;
   background-repeat: no-repeat;
-  background-size: 200% 200%;
+  background-size: contain;
+  background-position: center bottom;
   filter: drop-shadow(0 16px 24px rgb(23 23 22 / 0.18));
   transition: transform 0.42s var(--ease-spring);
 }
-.sprite-coding {
-  background-image: url('assets/pet/coding.webp');
-  background-position: 0% 0%;
+/* Desktop-only single-frame sprite (~11KB AVIF) so mobile never downloads Coding Tianjun */
+@media (min-width: 761px) {
+  .sprite-coding {
+    background-image: url('assets/pet/hero-coding.png');
+    background-image: image-set(url('assets/pet/hero-coding.avif') type('image/avif'), url('assets/pet/hero-coding.png') type('image/png'));
+  }
+  .sprite-coding.has-sheet {
+    background-size: 200% 200%;
+    background-position: 0% 0%;
+  }
 }
 .scene-coding:hover .sprite-coding {
   transform: translateY(-8px) rotate(-2deg) scale(1.04);
+}
+.scene-coding:hover .sprite-coding.has-sheet {
   animation: scene-coding-type 0.48s steps(1) infinite;
 }
 @keyframes scene-coding-type {
@@ -611,11 +621,17 @@ html:lang(zh) .home-editorial .hero-copy .intro {
 }
 
 .sprite-singing {
-  background-image: url('assets/pet/singing.webp');
+  background-image: url('assets/pet/hero-singing.png');
+  background-image: image-set(url('assets/pet/hero-singing.avif') type('image/avif'), url('assets/pet/hero-singing.png') type('image/png'));
+}
+.sprite-singing.has-sheet {
+  background-size: 200% 200%;
   background-position: 100% 0%;
 }
 .scene-singing:hover .sprite-singing {
   transform: translateY(-8px) rotate(2deg) scale(1.04);
+}
+.scene-singing:hover .sprite-singing.has-sheet {
   animation: scene-guitar-strum 0.56s steps(1) infinite;
 }
 @keyframes scene-guitar-strum {
@@ -630,7 +646,7 @@ html:lang(zh) .home-editorial .hero-copy .intro {
   0%, 100% { transform: rotate(-2.5deg) translateY(0); }
   50% { transform: rotate(2.5deg) translateY(-5px); }
 }
-.scene-coding.is-typing-fast .sprite-coding {
+.scene-coding.is-typing-fast .sprite-coding.has-sheet {
   animation: scene-coding-type 0.24s steps(1) infinite !important;
 }
 .scene-mini-twin.is-popping {

@@ -160,9 +160,12 @@ body.is-intro-active .scene-mini-twin {
 .intro-actor-excited {
   position: absolute;
   inset: 0;
-  background-repeat: no-repeat;
-  background-size: 400% 200%;
-  background-position: 0% 100%; /* row 2, col 1: joyful waving open-mouth pose! */
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
   opacity: 0;
   filter: drop-shadow(0 14px 22px rgb(23 23 22 / 0.18));
 }

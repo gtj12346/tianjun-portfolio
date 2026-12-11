@@ -40,7 +40,7 @@
   let stageEl = null;
 
   function assetUrl(name) {
-    const script = document.querySelector('script[src*="intro-stage.js"]');
+    const script = document.querySelector('script[src*="intro-stage.js"], script[src*="home.min.js"]');
     return new URL(`assets/pet/${name}`, script ? script.src : location.href).href;
   }
 
@@ -93,8 +93,10 @@
     document.documentElement.classList.remove('is-hero-entered');
     window.dispatchEvent(new CustomEvent('galaxy:intro-start'));
 
-    const companionSrc = assetUrl('companion.webp');
-    const actionsSrc = assetUrl('actions.webp');
+    const companionAvif = assetUrl('hero-companion.avif');
+    const companionWebp = assetUrl('companion.webp');
+    const waveAvif = assetUrl('hero-wave.avif');
+    const wavePng = assetUrl('hero-wave.png');
 
     const lang = document.documentElement.lang || 'en';
     const skipLabel = lang === 'zh-Hans' ? '点击任意处跳过' : lang.startsWith('zh') ? '點擊任意處跳過' : 'CLICK TO SKIP';
@@ -107,8 +109,8 @@
       <div class="intro-actor" aria-hidden="true">
         <span class="intro-hi-bubble">${hiLabel}</span>
         <div class="intro-actor-inner">
-          <img class="intro-actor-img" src="${companionSrc}" alt="" width="156" height="234" draggable="false">
-          <span class="intro-actor-excited" style="background-image:url('${actionsSrc}')"></span>
+          <picture><source srcset="${companionAvif}" type="image/avif"><img class="intro-actor-img" src="${companionWebp}" alt="" width="156" height="234" fetchpriority="high" decoding="async" draggable="false"></picture>
+          <picture><source srcset="${waveAvif}" type="image/avif"><img class="intro-actor-excited" src="${wavePng}" alt="" width="156" height="234" decoding="async" draggable="false"></picture>
         </div>
       </div>
       <div class="intro-effort" aria-hidden="true">${effortSVG()}</div>
@@ -136,9 +138,6 @@
     const effort = stage.querySelector('.intro-effort');
     const skipHint = stage.querySelector('.intro-skip-hint');
 
-    const preload = new Image();
-    preload.src = actionsSrc;
-
     const onSkip = () => finishIntro(true);
     const onKey = e => {
       if (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter') {
@@ -149,18 +148,18 @@
     stage.addEventListener('click', onSkip, { once: true });
     window.addEventListener('keydown', onKey, { once: true });
 
-    // Timeline (2080ms):
-    // 0 -> 210ms:      Closed split doors
-    // 210 -> 540ms:    Hands grab seam & crack open with comedic strain
-    // 540 -> 1080ms:   Pry doors wide open, revealing Bauhaus Yellow Hero!
-    // 1080 -> 1480ms:  Wave hello + greeting bubble ("Hi! Call me anytime ↗")
-    // 1480 -> 2080ms:  Squash → Parabolic leap UP into top-right "呼叫小高" avatar!
-    const TOTAL = 2080;
-    const T_GRAB_START = 210;
-    const T_PRY_START = 540;
-    const T_PRY_END = 1080;
-    const T_WAVE_END = 1480;
-    const T_SQUASH_END = 1570;
+    // Snappy Timeline (1800ms):
+    // 0 -> 90ms:       Brief beat on closed split doors
+    // 90 -> 380ms:     Hands grab seam & crack open with comedic strain
+    // 380 -> 880ms:    Pry doors wide open, revealing Bauhaus Yellow Hero!
+    // 880 -> 1280ms:   Wave hello + greeting bubble
+    // 1280 -> 1800ms:  Squash → Parabolic leap into Mini-Tianjun's Hero stage spot!
+    const TOTAL = 1800;
+    const T_GRAB_START = 90;
+    const T_PRY_START = 380;
+    const T_PRY_END = 880;
+    const T_WAVE_END = 1280;
+    const T_SQUASH_END = 1360;
     const startTime = performance.now();
 
     function getStageLanding() {

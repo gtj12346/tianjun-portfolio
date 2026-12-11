@@ -198,7 +198,7 @@ function buildPreviewFrame(i, altText) {
   if (prev.vector) {
     return `${openTag}<div class="preview-chrome" aria-hidden="true"><i></i><i></i><i></i><span>${prev.label}</span></div><div class="gis-radar-stage" aria-hidden="true"><svg viewBox="0 0 360 190"><g fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.4"><path d="M-10 150 Q80 95 160 120 T370 70"/><path d="M-10 125 Q90 65 180 95 T370 40"/><path d="M-10 175 Q110 130 200 148 T370 112"/><circle cx="180" cy="95" r="76" stroke-dasharray="5 6"/><circle cx="180" cy="95" r="46"/><circle cx="180" cy="95" r="18"/></g><line x1="180" y1="10" x2="180" y2="180" stroke="rgba(255,255,255,0.2)"/><line x1="30" y1="95" x2="330" y2="95" stroke="rgba(255,255,255,0.2)"/><circle cx="180" cy="95" r="7" fill="#f6cb38"/><circle cx="122" cy="72" r="5" fill="#ed4332"/><circle cx="242" cy="116" r="5" fill="#32986a"/></svg></div>${closeTag}`;
   }
-  return `${openTag}<div class="preview-chrome" aria-hidden="true"><i></i><i></i><i></i><span>${prev.label}</span></div><img src="${prev.src}" alt="${altText}" loading="lazy" decoding="async">${closeTag}`;
+  return `${openTag}<div class="preview-chrome" aria-hidden="true"><i></i><i></i><i></i><span>${prev.label}</span></div><img src="${prev.src}" alt="${altText}" loading="lazy" decoding="async" fetchpriority="low">${closeTag}`;
 }
 
 function buildProjectCardHTML(i) {
@@ -298,7 +298,7 @@ const translatedSections = [
  ],
  [
   ".sheet-lead",
-  "我是高天駿，悉尼大學數據科學碩士在讀。專注 AI 應用、Agent 工作流與從人的視角出發的真實產品。"
+  "我是高天駿，悉尼大學數據科學碩士畢業。專注 AI 應用、Agent 工作流與從人的視角出發的真實產品。"
  ],
  [
   ".composition-caption > span",
@@ -334,7 +334,7 @@ const translatedSections = [
  ],
  [
   ".about-intro",
-  "我在悉尼大學攻讀數據科學碩士，關注 AI、產品與真實生活中的問題。從理解需求到動手驗證，是我喜歡的工作方式。"
+  "我畢業於悉尼大學數據科學碩士，關注 AI、產品與真實生活中的問題。從理解需求到動手驗證，是我喜歡的工作方式。"
  ],
  [
   ".about-grid > div:first-child > .small-title:first-child",
