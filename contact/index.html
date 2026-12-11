@@ -7,7 +7,7 @@
 <meta name="description" content="Get in touch with Tianjun Gao via email, Instagram, or LinkedIn.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f7f6f2'/%3E%3Ccircle cx='32' cy='32' r='23' fill='%23ef402f'/%3E%3Cpath d='M32 9v46h23V9' fill='%23161616'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../style.css?v=6df3a1c9c065">
-<link rel="stylesheet" href="../motion.css?v=v3contact1">
+<link rel="stylesheet" href="../motion.css?v=v3art1">
 </head>
 <body class="contact-page">
 <a class="skip" href="#contact-main" data-i18n="skip">Skip to contact</a>
@@ -40,14 +40,42 @@
 
 <main id="contact-main" class="contact-page-main">
   <section class="contact contact-stage contact-page-stage" aria-labelledby="contact-page-title">
-    <p class="eyebrow" data-i18n="eyebrow">CONTACT</p>
-    <h1 id="contact-page-title" data-i18n="headline">Good things start<br>with a conversation<span>.</span></h1>
-    <p class="contact-page-deck" data-i18n="deck">Sydney &amp; Shenzhen — always happy to talk about AI products, agent workflows, collaborations, or grab a drink.</p>
-    <div class="contact-actions">
-      <a class="email" href="mailto:gaotianjun319@gmail.com">gaotianjun319@gmail.com</a>
-      <button id="copy-email" type="button" data-i18n="copy">Copy email</button>
+    <div class="contact-stage-copy">
+      <p class="eyebrow" data-i18n="eyebrow">CONTACT</p>
+      <h1 id="contact-page-title" data-i18n="headline">Good things start<br>with a conversation<span>.</span></h1>
+      <p class="contact-page-deck" data-i18n="deck">Sydney &amp; Shenzhen — always happy to talk about AI products, agent workflows, collaborations, or grab a drink.</p>
+      <div class="contact-actions">
+        <a class="email" href="mailto:gaotianjun319@gmail.com">gaotianjun319@gmail.com</a>
+        <button id="copy-email" type="button" data-i18n="copy">Copy email</button>
+      </div>
+      <span id="copy-status" role="status" aria-live="polite"></span>
     </div>
-    <span id="copy-status" role="status" aria-live="polite"></span>
+
+    <button type="button" class="contact-pigeon-card" id="contact-pigeon" aria-label="Copy email address">
+      <svg class="pigeon-svg" viewBox="0 0 240 230" aria-hidden="true">
+        <g class="pigeon-body-group">
+          <!-- Crisp editorial ink line-art carrier pigeon -->
+          <path d="M112 167 L107 192 M107 192 L95 196 M107 192 L117 197 M132 167 L131 192 M131 192 L120 197 M131 192 L144 196" fill="none" stroke="#171716" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M148 84 C146 66, 152 46, 170 46 C183 46, 190 54, 190 64 L203 68 L188 74 C185 83, 181 92, 179 102 C188 122, 182 152, 156 164 C136 173, 108 171, 86 165 L38 188 C32 190, 30 183, 35 179 L68 152 C74 128, 102 104, 134 96 C141 94, 147 90, 148 84 Z" fill="#f8f7f3" stroke="#171716" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Folded wing & feathers -->
+          <path d="M142 108 C120 112, 92 134, 68 156 M136 122 C116 130, 94 146, 76 160 M132 136 C116 144, 100 155, 86 164 M148 112 C156 130, 146 154, 122 164" fill="none" stroke="#171716" stroke-width="3" stroke-linecap="round"/>
+          <!-- Collar bands & crisp eye -->
+          <path d="M146 84 C156 91, 169 95, 180 95 M144 92 C154 99, 167 103, 179 103" fill="none" stroke="#171716" stroke-width="2.8" stroke-linecap="round"/>
+          <circle cx="174" cy="59" r="3.4" fill="#171716"/>
+          <!-- Bauhaus cobalt-blue Mail App badge hanging from collar -->
+          <g class="pigeon-mail-badge">
+            <rect x="155" y="92" width="52" height="42" rx="11" fill="#2456df"/>
+            <rect x="163" y="101" width="36" height="24" rx="3" fill="#ffffff"/>
+            <path d="M164 102 L181 116 L198 102" fill="none" stroke="#2456df" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M164 124 L175 113 M198 124 L187 113" fill="none" stroke="#2456df" stroke-width="2.2" stroke-linecap="round"/>
+            <circle class="pigeon-dot" cx="204" cy="92" r="14" fill="#ed4332"/>
+            <text class="pigeon-count" x="204" y="97" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="800" font-size="14">1</text>
+            <path class="pigeon-check" d="M198 92.5 L202.5 97 L211 87.5" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </g>
+      </svg>
+      <span class="pigeon-caption" data-i18n="pigeonCaption">YES, I ACTUALLY REPLY ↗</span>
+    </button>
   </section>
 
   <section class="contact-social-section" aria-labelledby="socials-heading">
@@ -79,7 +107,7 @@
 </footer>
 <div class="color-bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 <script defer src="../locale.js?v=v3contact1"></script>
-<script defer src="contact.js?v=v3contact1"></script>
+<script defer src="contact.js?v=v3art1"></script>
 <script defer src="../header.js?v=v3nav2"></script>
 <script defer src="../motion.js?v=v3contact1"></script>
 </body>

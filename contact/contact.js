@@ -14,6 +14,7 @@
       copy: 'Copy email',
       copied: 'Email copied.',
       copyFallback: 'Select the email address above to copy it, or click it to open your email app.',
+      pigeonCaption: 'YES, I ACTUALLY REPLY ↗',
       socials: 'FIND ME ON SOCIALS',
       backHome: '← Back home',
       name: 'Tianjun Gao',
@@ -33,6 +34,7 @@
       copy: '複製電郵',
       copied: '電郵地址已複製。',
       copyFallback: '可選取上方電郵地址複製，或點擊開啟郵件應用程式。',
+      pigeonCaption: '放心，真的會回郵件 ↗',
       socials: '在這些地方找到我',
       backHome: '← 回到首頁',
       name: '高天駿',
@@ -70,15 +72,27 @@
     btn.addEventListener('click', () => applyLanguage(btn.dataset.language));
   });
 
-  document.querySelector('#copy-email')?.addEventListener('click', async () => {
+  const pigeon = document.querySelector('#contact-pigeon');
+  let pigeonTimer = 0;
+  async function handleCopyEmail() {
     const status = document.querySelector('#copy-status');
     try {
       await navigator.clipboard.writeText('gaotianjun319@gmail.com');
       if (status) status.textContent = t('copied');
+      if (pigeon) {
+        pigeon.classList.remove('is-delivered');
+        void pigeon.offsetWidth;
+        pigeon.classList.add('is-delivered');
+        clearTimeout(pigeonTimer);
+        pigeonTimer = setTimeout(() => pigeon.classList.remove('is-delivered'), 2600);
+      }
     } catch {
       if (status) status.textContent = t('copyFallback');
     }
-  });
+  }
+
+  document.querySelector('#copy-email')?.addEventListener('click', handleCopyEmail);
+  pigeon?.addEventListener('click', handleCopyEmail);
 
   applyLanguage(lang, false);
 })();

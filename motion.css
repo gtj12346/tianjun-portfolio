@@ -1729,7 +1729,97 @@ html:lang(zh) .project-stack-card .visual-title {
 }
 .contact-page .contact-page-stage {
   margin: 0;
-  padding: clamp(56px, 8.5vh, 104px) clamp(32px, 5vw, 76px);
+  padding: clamp(52px, 7.5vh, 92px) clamp(32px, 5vw, 72px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(220px, 286px);
+  align-items: center;
+  gap: clamp(28px, 4vw, 56px);
+}
+.contact-pigeon-card {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  padding: 18px 18px 16px;
+  border-radius: 24px;
+  border: 0;
+  background: #f3f1ea;
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 22px 46px -22px rgb(0 0 0 / 0.52);
+  transform: rotate(2deg);
+  cursor: pointer;
+  transition: transform 0.42s var(--ease-spring), box-shadow 0.3s ease;
+}
+.contact-pigeon-card:hover {
+  transform: translateY(-6px) rotate(0deg) scale(1.025);
+  box-shadow: 0 28px 54px -20px rgb(0 0 0 / 0.62);
+}
+.contact-pigeon-card:active {
+  transform: scale(0.98);
+}
+.pigeon-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.pigeon-body-group {
+  transform-origin: 125px 190px;
+}
+.pigeon-dot {
+  transition: fill 0.25s ease, transform 0.35s var(--ease-spring);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.pigeon-count,
+.pigeon-check {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 0.2s ease, transform 0.32s var(--ease-spring);
+}
+.pigeon-check {
+  opacity: 0;
+  transform: scale(0.45);
+}
+.contact-pigeon-card.is-delivered .pigeon-dot {
+  fill: var(--green);
+  transform: scale(1.16);
+}
+.contact-pigeon-card.is-delivered .pigeon-count {
+  opacity: 0;
+  transform: scale(0.5);
+}
+.contact-pigeon-card.is-delivered .pigeon-check {
+  opacity: 1;
+  transform: scale(1);
+}
+.contact-pigeon-card.is-delivered .pigeon-body-group {
+  animation: pigeon-nod 0.56s var(--ease-spring) both;
+}
+@keyframes pigeon-nod {
+  0%   { transform: translateY(0) rotate(0deg); }
+  35%  { transform: translateY(-8px) rotate(-4deg); }
+  70%  { transform: translateY(2px) rotate(2.5deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+.pigeon-caption {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1.5px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  font: 700 10px/1 'Courier New', monospace;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+html:lang(zh) .pigeon-caption {
+  font-family: inherit;
+  font-size: 11px;
+  letter-spacing: 0.02em;
 }
 .contact-page .contact-page-stage h1 {
   font-family: var(--display-font);
@@ -1918,6 +2008,94 @@ html:lang(zh) .contact-page .contact-page-stage h1 {
 .story-page .figure-link img { transition: transform 0.65s var(--ease-expo); }
 .story-page .figure-link:hover img { transform: scale(1.018); }
 
+/* Curated Swiss-Bauhaus Editorial Artworks on Subpages (/blog/, /ai-usage/, /projects/fretline/) */
+.usage-page .usage-intro {
+  grid-template-columns: minmax(0, 1fr) 268px;
+}
+.usage-art.usage-art-illustrated,
+.journal-art.journal-art-illustrated,
+.fretline-art-frame {
+  position: relative;
+  margin: 0;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  transition: transform 0.42s var(--ease-spring), box-shadow 0.3s ease;
+}
+.usage-art.usage-art-illustrated {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  background: #f5c879;
+  transform: rotate(1.8deg);
+}
+.journal-art.journal-art-illustrated {
+  width: 100%;
+  max-width: 296px;
+  aspect-ratio: 3 / 4;
+  background: var(--paper);
+  transform: rotate(-1.6deg);
+}
+.fretline-intro.fretline-intro-illustrated {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(260px, 360px);
+  align-items: end;
+  gap: clamp(28px, 4.5vw, 56px);
+}
+.fretline-art-frame {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: #6b6964;
+  transform: rotate(1.4deg);
+}
+.usage-art.usage-art-illustrated picture,
+.journal-art.journal-art-illustrated picture,
+.fretline-art-frame picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.usage-art.usage-art-illustrated img,
+.journal-art.journal-art-illustrated img,
+.fretline-art-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-expo);
+}
+.usage-art.usage-art-illustrated:hover,
+.journal-art.journal-art-illustrated:hover,
+.fretline-art-frame:hover {
+  transform: translateY(-6px) rotate(0deg);
+  box-shadow: 9px 11px 0 var(--ink);
+}
+.usage-art.usage-art-illustrated:hover img,
+.journal-art.journal-art-illustrated:hover img,
+.fretline-art-frame:hover img {
+  transform: scale(1.035);
+}
+.usage-art.usage-art-illustrated figcaption,
+.journal-art.journal-art-illustrated figcaption,
+.fretline-art-frame figcaption {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.92);
+  border: 1.5px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  font: 700 10px/1 'Courier New', monospace;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+.sky-cloud-horse {
+  width: clamp(134px, 14vw, 206px);
+  opacity: 0.94;
+}
+
 /* ==========================================================================
    10. RESPONSIVE ADAPTATIONS
    ========================================================================== */
@@ -1953,8 +2131,40 @@ html:lang(zh) .contact-page .contact-page-stage h1 {
   .mm-nav-cta[aria-current="page"] { display: none; }
   .contact-social-grid { grid-template-columns: 1fr; }
   .contact-page .contact-page-stage {
+    grid-template-columns: 1fr;
     border-radius: 26px;
-    padding: 44px 24px 48px;
+    padding: 40px 24px 44px;
+    gap: 28px;
+  }
+  .contact-pigeon-card {
+    max-width: 240px;
+    justify-self: center;
+    transform: rotate(0deg);
+  }
+  .usage-page .usage-intro {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .usage-art.usage-art-illustrated {
+    display: block;
+    max-width: 215px;
+    transform: rotate(0deg);
+  }
+  .journal-art.journal-art-illustrated {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: 100%;
+    max-width: 220px;
+    transform: rotate(0deg);
+  }
+  .fretline-intro.fretline-intro-illustrated {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .fretline-art-frame {
+    max-width: 300px;
+    transform: rotate(0deg);
   }
   .contact-page .contact-page-stage h1 { font-size: clamp(36px, 10vw, 54px); }
   .mm-pill-card { min-height: 76px; padding: 14px 16px 14px 22px; border-radius: 16px; }
